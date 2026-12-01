@@ -27,10 +27,13 @@ Les clauses retenues doivent pouvoir être intégrées ensuite au dossier de con
 
 Dans `starter-pack/` :
 
-- `261126_165527_3F-La-Boliere_collecteurs-associes.xlsx` : un exemple de données de sortie de l'application (opération 3F La Bolière). Pour chaque collecteur : les flux concernés, le tonnage, le volume et la distance.
 - `Base de donnée-clausier source.docx` : la source de la base de clauses, le [clausier Ekopolis](https://www.ekopolis.fr/clausier).
 
-🚧 En préparation : le sujet complet.
+> ⚠️ **Données sensibles : le fichier d'entrée n'est pas dans ce repo.**
+> `261126_165527_3F-La-Boliere_collecteurs-associes.xlsx` est un export réel de l'application d'AGYRE (opération 3F La Bolière) : pour chaque collecteur, les flux concernés, le tonnage, le volume et la distance. **Demande-le à l'équipe organisatrice** : il t'est envoyé par Smash ou par email.
+> Place-le dans `starter-pack/` (il est ignoré par git) et ne le pousse jamais, ni dans ton repo ni ailleurs.
+
+Le sujet complet : [`sujet/SUJET.md`](sujet/SUJET.md) ([PDF](sujet/SUJET.pdf)).
 
 ## Démarrer
 
