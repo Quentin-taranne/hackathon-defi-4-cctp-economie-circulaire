@@ -1,0 +1,4 @@
+# Données sensibles AGYRE : envoyées par Smash ou email, jamais versionnées
+*.xlsx
+*.xls
+*.csv
