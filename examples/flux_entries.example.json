@@ -17,9 +17,9 @@
         "distance_km": 6.8,
         "coordonnees": {
           "adresse": "12 rue de l'Exemple",
-          "ville": "Villefictive",
-          "code_postal": "99001",
-          "telephone": "00 00 00 00 01"
+          "ville": "Saint-Pierre",
+          "code_postal": "97410",
+          "telephone": "0262 00 00 01"
         },
         "favori": true
       }
@@ -36,9 +36,9 @@
         "distance_km": 6.8,
         "coordonnees": {
           "adresse": "12 rue de l'Exemple",
-          "ville": "Villefictive",
-          "code_postal": "99001",
-          "telephone": "00 00 00 00 01"
+          "ville": "Saint-Pierre",
+          "code_postal": "97410",
+          "telephone": "0262 00 00 01"
         },
         "favori": true
       }
@@ -55,9 +55,9 @@
         "distance_km": 6.8,
         "coordonnees": {
           "adresse": "12 rue de l'Exemple",
-          "ville": "Villefictive",
-          "code_postal": "99001",
-          "telephone": "00 00 00 00 01"
+          "ville": "Saint-Pierre",
+          "code_postal": "97410",
+          "telephone": "0262 00 00 01"
         },
         "favori": true
       }
@@ -74,9 +74,9 @@
         "distance_km": 11.3,
         "coordonnees": {
           "adresse": "3 chemin des Granulats",
-          "ville": "Bétonville-Fictive",
-          "code_postal": "99002",
-          "telephone": "00 00 00 00 02"
+          "ville": "Saint-Louis",
+          "code_postal": "97450",
+          "telephone": "0262 00 00 02"
         },
         "favori": false
       }
@@ -93,9 +93,9 @@
         "distance_km": 11.3,
         "coordonnees": {
           "adresse": "3 chemin des Granulats",
-          "ville": "Bétonville-Fictive",
-          "code_postal": "99002",
-          "telephone": "00 00 00 00 02"
+          "ville": "Saint-Louis",
+          "code_postal": "97450",
+          "telephone": "0262 00 00 02"
         },
         "favori": false
       }
@@ -112,9 +112,9 @@
         "distance_km": 11.3,
         "coordonnees": {
           "adresse": "3 chemin des Granulats",
-          "ville": "Bétonville-Fictive",
-          "code_postal": "99002",
-          "telephone": "00 00 00 00 02"
+          "ville": "Saint-Louis",
+          "code_postal": "97450",
+          "telephone": "0262 00 00 02"
         },
         "favori": false
       }
@@ -130,10 +130,10 @@
         "pourcentage_total": 11.7,
         "distance_km": 14.2,
         "coordonnees": {
-          "adresse": "8 allée des Chênes",
-          "ville": "Boisfictif",
-          "code_postal": "99003",
-          "telephone": "00 00 00 00 03"
+          "adresse": "8 allée des Tamarins",
+          "ville": "Le Tampon",
+          "code_postal": "97430",
+          "telephone": "0262 00 00 03"
         },
         "favori": false
       }
@@ -149,10 +149,10 @@
         "pourcentage_total": 11.7,
         "distance_km": 14.2,
         "coordonnees": {
-          "adresse": "8 allée des Chênes",
-          "ville": "Boisfictif",
-          "code_postal": "99003",
-          "telephone": "00 00 00 00 03"
+          "adresse": "8 allée des Tamarins",
+          "ville": "Le Tampon",
+          "code_postal": "97430",
+          "telephone": "0262 00 00 03"
         },
         "favori": false
       }
@@ -169,9 +169,9 @@
         "distance_km": 4.9,
         "coordonnees": {
           "adresse": "1 impasse du Fer",
-          "ville": "Ferville-Fictive",
-          "code_postal": "99004",
-          "telephone": "00 00 00 00 04"
+          "ville": "Saint-Pierre",
+          "code_postal": "97432",
+          "telephone": "0262 00 00 04"
         },
         "favori": true
       }
@@ -188,9 +188,9 @@
         "distance_km": 4.9,
         "coordonnees": {
           "adresse": "1 impasse du Fer",
-          "ville": "Ferville-Fictive",
-          "code_postal": "99004",
-          "telephone": "00 00 00 00 04"
+          "ville": "Saint-Pierre",
+          "code_postal": "97432",
+          "telephone": "0262 00 00 04"
         },
         "favori": true
       }
@@ -207,9 +207,9 @@
         "distance_km": 22.7,
         "coordonnees": {
           "adresse": "27 avenue du Gypse",
-          "ville": "Gypsefictif",
-          "code_postal": "99005",
-          "telephone": "00 00 00 00 05"
+          "ville": "Saint-Joseph",
+          "code_postal": "97480",
+          "telephone": "0262 00 00 05"
         },
         "favori": false
       }
@@ -226,9 +226,9 @@
         "distance_km": 17.5,
         "coordonnees": {
           "adresse": "5 rue du Vitrage",
-          "ville": "Vitreville-Fictive",
-          "code_postal": "99006",
-          "telephone": "00 00 00 00 06"
+          "ville": "Entre-Deux",
+          "code_postal": "97414",
+          "telephone": "0262 00 00 06"
         },
         "favori": false
       }
@@ -245,9 +245,9 @@
         "distance_km": 17.5,
         "coordonnees": {
           "adresse": "5 rue du Vitrage",
-          "ville": "Vitreville-Fictive",
-          "code_postal": "99006",
-          "telephone": "00 00 00 00 06"
+          "ville": "Entre-Deux",
+          "code_postal": "97414",
+          "telephone": "0262 00 00 06"
         },
         "favori": false
       }
@@ -264,9 +264,9 @@
         "distance_km": 9.0,
         "coordonnees": {
           "adresse": "40 route de la Déchetterie",
-          "ville": "Trifictif",
-          "code_postal": "99007",
-          "telephone": "00 00 00 00 07"
+          "ville": "Petite-Île",
+          "code_postal": "97429",
+          "telephone": "0262 00 00 07"
         },
         "favori": false
       }
@@ -283,9 +283,9 @@
         "distance_km": 9.0,
         "coordonnees": {
           "adresse": "40 route de la Déchetterie",
-          "ville": "Trifictif",
-          "code_postal": "99007",
-          "telephone": "00 00 00 00 07"
+          "ville": "Petite-Île",
+          "code_postal": "97429",
+          "telephone": "0262 00 00 07"
         },
         "favori": false
       }
@@ -302,9 +302,9 @@
         "distance_km": 9.0,
         "coordonnees": {
           "adresse": "40 route de la Déchetterie",
-          "ville": "Trifictif",
-          "code_postal": "99007",
-          "telephone": "00 00 00 00 07"
+          "ville": "Petite-Île",
+          "code_postal": "97429",
+          "telephone": "0262 00 00 07"
         },
         "favori": false
       }
