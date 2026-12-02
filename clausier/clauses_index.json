@@ -1,0 +1,1252 @@
+{
+  "contract_version": "0.1",
+  "genere_le": "2026-12-02",
+  "source": "Clausier Ekopolis (https://www.ekopolis.fr/clausier), pages publiques consultées le 2026-12-02. Clauses rédigées dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mises en ligne avec le soutien de la Métropole du Grand Paris.",
+  "avertissement": "Textes cités tels quels depuis les fiches Ekopolis. Seules modifications : chaque élément surligné est remplacé par un marqueur [libellé] déclaré dans a_completer ; les conseils (en italique sur la fiche) et les consignes surlignées « [à personnaliser] » sont retirés ; les références à Plaine Commune citées dans le corps du texte deviennent des marqueurs à remplir. Tags type_travaux, strategies et lots posés par l’équipe (P2), pas par Ekopolis.",
+  "clauses": [
+    {
+      "id": "eko-cctp-deconstruction-objectifs",
+      "fiche_titre": "Éléments à destination du CCTP - Marché de travaux - Déconstruction",
+      "rubrique": "Objectifs d’économie circulaire",
+      "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Tous PEM"
+      ],
+      "type_travaux": "transversal",
+      "strategies": [
+        "reemploi",
+        "reconditionnement",
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Déconstruction",
+        "Curage",
+        "Démolition"
+      ],
+      "texte": "Le Titulaire aura pour objectif de réemployer a minima [taux de réemploi visé] de la masse totale du gisement de produits, équipements et matériaux. Les éléments ne pouvant être réemployés devront être évacués vers les filières de recyclage les plus performantes possibles.\nLes objectifs de valorisation visés et imposés au Titulaire pour ce projet sont les suivants :\n- [taux de valorisation des déchets inertes] a minima des déchets inertes (valorisation matière) ;\n- [taux de valorisation des déchets non dangereux non inertes] a minima pour les déchets non dangereux non inertes par recyclage/upcyclage ou valorisation.\nDans le cadre de sa démarche d’économie circulaire, le MOA a réalisé [diagnostics et tests réalisés] afin d’identifier les produits et matériaux ayant un potentiel de réemploi / réutilisation / recyclage, qu’il s’agira pour le Titulaire de bien s’approprier, afin d’en proposer une analyse critique dans son Mémoire technique (voir ci- dessous).\nLe détail des objectifs de valorisation par filières fixés dans le cadre de cette opération sont les suivants : [objectifs de valorisation par filière]",
+      "a_completer": [
+        {
+          "marqueur": "[taux de réemploi visé]",
+          "parametre": "taux_reemploi",
+          "aide": "Pourcentage de la masse totale du gisement (fiche : « X% », à personnaliser selon le diagnostic PEMD)"
+        },
+        {
+          "marqueur": "[taux de valorisation des déchets inertes]",
+          "parametre": "taux_valorisation_inertes",
+          "aide": "Fiche : « XX% »"
+        },
+        {
+          "marqueur": "[taux de valorisation des déchets non dangereux non inertes]",
+          "parametre": "taux_valorisation_dnd",
+          "aide": "Fiche : « XX% »"
+        },
+        {
+          "marqueur": "[diagnostics et tests réalisés]",
+          "parametre": "diagnostics_tests",
+          "aide": "Fiche : « différents diagnostics et a piloté différents tests (diagnostics ressources et / ou diagnostics PEMD […] ; tests de dépose XXX…) »"
+        },
+        {
+          "marqueur": "[objectifs de valorisation par filière]",
+          "parametre": "objectifs_par_filiere",
+          "aide": "Liste non exhaustive, à compléter"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "La fiche renvoie à la « Charte économie circulaire » de Plaine Commune (rubriques Contexte, Objectifs, Base-vie) et à ses outils de mise en relation (transfert.plainecommune.fr).",
+          "portee": "fiche",
+          "a_adapter": "Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence."
+        }
+      ]
+    },
+    {
+      "id": "eko-cctp-deconstruction-plans-installation",
+      "fiche_titre": "Éléments à destination du CCTP - Marché de travaux - Déconstruction",
+      "rubrique": "Installations de chantier > Plans d’installation de chantier",
+      "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Tous PEM"
+      ],
+      "type_travaux": "transversal",
+      "strategies": [
+        "reemploi",
+        "reconditionnement",
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Déconstruction",
+        "Curage",
+        "Démolition"
+      ],
+      "texte": "Un plan d’installation de chantier sera produit en phase de préparation des travaux. Celui-ci intégrera et fera ressortir explicitement une zone dédiée au stockage de matériaux destinés à être valorisés in situ ou ex situ. Ce stockage sera adapté à la typologie des matériaux, afin de les protéger des vols et des intempéries, pour en préserver la quantité et la qualité fonctionnelle, architecturale et technique. Par ailleurs, le plan d’installation de chantier intégrera et fera ressortir explicitement les zones dédiées à la gestion et à l’évacuation des déchets. Les bennes de chantier seront prévues en nombre et en types suffisants pour assurer la propreté du chantier, le tri des déchets et l’évacuation en filière de valorisation, conformément à la réglementation en vigueur.",
+      "a_completer": [],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "La fiche renvoie à la « Charte économie circulaire » de Plaine Commune (rubriques Contexte, Objectifs, Base-vie) et à ses outils de mise en relation (transfert.plainecommune.fr).",
+          "portee": "fiche",
+          "a_adapter": "Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence."
+        }
+      ]
+    },
+    {
+      "id": "eko-cctp-deconstruction-etude-diagnostics",
+      "fiche_titre": "Éléments à destination du CCTP - Marché de travaux - Déconstruction",
+      "rubrique": "Prestations à la charge de l’entreprise > Étude des diagnostics",
+      "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Tous PEM"
+      ],
+      "type_travaux": "transversal",
+      "strategies": [
+        "reemploi",
+        "reconditionnement",
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Déconstruction",
+        "Curage",
+        "Démolition"
+      ],
+      "texte": "Dès notification, le Titulaire devra se rendre sur le(s) bâtiment(s) à déconstruire afin de proposer à l’équipe projet une analyse critique du [diagnostic réalisé], en proposant d’ajouter les éléments valorisables qui n’auraient pas été repérés, ou au contraire de retirer certains gisements qui ne lui sembleraient pas pertinents, en justifiant à chaque fois ses préconisations. Il reviendra également à la charge du Titulaire de réaliser des tests complémentaires à ceux réalisés en phase d’études afin de valider ou non l’opportunité de réemployer / réutiliser / recycler certains matériaux identifiés, en prenant soin de s’appuyer également sur les diagnostics plomb et amiante réalisés.\nDans la même logique que ce qui est préconisé pour le réemploi, il s’agira pour le Titulaire de prendre connaissance des éléments fournis dans le diagnostic PEMD sur les éléments identifiés comme recyclables et sur les filières préconisées, afin de les challenger et de les compléter le cas échéant.\nPour rappel, l’article L. 541-21-2-3. du Code de l’environnement – I. - précise que « les devis relatifs aux travaux de construction, de rénovation et de démolition de bâtiments ainsi que les devis relatifs aux travaux de jardinage mentionnent les modalités d'enlèvement et de gestion des déchets générés par les travaux ainsi que les coûts associés. Ils précisent notamment les installations dans lesquelles il est prévu que ces déchets soient collectés. ».\nL’entreprise présentera au Maître d’ouvrage l’ensemble des repreneurs et des exutoires identifiés, en précisant les types de réemploi et de valorisation visés et leur taux moyens de réemploi et de recyclage, ainsi que leur distance par rapport aux chantiers. Les repreneurs et les exutoires devront être présentés et validés par la MOA, [intervenants validant les exutoires] avant le début des travaux ; tout changement d’exutoire devra être expressément validé par [intervenant validant les changements d’exutoire].",
+      "a_completer": [
+        {
+          "marqueur": "[diagnostic réalisé]",
+          "parametre": "diagnostic_realise",
+          "aide": "Fiche : « diagnostic ressources et/ou PEMD réalisé »"
+        },
+        {
+          "marqueur": "[intervenants validant les exutoires]",
+          "parametre": "validation_exutoires",
+          "aide": "Fiche : « la MOE et / ou l’AMO économie circulaire »"
+        },
+        {
+          "marqueur": "[intervenant validant les changements d’exutoire]",
+          "parametre": "validation_changement_exutoire",
+          "aide": "Fiche : « le maître d’œuvre / l’AMO économie circulaire »"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "La fiche renvoie à la « Charte économie circulaire » de Plaine Commune (rubriques Contexte, Objectifs, Base-vie) et à ses outils de mise en relation (transfert.plainecommune.fr).",
+          "portee": "fiche",
+          "a_adapter": "Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence."
+        }
+      ]
+    },
+    {
+      "id": "eko-cctp-deconstruction-identification-repreneurs",
+      "fiche_titre": "Éléments à destination du CCTP - Marché de travaux - Déconstruction",
+      "rubrique": "Prestations à la charge de l’entreprise > Identification de repreneurs pour les produits, équipements et matériaux à potentiel de réemploi",
+      "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Tous PEM"
+      ],
+      "type_travaux": "transversal",
+      "strategies": [
+        "reemploi",
+        "reconditionnement"
+      ],
+      "lots": [
+        "Déconstruction",
+        "Curage",
+        "Démolition"
+      ],
+      "texte": "Les diagnostics réalisés qui seront fournis au Titulaire contiendront une liste de repreneurs potentiels. Il sera demandé au Titulaire de prendre connaissance de cette liste de repreneurs et de prendre contact avec eux afin de confirmer ou d’infirmer leur intérêt (via l’organisation d’une visite de site par exemple), mais aussi d’identifier par ses propres moyens d’autres repreneurs éventuels afin de maximiser le taux de réemploi des matériaux, produits et équipements. Pour ce faire, le Titulaire pourra s’appuyer sur son réseau propre, sur l’identification d’autres chantiers ayant besoin des matériaux identifiés...\nLe Titulaire pourra également s’appuyer sur les outils mis en place par [référence territoriale] :\n[outils territoriaux de mise en relation]\n- Les plateformes numériques dédiées type Cycle up, Backacia, Skop…",
+      "a_completer": [
+        {
+          "marqueur": "[référence territoriale]",
+          "parametre": "reference_territoriale",
+          "aide": "Fiche : « Plaine Commune et par ses partenaires ». Remplacer par la collectivité du chantier."
+        },
+        {
+          "marqueur": "[outils territoriaux de mise en relation]",
+          "parametre": "outils_territoriaux",
+          "aide": "Fiche : newsletter matériaux, annuaire d’acteurs et liste des plateformes physiques de Plaine Commune (transfert.plainecommune.fr). Remplacer par les outils du territoire."
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Le passage cite les outils de Plaine Commune (newsletter matériaux, annuaire d’acteurs, plateformes physiques sur transfert.plainecommune.fr).",
+          "portee": "rubrique",
+          "a_adapter": "Remplir « référence territoriale » et « outils territoriaux » avec la collectivité et les outils du territoire réel."
+        }
+      ]
+    },
+    {
+      "id": "eko-cctp-deconstruction-depose-soignee",
+      "fiche_titre": "Éléments à destination du CCTP - Marché de travaux - Déconstruction",
+      "rubrique": "Prestations à la charge de l’entreprise > Réalisation des travaux de dépose soignée / conditionnement / stockage pour les produits, équipements et matériaux réemployés",
+      "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Tous PEM"
+      ],
+      "type_travaux": "depose",
+      "strategies": [
+        "reemploi"
+      ],
+      "lots": [
+        "Déconstruction",
+        "Curage"
+      ],
+      "texte": "En accord avec la MOA, la MOE et [AMO économie circulaire], le Titulaire réalisera la dépose soignée des produits et matériaux en vue d’un réemploi et après validation préalable des différentes méthodologies pour se faire.\nIl devra également préciser les modalités de conditionnement et stockage envisagées pour conserver les matériaux déposés dans des conditions optimales selon leurs caractéristiques et en accord avec les prescriptions du CSPS. Le Titulaire devra identifier des lieux de stockage dédiés pour les matériaux et permettre une identification rapide et claire de l’ensemble des gisements (étiquetage précisant la nature, l’état et les quantités de matériaux stockés par exemple, avec précisions sur leur destination finale).\nL’ensemble de ces éléments méthodologiques devront être présentés à la MOA, la MOE et [AMO économie circulaire] pour validation de la stratégie avant la réalisation effective des travaux.\nSont réputées à la charge du Titulaire les prestations suivantes :\n- Dépose soignée\n- Coltinage\n- Conditionnement\n- Stockage temporaire avant réemploi effectif\nLes attentes de la MOA étant élevées en termes de réemploi, il est attendu du Titulaire qu’il s’appuie sur des moyens et des compétences spécifiques. Les éléments déposés devront être intègres et en bon état de fonctionnement, d’aspect et d’usage.\nNB : Avant toute dépose de matériaux, le Titulaire devra prendre connaissance des différents diagnostics obligatoires réalisés – et notamment les diagnostics amiante et plomb – afin de s’assurer que seuls les éléments non pollués sont manipulés / déposés. Il s’assurera ainsi que le chantier est sécurisé sur ce sujet, via un marquage clair et visible des éléments amiantés ou plombés le cas échéant. Le Titulaire du présent marché ne devra en aucun cas prendre le risque de manipuler des éléments ayant été identifiés comme contenant de l’amiante.",
+      "a_completer": [
+        {
+          "marqueur": "[AMO économie circulaire]",
+          "parametre": "amo_economie_circulaire",
+          "aide": "Intervenant en charge de l'économie circulaire (fiche : « l’AMO économie circulaire »)"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "La fiche renvoie à la « Charte économie circulaire » de Plaine Commune (rubriques Contexte, Objectifs, Base-vie) et à ses outils de mise en relation (transfert.plainecommune.fr).",
+          "portee": "fiche",
+          "a_adapter": "Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence."
+        }
+      ]
+    },
+    {
+      "id": "eko-cctp-deconstruction-reprise",
+      "fiche_titre": "Éléments à destination du CCTP - Marché de travaux - Déconstruction",
+      "rubrique": "Prestations à la charge de l’entreprise > Reprise des produits, équipements et matériaux pour leur réemploi / réutilisation",
+      "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Tous PEM"
+      ],
+      "type_travaux": "transversal",
+      "strategies": [
+        "reemploi"
+      ],
+      "lots": [
+        "Déconstruction",
+        "Curage",
+        "Démolition"
+      ],
+      "texte": "Tous les produits, équipements et matériaux mentionnés dans [diagnostic de référence], en provenance de la dépose soignée ou du curage, seront acquis au Titulaire qui pourra en disposer à son gré après enlèvement du chantier.\nPar exemple, les PEM déposés pourront :\n- être récupérés sur place par les repreneurs intéressés ;\n- être acheminés vers un autre chantier ;\n- être acheminés vers une plateforme de réemploi ou de stockage temporaire en vue d’un réemploi (voir la liste des plateformes physiques de réemploi dans les [référence territoriale] ci-dessus).\nLe Titulaire est réputé responsable de l’organisation de la reprise des matériaux, en coordination avec la MOA, le MOE, [AMO économie circulaire] et le CSPS.\nLe Titulaire doit à la MOA la traçabilité des éléments vendus, cédés ou stockés en propre. Cette traçabilité peut notamment prendre la forme de :\n- contrats ou bons de cession ou de vente\n- fiches de traçabilité\n- tableau de suivi des évacuations des produits, équipements et matériaux - ce dernier peut être intégré au registre de suivi des déchets dans un onglet dédié.\nLa moins-value liée à la reprise des matériaux pourra être prise en compte dans le prix du marché.",
+      "a_completer": [
+        {
+          "marqueur": "[diagnostic de référence]",
+          "parametre": "diagnostic_reference",
+          "aide": "Fiche : « le diagnostic PEMD/ le diagnostic ressources »"
+        },
+        {
+          "marqueur": "[AMO économie circulaire]",
+          "parametre": "amo_economie_circulaire",
+          "aide": "Intervenant en charge de l'économie circulaire (fiche : « l’AMO économie circulaire »)"
+        },
+        {
+          "marqueur": "[référence territoriale]",
+          "parametre": "reference_territoriale",
+          "aide": "Fiche : « outils de Plaine Commune ». Remplacer par les outils du territoire."
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Le passage renvoie aux « outils de Plaine Commune » pour la liste des plateformes physiques de réemploi.",
+          "portee": "rubrique",
+          "a_adapter": "Remplir « référence territoriale » avec les outils du territoire réel."
+        }
+      ]
+    },
+    {
+      "id": "eko-cctp-deconstruction-curage-selective",
+      "fiche_titre": "Éléments à destination du CCTP - Marché de travaux - Déconstruction",
+      "rubrique": "Prestations à la charge de l’entreprise > Réalisation des travaux de curage et de déconstruction sélective",
+      "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Tous PEM"
+      ],
+      "type_travaux": "depose",
+      "strategies": [
+        "gestion_dechets",
+        "reconditionnement"
+      ],
+      "lots": [
+        "Déconstruction",
+        "Curage",
+        "Démolition"
+      ],
+      "texte": "NB : les éléments structurels réemployables comme les charpentes métalliques ou charpentes en bois, les briques et moellons en pierre (liste non exhaustive) devront suivre au maximum la démarche spécifiée du paragraphe 4.0.3.3 : « Réalisation des travaux de dépose soignée / conditionnement / stockage pour les produits, équipements et matériaux réemployés » pour leur réemploi - si la faisabilité économique est avérée et acceptée par le MOA et le MOE.\nLes flux ne faisant pas l’objet de réemploi devront faire l’objet d’un curage poussé et d’une déconstruction sélective. Les matériaux devront être séparés autant que possible lors des opérations de déconstruction. Le Titulaire veillera à remplir les conditions d’acceptabilité des différentes filières de recyclage et de valorisation afin de maximiser le pourcentage de valorisation total sur le projet.",
+      "a_completer": [],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "La fiche renvoie à la « Charte économie circulaire » de Plaine Commune (rubriques Contexte, Objectifs, Base-vie) et à ses outils de mise en relation (transfert.plainecommune.fr).",
+          "portee": "fiche",
+          "a_adapter": "Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence."
+        }
+      ]
+    },
+    {
+      "id": "eko-cctp-deconstruction-tri-8-flux",
+      "fiche_titre": "Éléments à destination du CCTP - Marché de travaux - Déconstruction",
+      "rubrique": "Prestations à la charge de l’entreprise > Tri 8 flux",
+      "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Tous PEM"
+      ],
+      "type_travaux": "preparation",
+      "strategies": [
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Déconstruction",
+        "Curage",
+        "Démolition"
+      ],
+      "texte": "Conformément aux articles D. 543-280 et suivants du code de l’environnement, il est obligatoire de trier séparément 8 flux de déchets sur un chantier, dès lors que l’emprise dispose d’une surface d’entreposage supérieure à 40 m², et que le volume de déchets générés est supérieur à 10 m3.\nL’entreprise mettra en place les dispositions nécessaires au tri 8 flux et à leur évacuation vers la filière de recyclage appropriée :\n- Papier, y compris carton\n- Bois\n- Fractions minérales (béton, briques, tuiles, céramiques, pierres)\n- Métal\n- Verre\n- Plastique\n- Plâtre\n- Textile\nChaque flux devra être trié et stocké séparément dans un contenant spécifique adapté. Les bennes papier et plâtre seront protégées de la pluie pour ne pas altérer les matériaux.\nL’entreprise précisera dans son SOGED la méthodologie prévue à cet effet (signalétique, conditionnement, aire de tri et de stockage…).",
+      "a_completer": [],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "La fiche renvoie à la « Charte économie circulaire » de Plaine Commune (rubriques Contexte, Objectifs, Base-vie) et à ses outils de mise en relation (transfert.plainecommune.fr).",
+          "portee": "fiche",
+          "a_adapter": "Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence."
+        }
+      ]
+    },
+    {
+      "id": "eko-cctp-deconstruction-filieres-valorisation",
+      "fiche_titre": "Éléments à destination du CCTP - Marché de travaux - Déconstruction",
+      "rubrique": "Prestations à la charge de l’entreprise > Filières de valorisation",
+      "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Tous PEM"
+      ],
+      "type_travaux": "transversal",
+      "strategies": [
+        "gestion_dechets",
+        "reconditionnement"
+      ],
+      "lots": [
+        "Déconstruction",
+        "Curage",
+        "Démolition"
+      ],
+      "texte": "L’entreprise aura la charge de la recherche des filières de valorisation. Les exutoires devront répondre a minima aux exigences du tri 8 flux et permettre l’atteinte des objectifs de valorisation fixés ci-dessus. Ces exutoires seront à faire valider par la MOA et la MOE par la transmission de Certificats d’Acceptation Préalables.\nEn particulier, les déchets soumis à une filière à Responsabilité Elargie du Producteur (REP) seront remis à un éco-organisme agréé ou un gestionnaire de déchets contractualisant avec un éco-organisme agréé. Cela concerne notamment les :\n- Déchets Electriques et Electroniques (DEEE)\n- Déchets d’Eléments d’Ameublement (DEA)\n- Produits et Matériaux de Construction du Bâtiment (PMCB)\nL’entreprise devra détailler dans son SOGED :\n- Les exutoires de valorisation pré-identifiés\n- Comment elle compte s’appuyer sur ces REP pour bénéficier de la reprise gratuite pour tout ou partie des flux afin de réduire les coûts liés au poste de la gestion des déchets de chantier (reprise sur chantier, dépôt en points de reprises, modalités logistiques…).\nLes actions menées en termes de tri, collecte ou envoi en filières de recyclage doivent tenir compte des récentes évolutions réglementaires, notamment en lien avec la mise en place de la REP (Responsabilité élargie du producteur) Produits et Matériaux de Construction du Bâtiment (PMCB). Le Titulaire précisera donc au maître d’ouvrage les actions menées pour anticiper son déploiement et le SOGED devra être mis à jour à notification du marché en cas d’évolution.",
+      "a_completer": [],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "La fiche renvoie à la « Charte économie circulaire » de Plaine Commune (rubriques Contexte, Objectifs, Base-vie) et à ses outils de mise en relation (transfert.plainecommune.fr).",
+          "portee": "fiche",
+          "a_adapter": "Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence."
+        }
+      ]
+    },
+    {
+      "id": "eko-cctp-deconstruction-suivi-tracabilite",
+      "fiche_titre": "Éléments à destination du CCTP - Marché de travaux - Déconstruction",
+      "rubrique": "Prestations à la charge de l’entreprise > Mise en place d’une démarche rigoureuse de suivi et de traçabilité des produits, équipements, matériaux et déchets de chantier",
+      "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Tous PEM"
+      ],
+      "type_travaux": "transversal",
+      "strategies": [
+        "reemploi",
+        "reconditionnement",
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Déconstruction",
+        "Curage",
+        "Démolition"
+      ],
+      "texte": "Des points réguliers seront réalisés ([fréquence des points d’avancement]) – lors des réunions de chantier ou de points dédiés – afin de présenter l’avancement de la démarche d’économie circulaire (repreneurs et exutoires identifiés, difficultés éventuelles rencontrées…) à la MOE, [AMO économie circulaire] et à la MOA.\nConformément à la réglementation, le Titulaire assurera la traçabilité de l’ensemble des produits, équipements, matériaux et déchets évacués du chantier. Il fournira à [destinataires des documents de traçabilité] l’ensemble des documents de traçabilité :\n- Convention / bon de cession ou contrat de vente pour les produits, équipements et matériaux réemployés,\n- Bordereau de suivi des déchets dangereux via TrackDéchets,\n- Bordereau de suivi des déchets non dangereux et/ou bon de pesée,\n- Attestation de recyclage des collecteurs des déchets,\n- Le registre de suivi des déchets dont le contenu est fixé par l’arrêté du 31 mai 2021.\nL’atteinte des objectifs de réemploi et de valorisation sera vérifiée sur la base des documents de traçabilité.",
+      "a_completer": [
+        {
+          "marqueur": "[fréquence des points d’avancement]",
+          "parametre": "frequence_reporting",
+          "aide": "Fiche : « tous les mois »"
+        },
+        {
+          "marqueur": "[AMO économie circulaire]",
+          "parametre": "amo_economie_circulaire",
+          "aide": "Intervenant en charge de l'économie circulaire (fiche : « l’AMO économie circulaire »)"
+        },
+        {
+          "marqueur": "[destinataires des documents de traçabilité]",
+          "parametre": "destinataires_tracabilite",
+          "aide": "Fiche : « la MOA, la MOE et l’AMO économie circulaire »"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "La fiche renvoie à la « Charte économie circulaire » de Plaine Commune (rubriques Contexte, Objectifs, Base-vie) et à ses outils de mise en relation (transfert.plainecommune.fr).",
+          "portee": "fiche",
+          "a_adapter": "Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence."
+        }
+      ]
+    },
+    {
+      "id": "eko-cctp-deconstruction-bilan",
+      "fiche_titre": "Éléments à destination du CCTP - Marché de travaux - Déconstruction",
+      "rubrique": "Prestations à la charge de l’entreprise > Réalisation d’un bilan de la démarche d’économie circulaire",
+      "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Tous PEM"
+      ],
+      "type_travaux": "transversal",
+      "strategies": [
+        "reemploi",
+        "reconditionnement",
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Déconstruction",
+        "Curage",
+        "Démolition"
+      ],
+      "texte": "A l’issue du chantier, l’intégralité des documents de suivi et de traçabilité des produits, équipements, matériaux et déchets tels que décrits au paragraphe « Mise en place d’une démarche rigoureuse de suivi et de traçabilité des produits, équipements, matériaux et déchets de chantier » devront être remis à [destinataires des documents de traçabilité].\nUn bilan devra également être réalisé par le Titulaire comprenant :\n- quantité de matériaux et déchets générés\n- taux de valorisation atteints - par type de matériaux et par type de valorisation (réemploi / réutilisation / recyclage)\n- liste des repreneurs et exutoires finaux.\nCe bilan pourra prendre la forme du tableau complété du Cerfa « Formulaire de récolement relatif au diagnostic portant sur la gestion des déchets issus de la démolition ».\nCe bilan devra être fourni au plus tard un mois avant la réunion procédant à la réception du chantier.",
+      "a_completer": [
+        {
+          "marqueur": "[destinataires des documents de traçabilité]",
+          "parametre": "destinataires_tracabilite",
+          "aide": "Fiche : « la MOA, la MOE et l’AMO économie circulaire »"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "La fiche renvoie à la « Charte économie circulaire » de Plaine Commune (rubriques Contexte, Objectifs, Base-vie) et à ses outils de mise en relation (transfert.plainecommune.fr).",
+          "portee": "fiche",
+          "a_adapter": "Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence."
+        }
+      ]
+    },
+    {
+      "id": "eko-briques-presentation",
+      "fiche_titre": "Clauses techniques pour la dépose de briques (réemploi) - Marché de travaux",
+      "rubrique": "Présentation de la démarche",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortant-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation",
+        "Espace extérieur"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Briques"
+      ],
+      "type_travaux": "transversal",
+      "strategies": [
+        "reemploi"
+      ],
+      "lots": [
+        "Déconstruction"
+      ],
+      "texte": "En phase Exécution, l’entreprise devra réaliser les missions suivantes, dans l’ordre, afin de permettre le réemploi (in situ ou ex situ) des briques présentes sur le projet de [type de projet]. Aussi, chacune de ces missions devra faire l’objet d’une restitution à la maitrise d’ouvrage, pour information et/ou validation de la méthodologie.\nIl s’agira de présenter les objectifs quantitatifs et qualitatifs fixés en phase étude ainsi que les principales données relatives au gisement. Ici, il est recommandé de joindre les documents synthétisant les informations recueillies en phase étude : plan de localisation, synthèse du pré diagnostic, photos, stratégie etc.\nIl sera demandé à l’entreprise de déposer [nombre de briques] briques, localisées à [localisation des briques] et ayant eu pour usage [usage d’origine]. Le tout de telle sorte à garantir leur qualité technique et esthétique pour leur réemploi futur.\nLes prestations suivantes seront à réaliser dans le cadre de ce marché : test de dépose complémentaire, recherche de l’exutoire, dépose soignée, tri, nettoyage, conditionnement et stockage, traçabilité.\nIl est précisé que les briques pour lesquelles il est question de dépose sélective ont été étudiées lors des phases étude précédentes et disposent de caractéristiques adaptées à une démarche de réemploi. Si toutefois les résultats d’une ou plusieurs missions détaillées plus bas, s’avéraient finalement peu encourageants (survenue d’éléments non connus en phase étude par exemple), les objectifs quantitatifs pourraient être révisés en accord avec la maitrise d’oeuvre et la maitrise d’ouvrage.",
+      "a_completer": [
+        {
+          "marqueur": "[type de projet]",
+          "parametre": "type_projet",
+          "aide": "« déconstruction », « réhabilitation » ou « aménagement »"
+        },
+        {
+          "marqueur": "[nombre de briques]",
+          "parametre": "quantite",
+          "aide": "Nombre de briques du gisement (fiche : « X briques »)"
+        },
+        {
+          "marqueur": "[localisation des briques]",
+          "parametre": "localisation",
+          "aide": "Emplacement dans le bâtiment (fiche : « à l’endroit Y »)"
+        },
+        {
+          "marqueur": "[usage d’origine]",
+          "parametre": "usage_origine",
+          "aide": "Usage d’origine des briques (fiche : « pour usage Z »)"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-briques-test-depose",
+      "fiche_titre": "Clauses techniques pour la dépose de briques (réemploi) - Marché de travaux",
+      "rubrique": "Le test de dépose complémentaire",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortant-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation",
+        "Espace extérieur"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Briques"
+      ],
+      "type_travaux": "depose",
+      "strategies": [
+        "reemploi"
+      ],
+      "lots": [
+        "Déconstruction"
+      ],
+      "texte": "Il sera demandé à l’entreprise, en amont de la dépose sélective de la totalité du gisement concerné par la démarche de réemploi, de réaliser un test de dépose complémentaire. Le rapport du pré test de dépose réalisé en phase AVP sera transmis et devra être challengé pour permettre une réadaptation de la méthodologie si cela semble nécessaire.\nIl sera demandé :\n- Une note amont descriptive de la méthodologie envisagée pour ce test, ainsi que les informations manquantes à récolter lors de ce test\n- Un rapport final présentant la méthodologie préférentielle pour la dépose sélective selon les retours du test (temps de dépose, moyens humains et matériels, niveau de difficulté etc.)\n- Une description des briques présentes (poids, dimensions, état, couleurs, liant etc.)\n- Les modalités de conditionnement préconisées.\nÀ l’issue de ce test de dépose et selon les résultats obtenus, une réévaluation des objectifs pourra être possible par un arbitrage de la MOA et de la MOE ; voire une réévaluation de l’opportunité d’activer – ou non - l’opération de dépose sélective.",
+      "a_completer": [],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-briques-recherche-repreneurs",
+      "fiche_titre": "Clauses techniques pour la dépose de briques (réemploi) - Marché de travaux",
+      "rubrique": "Recherche d’exutoires / repreneurs intéressés",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortant-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation",
+        "Espace extérieur"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Briques"
+      ],
+      "type_travaux": "transversal",
+      "strategies": [
+        "reemploi"
+      ],
+      "lots": [
+        "Déconstruction"
+      ],
+      "texte": "L’entreprise sera chargée d’identifier un ou plusieurs repreneurs pour les futures briques déposées. Elle pourra éventuellement se baser sur le travail de pré identification réalisé en phase études par la MOE.\nCes exutoires pourront être de différentes typologies : chantier de construction / réhabilitation / aménagement en cours, plateforme spécialisée dans la revente de matériaux de construction de réemploi, espace de stockage interne de la maitrise d’ouvrage pour ses futures opérations de construction / réhabilitation / aménagement etc.\nL’acteur identifié, ainsi que les principales modalités d’organisation de la reprise, seront à clarifier en amont avec la maitrise d’ouvrage et le MOE, puis en accord avec le repreneur / l’exutoire :\n- Don ou vente\n- Modalités de conditionnement\n- Transport du gisement\n- Traçabilité\n- Etc.",
+      "a_completer": [],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-briques-depose-selective",
+      "fiche_titre": "Clauses techniques pour la dépose de briques (réemploi) - Marché de travaux",
+      "rubrique": "La dépose sélective",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortant-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation",
+        "Espace extérieur"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Briques"
+      ],
+      "type_travaux": "depose",
+      "strategies": [
+        "reemploi"
+      ],
+      "lots": [
+        "Déconstruction"
+      ],
+      "texte": "Il sera demandé à l’entreprise de déconstruire le gisement de [nombre de briques] briques présenté plus haut, selon la méthodologie explicitée dans la stratégie rédigée par la maitrise d’œuvre, de façon à maximiser le taux de briques réemployables. L’entreprise devra proposer des moyens et une méthodologie pour sécuriser la dépose et réduire le taux de casse. Aussi, l’entreprise devra veiller à constituer des tas distincts pour les briques jugées conformes et les briques jugées non-conformes au réemploi.",
+      "a_completer": [
+        {
+          "marqueur": "[nombre de briques]",
+          "parametre": "quantite",
+          "aide": "Nombre de briques du gisement (fiche : « X briques »)"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-briques-tri",
+      "fiche_titre": "Clauses techniques pour la dépose de briques (réemploi) - Marché de travaux",
+      "rubrique": "Le tri",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortant-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation",
+        "Espace extérieur"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Briques"
+      ],
+      "type_travaux": "preparation",
+      "strategies": [
+        "reemploi"
+      ],
+      "lots": [
+        "Déconstruction"
+      ],
+      "texte": "Il sera demandé à l’entreprise de décrire dans son mémoire technique les moyens humains et matériels qu’elle mettra en œuvre pour réaliser l’opération de tri dans des conditions efficaces, sécurisées et adaptées à la stratégie.\nLes briques déconstruites devront être triées manuellement ou mécaniquement par l’entreprise pour récupérer d’une part les briques conformes pour un réemploi, des briques cassées et non-conformes au réemploi (se référer à la stratégie définie en phase étude) et qui seront valorisées en [filière des briques non conformes].\nLes informations suivantes seront à expliciter dans le mémoire technique :\n- Les moyens matériels mis en place et l’espace de tri des briques prévu - sa localisation et la surface des zones identifiées pour le tri des briques\n- Le nombre d’opérateurs en charge du tri des briques\n- La description des machines éventuelles et de leur utilisation\n- Les moyens mis en place pour garantir des conditions sécurisées et adaptées au travail des opérateurs en charge de la préparation des briques\n- La cadence de tri des briques",
+      "a_completer": [
+        {
+          "marqueur": "[filière des briques non conformes]",
+          "parametre": "filiere_non_conformes",
+          "aide": "Fiche : « valorisées en X » (non surligné sur la fiche, mais à compléter)"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-briques-nettoyage",
+      "fiche_titre": "Clauses techniques pour la dépose de briques (réemploi) - Marché de travaux",
+      "rubrique": "Le nettoyage",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortant-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation",
+        "Espace extérieur"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Briques"
+      ],
+      "type_travaux": "preparation",
+      "strategies": [
+        "reemploi"
+      ],
+      "lots": [
+        "Déconstruction"
+      ],
+      "texte": "Il sera demandé à l’entreprise de décrire dans son mémoire technique les moyens humains et matériels qu’elle mettra en œuvre pour réaliser l’opération de nettoyage dans des conditions efficaces, sécurisées et adaptées à la stratégie.\nLe nettoyage du mortier sur les briques pourra être réalisé manuellement par des opérateurs munis de marteau et de burin, ou mécaniquement via l’utilisation d’une machine.\nLes informations suivantes seront à expliciter dans le mémoire technique :\n- Les moyens matériels mis en place et l’espace de nettoyage des briques prévu - sa localisation et la surface des zones identifiées pour le nettoyage des briques\n- Le nombre d’opérateurs en charge du nettoyage des briques\n- La description des machines et de leur utilisation\n- Les moyens mis en place pour garantir des conditions sécurisées et adaptées au travail des opérateurs en charge de la préparation des briques\n- La cadence de nettoyage des briques",
+      "a_completer": [],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-briques-conditionnement-stockage",
+      "fiche_titre": "Clauses techniques pour la dépose de briques (réemploi) - Marché de travaux",
+      "rubrique": "Le conditionnement et le stockage",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortant-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation",
+        "Espace extérieur"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Briques"
+      ],
+      "type_travaux": "preparation",
+      "strategies": [
+        "reemploi"
+      ],
+      "lots": [
+        "Déconstruction"
+      ],
+      "texte": "Il sera demandé à l’entreprise de décrire dans son mémoire technique les moyens humains et matériels qu’elle mettra en œuvre pour réaliser les opérations de conditionnement et de stockage dans des conditions efficaces, sécurisées et adaptées à la stratégie.\nEn sortie du process de nettoyage, les briques devront être conditionnées par l’entreprise en palettes filmées. Par la suite, les palettes devront être stockées par l’entreprise dans [espace couvert de stockage], identifié en phase étude. Afin d’optimiser la zone de stockage, les palettes pourront être empilées sur quelques étages.",
+      "a_completer": [
+        {
+          "marqueur": "[espace couvert de stockage]",
+          "parametre": "zone_stockage",
+          "aide": "Espace couvert identifié en phase étude (fiche : « l’espace couvert X »)"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-briques-tracabilite",
+      "fiche_titre": "Clauses techniques pour la dépose de briques (réemploi) - Marché de travaux",
+      "rubrique": "La traçabilité",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortant-1",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation",
+        "Espace extérieur"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Briques"
+      ],
+      "type_travaux": "transversal",
+      "strategies": [
+        "reemploi"
+      ],
+      "lots": [
+        "Déconstruction"
+      ],
+      "texte": "Dès le début de la palettisation des briques, l’entreprise devra renseigner sur toutes les palettes les éléments suivants :\n- La date de palettisation\n- Le numéro de la palette\n- Le nombre de briques sur la palette\n- La provenance des briques\nLa mise en place d’une traçabilité rigoureuse est le moyen le plus fiable de valider l’objectif. Ainsi, à chaque réunion de chantier, l’entreprise devra fournir le tableau de suivi actualisé de récupération des briques mentionnant :\n- Le nombre de palettes de briques\n- Les dates de palettisation associées\n- Le nombre de briques par palette\nEnfin, l’entreprise sera chargée d’organiser et de suivre la démarche de cession. Elle devra fournir et faire signer une convention de cession à chaque repreneur des briques. Les informations suivantes devront y figurer :\n- Nom et adresse du repreneur, et du chantier récepteur\n- Nombre de palettes de briques\n- Dates de palettisation\n- Nombre de briques par palette\n- Caractéristiques du matériau : marque/fabricant ; dimensions ; état ; usage d’origine...\n- Conditions de dépose, de remise en état, stockage et de conditionnement\n- Transfert de propriété ; limitation de responsabilité ; modalités financières\n- Signatures des parties",
+      "a_completer": [],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-beton-test-curage",
+      "fiche_titre": "Clauses techniques pour la valorisation du béton - Marché de travaux",
+      "rubrique": "Travaux de curage",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortants-2",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Béton"
+      ],
+      "type_travaux": "depose",
+      "strategies": [
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Curage",
+        "Déconstruction"
+      ],
+      "texte": "Réalisation d’un test de curage spécifique sur le béton :\nL’entreprise titulaire du marché réalisera un test de curage du [matériaux indésirables concernés]. L’opération test permettra de tester la méthodologie, les moyens, les conditions, les coûts et la durée de l’opération afin d’évaluer la pertinence à étendre l’opération de curage au reste de béton présent sur le site.\nÀ l’issue de ce test de curage et selon les résultats obtenus - [complément aux tests du MOE] - un arbitrage sera établi avec la MOA et le MOE sur l’activation de l’opération de curage spécifique et l’activation de la valorisation du béton pour un usage en granulats pour la construction.",
+      "a_completer": [
+        {
+          "marqueur": "[matériaux indésirables concernés]",
+          "parametre": "indesirables_curage",
+          "aide": "Ex. enduit plâtre, isolant…"
+        },
+        {
+          "marqueur": "[complément aux tests du MOE]",
+          "parametre": "complement_tests_moe",
+          "aide": "Fiche : « et en complément des tests déjà réalisés par le MOE » (laisser vide si aucun test)"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-beton-curage-granulats-type1",
+      "fiche_titre": "Clauses techniques pour la valorisation du béton - Marché de travaux",
+      "rubrique": "Travaux de curage > Valorisation du béton en granulats pour la construction",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortants-2",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Béton"
+      ],
+      "type_travaux": "depose",
+      "strategies": [
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Curage",
+        "Déconstruction"
+      ],
+      "texte": "Tous les matériaux indésirables [matériaux indésirables : liste, quantité, localisation] qui nuiraient à la valorisation du béton en granulats type 1 devront être déposés en phase de curage. Le titulaire du marché de démolition effectuera un tri à la source en curage afin d’éliminer les matériaux et éléments indésirables. Le curage devra être réalisé de manière à respecter la norme NF EN 206+A2/CN.",
+      "a_completer": [
+        {
+          "marqueur": "[matériaux indésirables : liste, quantité, localisation]",
+          "parametre": "indesirables_liste",
+          "aide": "Matériaux indésirables spécifiques à l’opération, avec quantité et localisation"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-beton-curage-granulats-vrd",
+      "fiche_titre": "Clauses techniques pour la valorisation du béton - Marché de travaux",
+      "rubrique": "Travaux de curage > Valorisation du béton en granulats VRD",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortants-2",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Béton"
+      ],
+      "type_travaux": "depose",
+      "strategies": [
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Curage",
+        "Déconstruction"
+      ],
+      "texte": "Pour les bétons au-dessus des seuils, on privilégiera un usage en VRD, en s’assurant du respect des seuils ci-dessous :\nTous les matériaux indésirables [matériaux indésirables : liste, quantité, localisation] qui nuiraient à la valorisation du béton devront être déposés en phase de curage. Le titulaire du marché de démolition effectuera un tri à la source en curage afin d’éliminer les matériaux et éléments indésirables. Le curage devra être réalisé de manière à respecter ces seuils.\n(*) Essais à réaliser selon les guides suivants : la note d’application numéro 22 (février 2011) « Classification et aide au choix des matériaux granulaires recyclés » de l’IDDRIM, CEREMA (Guide 2014), guide d’acceptabilité environnementale de matériaux alternatifs en technique routière du Cerema (2016).",
+      "a_completer": [
+        {
+          "marqueur": "[matériaux indésirables : liste, quantité, localisation]",
+          "parametre": "indesirables_liste",
+          "aide": "Matériaux indésirables spécifiques à l’opération, avec quantité et localisation"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-beton-test-demolition",
+      "fiche_titre": "Clauses techniques pour la valorisation du béton - Marché de travaux",
+      "rubrique": "Travaux de démolition",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortants-2",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Béton"
+      ],
+      "type_travaux": "depose",
+      "strategies": [
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Démolition",
+        "Déconstruction"
+      ],
+      "texte": "Réalisation d’un test de déconstruction sélective pour isoler le béton des autres matériaux\nL’entreprise titulaire du marché réalisera un test de déconstruction sélective pour isoler le béton des autres matériaux indésirables [matériaux indésirables à isoler].\nL’opération test permettra de tester la faisabilité technique (méthodologie, moyen, cout, durée) de l’opération afin d’évaluer la pertinence d’étendre l’opération de déconstruction sélective au reste du site.\nAprès le test de déconstruction, il est conseillé de faire une caractérisation supplémentaire à celle réalisée en phase AVP. En effet après cette étape le béton du test est plus représentatif du produit final que le béton prélevé en phase AVP. La caractérisation supplémentaire reprendra les analyses de la phase AVP selon la norme NF 206 et permettra de prouver aux potentiels repreneurs la qualité du gisement.\nA l’issue de ce test de déconstruction sélective et selon les résultats obtenus, un arbitrage sera établi avec la MOA et le MOE sur l’activation de l’opération de déconstruction sélective et sur l’activation de la valorisation du béton pour un usage en granulats pour la construction.",
+      "a_completer": [
+        {
+          "marqueur": "[matériaux indésirables à isoler]",
+          "parametre": "indesirables_demolition",
+          "aide": "Ex. mâchefer, brique…"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-beton-demolition-granulats-type1",
+      "fiche_titre": "Clauses techniques pour la valorisation du béton - Marché de travaux",
+      "rubrique": "Travaux de démolition > Valorisation du béton en granulats pour la construction",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortants-2",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Béton"
+      ],
+      "type_travaux": "depose",
+      "strategies": [
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Démolition",
+        "Déconstruction"
+      ],
+      "texte": "« Description des matériaux présents sur le site à déconstruire :\nLe bâtiment est composé de [matériaux et localisations].\nTri à la source des matériaux en déconstruction :\nLes matériaux devront être démolis séparément selon leur nature pour remplir les objectifs de valorisation conformément au CCTP. Les matériaux de déconstruction devront être également séparés selon leur nature, au cours des opérations suivantes : transport, manutention et stockage.\nDes sections d’entreposages distinctes et identifiées seront établies en fonction des catégories de matériaux.\nLe bâtiment devra être déconstruit de façon à séparer [matériaux autres que le béton à séparer] des bétons à destination d’une valorisation en granulats type 1. En effet, la présence de briques dans les granulats est responsable de la diminution des performances mécaniques et physiques du béton et peuvent notamment perturber l’hydratation du ciment et compromettre la durabilité du béton durci.",
+      "a_completer": [
+        {
+          "marqueur": "[matériaux et localisations]",
+          "parametre": "materiaux_localisations",
+          "aide": "Liste « matériau (béton, brique, pierres…) + localisation (murs intérieurs, murs extérieurs, planchers, poteaux…) », séparés par « ; »"
+        },
+        {
+          "marqueur": "[matériaux autres que le béton à séparer]",
+          "parametre": "materiaux_a_separer",
+          "aide": "Ex. brique, mâchefer…"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-beton-demolition-granulats-vrd",
+      "fiche_titre": "Clauses techniques pour la valorisation du béton - Marché de travaux",
+      "rubrique": "Travaux de démolition > Valorisation du béton en granulats VRD",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortants-2",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Béton"
+      ],
+      "type_travaux": "depose",
+      "strategies": [
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Démolition",
+        "Déconstruction"
+      ],
+      "texte": "Description des matériaux présents sur le site à déconstruire :\nLe bâtiment est composé de [matériaux et localisations].\nTri à la source des matériaux en déconstruction :\nLes matériaux devront être démolis séparément selon leur nature pour remplir les objectifs de valorisation conformément au CCTP. Les matériaux de déconstruction devront être également séparés selon leur nature, au cours des opérations suivantes : transport, manutention et stockage.\nDes sections d’entreposages distinctes et identifiées seront établies en fonction des catégories de matériaux.",
+      "a_completer": [
+        {
+          "marqueur": "[matériaux et localisations]",
+          "parametre": "materiaux_localisations",
+          "aide": "Liste « matériau (béton, brique, pierres…) + localisation (murs intérieurs, murs extérieurs, planchers, poteaux…) », séparés par « ; »"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-beton-granulats-type1",
+      "fiche_titre": "Clauses techniques pour la valorisation du béton - Marché de travaux",
+      "rubrique": "Moyen de préparation des granulats de béton pour une valorisation en granulats type 1",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortants-2",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Béton"
+      ],
+      "type_travaux": "preparation",
+      "strategies": [
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Démolition",
+        "Déconstruction"
+      ],
+      "texte": "Les étapes de préparation sont laissées au choix du titulaire, mais devront garantir le résultat attendu : la production de granulats de type 1 conforme à la norme NF EN 206+A2/CN et au marquage CE obligatoire pour leur mise sur le marché. Le titulaire peut soit réaliser les granulats sur site pour les revendre ou pour les utiliser dans le projet, soit les envoyer sur une plateforme spécialisée dans la production de granulats.",
+      "a_completer": [],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-beton-granulats-vrd",
+      "fiche_titre": "Clauses techniques pour la valorisation du béton - Marché de travaux",
+      "rubrique": "Moyen de préparation du béton pour une valorisation en granulats VRD",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortants-2",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Béton"
+      ],
+      "type_travaux": "preparation",
+      "strategies": [
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Démolition",
+        "Déconstruction"
+      ],
+      "texte": "Les étapes de préparation sont laissées au choix du titulaire, mais devront garantir le résultat attendu : la production de granulats pour la technique routière [usage des granulats]. Le titulaire peut soit réaliser les granulats sur site pour les revendre ou pour les utiliser dans le projet, soit les envoyer sur une plateforme spécialisée dans la production de granulats.",
+      "a_completer": [
+        {
+          "marqueur": "[usage des granulats]",
+          "parametre": "usage_granulats",
+          "aide": "Usage en technique routière / VRD visé"
+        }
+      ],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-beton-tracabilite-type1",
+      "fiche_titre": "Clauses techniques pour la valorisation du béton - Marché de travaux",
+      "rubrique": "Traçabilité des matériaux > Valorisation du béton en granulats pour la construction",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortants-2",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Béton"
+      ],
+      "type_travaux": "transversal",
+      "strategies": [
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Démolition",
+        "Déconstruction"
+      ],
+      "texte": "La mise en place d’une traçabilité rigoureuse est le moyen le plus fiable de valider l’objectif. La maîtrise d’ouvrage souhaite donc récupérer les documents de traçabilité sur l’évacuation et la valorisation des bétons :\n- Dans le cas d’une préparation des granulats sur le chantier de déconstruction : le titulaire du marché de déconstruction transmettra à la MOA et MOE : les bons de pesées, les fiches produits de caractérisation des granulats de béton réalisés selon la norme NF EN 206+A2/CN conforme au marquage CE.\n- Dans le cas d’une reprise des gravats de béton par une plateforme hors site avec une massification du gravât de béton issu d’autres chantiers : le titulaire du marché de déconstruction transmettra à la MOA et MOE : un certificat d’acceptation préalable, les BSD, les bons de pesée et le registre déchets intégrant des gravats de béton et un certificat de valorisation effective en granulat type 1.",
+      "a_completer": [],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    },
+    {
+      "id": "eko-beton-tracabilite-vrd",
+      "fiche_titre": "Clauses techniques pour la valorisation du béton - Marché de travaux",
+      "rubrique": "Traçabilité des matériaux > Valorisation du béton en granulats VRD",
+      "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortants-2",
+      "date_consultation": "2026-12-02",
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation"
+      ],
+      "marche": [
+        "Travaux"
+      ],
+      "document": "CCTP",
+      "pem": [
+        "Béton"
+      ],
+      "type_travaux": "transversal",
+      "strategies": [
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Démolition",
+        "Déconstruction"
+      ],
+      "texte": "La mise en place d’une traçabilité rigoureuse est le moyen le plus fiable de valider l’objectif. La maîtrise d’ouvrage souhaite donc récupérer les documents de traçabilité de l’évacuation et de la valorisation des bétons.\nDans le cas d’une préparation des granulats sur le chantier de déconstruction : le titulaire du marché de déconstruction transmettra à la MOA et MOE : les bons de pesées, les fiches produits de caractérisation des granulats de béton réalisés selon la note d’application numéro 22 (février 2011) « Classification et aide au choix des matériaux granulaires recyclés » de l’IDDRIM ; et du CEREMA (Guide 2014) « Guide d’acceptabilité environnementale de matériaux alternatifs en technique routière du Cerema (2016) ».\nDans le cas d’une reprise des gravats de béton par une plateforme hors site avec une massification du gravât de béton issus d’autres chantiers : le titulaire du marché de déconstruction transmettra à la MOA et MOE : un certification d’acceptation préalable, les BSD ,les bons de pesée, le registre déchets intégrant des gravats de béton, et une attestation fournie par la plateforme de recyclage attestant que les gravats provenant du chantier ont été réceptionnés et préparés en granulats sur leur plateforme pour une valorisation en technique routière / VRD.",
+      "a_completer": [],
+      "mentions_territoriales": [
+        {
+          "acteur": "Plaine Commune",
+          "objet": "Fiche rédigée dans le cadre du projet « Métabolisme urbain 2 » de Plaine Commune, mise en ligne avec le soutien de la Métropole du Grand Paris (crédits de la fiche).",
+          "portee": "fiche",
+          "a_adapter": "Vérifier que les modalités citées valent pour le territoire réel du chantier."
+        }
+      ]
+    }
+  ]
+}
