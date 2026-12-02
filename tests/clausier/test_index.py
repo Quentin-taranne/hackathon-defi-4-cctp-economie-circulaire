@@ -126,3 +126,19 @@ def test_completer_texte_parametre_manquant_liste_une_fois(clause):
     clause["texte"] += " [autre]"
     _, manquants = completer_texte(clause, {})
     assert manquants == ["quantite", "localisation"]
+
+
+def test_english_api_reads_real_and_example_files():
+    from clausier.index import (
+        EXAMPLE_INDEX,
+        EXAMPLE_PEM_TABLE,
+        INDEX_PATH,
+        PEM_TABLE_PATH,
+        load_index,
+        load_pem_table,
+    )
+
+    assert load_index() == charger_index(INDEX_PATH)["clauses"]
+    assert load_pem_table() == charger_table(PEM_TABLE_PATH)
+    assert load_index(EXAMPLE_INDEX)[0]["id"] == "eko-cctp-deconstruction-depose-soignee"
+    assert load_pem_table(EXAMPLE_PEM_TABLE)["defaut"] == "Tous PEM"

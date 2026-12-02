@@ -14,13 +14,11 @@ from exports.tracking import export_tracking
 todo = pytest.mark.xfail(raises=NotImplementedError, reason="P2: to implement")
 
 
-@todo
 def test_load_example_index_and_pem_table():
     assert load_index(EXAMPLE_INDEX) == load_example("clauses_index.example.json")["clauses"]
     assert load_pem_table(EXAMPLE_PEM_TABLE) == load_example("flux_to_pem.example.json")
 
 
-@todo
 def test_tracking_matches_example(tmp_path, example_propositions):
     path = export_tracking(example_propositions, tmp_path / "suivi.csv")
     expected = (EXAMPLES_DIR / "suivi.example.csv").read_text(encoding="utf-8")

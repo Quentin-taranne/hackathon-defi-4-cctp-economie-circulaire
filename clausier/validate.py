@@ -17,12 +17,12 @@ DOCUMENTS = {"CCTP", "CCAP", "DPGF/BPU", "Règlement de consultation", "Acte d'e
 PEMS = {"Tous PEM", "Béton", "Briques", "Substrats fertiles", "Enrobés", "Pavés et bordures pierre"}
 TYPES_TRAVAUX = {"depose", "preparation", "fourniture_pose", "transversal"}
 STRATEGIES = {"reemploi", "reconditionnement", "gestion_dechets"}
-LOTS = {
+LOTS = (
     "Déconstruction", "Curage", "Désamiantage", "Démolition",
     "Lot 1 Maçonnerie", "Lot 2 Charpente couverture", "Lot 3 Étanchéité", "Lot 4 Menuiseries",
     "Lot 5 Plâtrerie", "Lot 6 Plomberie sanitaire chauffage gaz", "Lot 7 Électricité & ventilation",
     "Lot 8 Chape liquide", "Lot 9 Carrelage & faïence", "Lot 10 Revêtement sol souple", "Lot 11 Peinture",
-}
+)
 CATEGORIES_TRI = [
     "papier_carton", "metal", "plastique", "verre", "bois",
     "fraction_minerale", "platre", "textiles", "biodechets",
