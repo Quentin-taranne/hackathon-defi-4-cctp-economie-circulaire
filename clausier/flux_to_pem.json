@@ -1,0 +1,186 @@
+{
+  "contract_version": "0.1",
+  "source": "PEM : étiquettes du filtre « Produits, équipements et matériaux » de https://www.ekopolis.fr/clausier (consulté le 2026-12-02). Catégories de tri : note des organisateurs (9 flux), cohérente avec le « Tri 8 flux » de la fiche CCTP déconstruction (articles D. 543-280 et suivants du code de l’environnement) + biodéchets.",
+  "date_consultation": "2026-12-02",
+  "regle": "Comparaison insensible à la casse, aux accents et au pluriel (normaliser avant lookup). Un flux absent prend pem = « defaut » et categorie_tri = null. Les fiches « Tous PEM » s'appliquent à tous les flux. categorie_tri ne filtre pas les clauses.",
+  "defaut": "Tous PEM",
+  "categories_tri": [
+    "papier_carton",
+    "metal",
+    "plastique",
+    "verre",
+    "bois",
+    "fraction_minerale",
+    "platre",
+    "textiles",
+    "biodechets"
+  ],
+  "correspondances": [
+    {
+      "flux": "Béton",
+      "pem": "Béton",
+      "categorie_tri": "fraction_minerale"
+    },
+    {
+      "flux": "Brique",
+      "pem": "Briques",
+      "categorie_tri": "fraction_minerale"
+    },
+    {
+      "flux": "Tuile",
+      "pem": "Tous PEM",
+      "categorie_tri": "fraction_minerale"
+    },
+    {
+      "flux": "Pierre",
+      "pem": "Pavés et bordures pierre",
+      "categorie_tri": "fraction_minerale",
+      "a_confirmer": true,
+      "note": "PEM seulement pour pavés et bordures ; une pierre de taille de façade relèverait de « Tous PEM »"
+    },
+    {
+      "flux": "Pavé",
+      "pem": "Pavés et bordures pierre",
+      "categorie_tri": "fraction_minerale"
+    },
+    {
+      "flux": "Bordure",
+      "pem": "Pavés et bordures pierre",
+      "categorie_tri": "fraction_minerale"
+    },
+    {
+      "flux": "Enrobé",
+      "pem": "Enrobés",
+      "categorie_tri": null,
+      "a_confirmer": true,
+      "note": "Enrobé bitumineux : hors des 9 flux listés"
+    },
+    {
+      "flux": "Terre",
+      "pem": "Substrats fertiles",
+      "categorie_tri": null,
+      "a_confirmer": true,
+      "note": "PEM seulement si terre végétale / substrat ; terres excavées hors des 9 flux"
+    },
+    {
+      "flux": "Terre végétale",
+      "pem": "Substrats fertiles",
+      "categorie_tri": null,
+      "a_confirmer": true,
+      "note": "Hors des 9 flux listés"
+    },
+    {
+      "flux": "Bois",
+      "pem": "Tous PEM",
+      "categorie_tri": "bois"
+    },
+    {
+      "flux": "Palette",
+      "pem": "Tous PEM",
+      "categorie_tri": "bois"
+    },
+    {
+      "flux": "Métaux",
+      "pem": "Tous PEM",
+      "categorie_tri": "metal"
+    },
+    {
+      "flux": "Câble",
+      "pem": "Tous PEM",
+      "categorie_tri": "metal",
+      "a_confirmer": true,
+      "note": "Câble gainé : métal + plastique"
+    },
+    {
+      "flux": "Plâtre",
+      "pem": "Tous PEM",
+      "categorie_tri": "platre"
+    },
+    {
+      "flux": "Verre plat",
+      "pem": "Tous PEM",
+      "categorie_tri": "verre"
+    },
+    {
+      "flux": "Menuiserie",
+      "pem": "Tous PEM",
+      "categorie_tri": null,
+      "a_confirmer": true,
+      "note": "Élément mixte (bois / métal / verre)"
+    },
+    {
+      "flux": "Plastique",
+      "pem": "Tous PEM",
+      "categorie_tri": "plastique"
+    },
+    {
+      "flux": "Carton",
+      "pem": "Tous PEM",
+      "categorie_tri": "papier_carton"
+    },
+    {
+      "flux": "Déchets non dangereux",
+      "pem": "Tous PEM",
+      "categorie_tri": null,
+      "note": "Mélange : pas de catégorie unique"
+    },
+    {
+      "flux": "Moellon",
+      "pem": "Tous PEM",
+      "categorie_tri": "fraction_minerale",
+      "note": "Moellons en pierre : la fiche CCTP déconstruction les cite parmi les éléments structurels réemployables"
+    },
+    {
+      "flux": "Céramique",
+      "pem": "Tous PEM",
+      "categorie_tri": "fraction_minerale"
+    },
+    {
+      "flux": "Carrelage",
+      "pem": "Tous PEM",
+      "categorie_tri": "fraction_minerale"
+    },
+    {
+      "flux": "Gravats",
+      "pem": "Béton",
+      "categorie_tri": "fraction_minerale",
+      "a_confirmer": true,
+      "note": "Gravats en mélange : PEM Béton seulement s'ils sont majoritairement en béton"
+    },
+    {
+      "flux": "Papier",
+      "pem": "Tous PEM",
+      "categorie_tri": "papier_carton"
+    },
+    {
+      "flux": "Verre",
+      "pem": "Tous PEM",
+      "categorie_tri": "verre"
+    },
+    {
+      "flux": "Textile",
+      "pem": "Tous PEM",
+      "categorie_tri": "textiles"
+    },
+    {
+      "flux": "Charpente",
+      "pem": "Tous PEM",
+      "categorie_tri": null,
+      "a_confirmer": true,
+      "note": "Charpente bois ou métallique : catégorie selon le matériau"
+    },
+    {
+      "flux": "Isolant",
+      "pem": "Tous PEM",
+      "categorie_tri": null,
+      "a_confirmer": true,
+      "note": "Hors des 9 flux listés (laine minérale, polystyrène…)"
+    },
+    {
+      "flux": "DEEE",
+      "pem": "Tous PEM",
+      "categorie_tri": null,
+      "note": "Filière REP dédiée (DEEE), hors des 9 flux"
+    }
+  ]
+}
