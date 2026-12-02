@@ -48,6 +48,7 @@ Toute la documentation de travail est dans [`docs/`](docs/) :
 - [`docs/CONTRACTS.md`](docs/CONTRACTS.md) : formats de données partagés (**source de vérité**) et correspondance colonnes Excel → champs
 - [`docs/DEMO.md`](docs/DEMO.md) : scénario de démo pas à pas et critère de réussite
 - [`docs/RESOURCES.md`](docs/RESOURCES.md) : inventaire des ressources reçues
+- [`docs/CLAUSIER.md`](docs/CLAUSIER.md) : explication du clausier (P2), lancement et tests
 
 Exemples **fictifs** cohérents entre eux : [`examples/`](examples/). Code : [`core/`](core/) (données & moteur), [`clausier/`](clausier/) (index Ekopolis), [`exports/`](exports/) (DOCX & suivi), [`ui/`](ui/) (interface).
 
