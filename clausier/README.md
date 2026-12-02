@@ -7,3 +7,8 @@ Index local des passages du [clausier Ekopolis](https://www.ekopolis.fr/clausier
 - Tâches : [`docs/TASKS.md`](../docs/TASKS.md#p2--clausier--exports-clausier-exports).
 
 > Consulter uniquement les pages publiques ; ne jamais transmettre de données de l'opération.
+
+## Code
+
+- `index.py` : `load_index()`, `load_pem_table()` ; données réelles dans `data/`.
+- « Fini » : `tests/test_clausier_exports.py::test_load_example_index_and_pem_table` passe.

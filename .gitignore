@@ -6,9 +6,16 @@ starter-pack/*.xlsx
 
 # Ressources organisateurs : potentiellement confidentielles, jamais versionnées sans accord
 ressources/
+CCTP.pdf
 
 # Exception : données d'exemple FICTIVES (collecteurs inventés) — n'y placez jamais un export réel
 !examples/*.csv
 
 # Sorties générées (DOCX par lot, fichiers de suivi, propositions)
 out/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
