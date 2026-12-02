@@ -16,7 +16,7 @@
 |---|---|---|---|
 | 1 | Début (≈ 20 min) | Relire et valider ensemble `CONTRACTS.md` + `examples/`, choisir la stack | Contrats v0.1 figés, points à confirmer répartis |
 | 2 | Fin de matinée | **Palier 1 de bout en bout** sur `examples/` puis sur le vrai fichier (lignes 2 et 3) | Démo interne, même maquette si une brique est simulée |
-| 3 | Après-midi | **Un seul** palier en plus : 2 (comparer deux candidats + différences source / adaptation) **ou** 3 (second fichier fictif via l'appel sans UI) | Choix fait au jalon 2 |
+| 3 | Après-midi | **Un seul** palier en plus : 2 (comparer deux candidats + différences source / adaptation) **ou** 3 (second fichier fictif via l'appel sans UI) **ou** l'extension « matrice lots × 9 flux » (voir plus bas) | Choix fait au jalon 2 |
 | 4 | Dernière heure | Gel du code, README, répétition de la démo × 2 | Tag `demo` |
 
 ---
@@ -68,8 +68,9 @@
 - [ ] Remplacer les textes `[EXEMPLE – …]` par les passages réels (citer la source, ne pas reformuler).
 - [ ] Ne jamais envoyer de données de l'opération à Ekopolis (consultation simple des pages publiques).
 
-### Table flux → PEM
+### Table flux → PEM et catégorie de tri
 - [ ] Étiquettes Ekopolis : Béton, Briques, Substrats fertiles, Enrobés, Pavés et bordures pierre ; sinon « Tous PEM ».
+- [ ] `categorie_tri` selon les 9 flux de la note des organisateurs ([CONTRACTS §6](CONTRACTS.md#6-table-flux--pem-et-catégorie-de-tri-p2)) ; `null` pour les flux mixtes.
 - [ ] Couvrir les libellés de flux du vrai fichier (vérifiés par P1, sans recopier les données hors du poste) et lever les `a_confirmer`.
 
 ### Exports
@@ -112,9 +113,17 @@
 
 ---
 
+## Extensions (après le palier 1 uniquement)
+
+D'après la note des organisateurs et les documents reçus ([RESOURCES](RESOURCES.md)). À ne lancer que si le palier 1 tourne de bout en bout.
+
+- [ ] **Matrice lots × 9 flux** ([CONTRACTS §12](CONTRACTS.md#12-extension--matrice-lots--9-flux)) : P1 propage `categorie_tri` dans les propositions ; P2 génère `out/matrice.csv` à côté du suivi ; P3 l'affiche (cases à 0 grisées, clic sur une case → propositions concernées).
+- [ ] **Côté construction (demande)** : P2 indexe les clauses types du guide CSTB `X.0.5.4.1 Produits de réemploi`, `X.0.5.4.2 Produits neufs circulaires` et `X.0.5.4.3 Formations` (`source: "cstb"`, `type_travaux: "fourniture_pose"`, `lots` = lots de construction) ; P1 les propose quand le lot choisi est un lot de construction. Cela couvre le palier 2 « dépose et repose dans des lots différents » (ex. dépose de briques en Déconstruction, repose en Lot 1 Maçonnerie).
+- [ ] **Restitution** (P3) : montrer l'avant / après avec `CCTP.pdf` (CCTP classique, aucune clause d'économie circulaire) et l'endroit où insérer les clauses : la partie « A. Généralités » de chaque lot, comme le prévoit la structure `X.0.5.4` du guide CSTB.
+
 ## Décisions à prendre au jalon 1
 
 - [ ] Stack (langage, UI, lib XLSX, lib DOCX).
 - [ ] Vocabulaire des lots.
-- [ ] Palier visé l'après-midi (2 ou 3).
+- [ ] Palier visé l'après-midi (2, 3 ou matrice).
 - [ ] Qui pose les questions au référent AGYRE ([CONTRACTS §11](CONTRACTS.md#11-points-à-confirmer)).

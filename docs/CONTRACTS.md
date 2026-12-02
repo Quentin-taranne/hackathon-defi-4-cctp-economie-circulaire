@@ -16,6 +16,7 @@
 9. [Ligne de suivi](#9-ligne-de-suivi-p2)
 10. [Interface du moteur et règles de correspondance](#10-interface-du-moteur-et-règles-de-correspondance)
 11. [Points à confirmer](#11-points-à-confirmer)
+12. [Extension : matrice lots × 9 flux](#12-extension--matrice-lots--9-flux)
 
 ---
 
@@ -55,7 +56,8 @@
 |---|---|---|---|
 | FluxEntry | P1 | P3, P1 (moteur) | [`examples/flux_entries.example.json`](../examples/flux_entries.example.json) |
 | Clause | P2 | P1 (moteur), P3 (affichage source) | [`examples/clause.example.json`](../examples/clause.example.json), [`examples/clauses_index.example.json`](../examples/clauses_index.example.json) |
-| Table flux → PEM | P2 | P1 | [`examples/flux_to_pem.example.json`](../examples/flux_to_pem.example.json) |
+| Table flux → PEM et catégorie de tri | P2 | P1 | [`examples/flux_to_pem.example.json`](../examples/flux_to_pem.example.json) |
+| Matrice lots × 9 flux (extension) | P2 | P3, AGYRE | [`examples/matrice.example.csv`](../examples/matrice.example.csv) |
 | RedacteurInput | P3 (UI) ou fichier (CLI) | P1 | [`examples/redacteur_inputs.example.json`](../examples/redacteur_inputs.example.json) |
 | Proposition | P1, mise à jour par P3 | P2 (exports), P3 | [`examples/propositions.example.json`](../examples/propositions.example.json) |
 | Ligne de suivi | P2 | AGYRE, jury | [`examples/suivi.example.csv`](../examples/suivi.example.csv) |
@@ -142,22 +144,38 @@ Un **passage** = une rubrique (ou sous-rubrique) d'une fiche Ekopolis. Une fiche
 | `a_completer` | object[] | oui | Éléments **surlignés** sur la fiche : `{ marqueur, parametre, aide }`. `parametre` = clé attendue dans `parametres_chantier`. `[]` si rien à compléter. |
 | `mentions_territoriales` | object[] | oui | `{ acteur, objet, portee, a_adapter }`. `portee` : `rubrique` (cité dans le texte du passage) ou `fiche` (contexte ou crédits de la fiche). `[]` si aucune. |
 
-**Vocabulaire des lots (proposition, à valider)** : `Déconstruction`, `Curage`, `Démolition`, `Désamiantage`, `Gros œuvre`, `VRD`, `Second œuvre`. Le rédacteur peut saisir un libellé libre ; le moteur compare après normalisation.
+**Vocabulaire des lots** (le rédacteur peut saisir un libellé libre ; le moteur compare après normalisation) :
+
+| Famille | Lots | Côté | Source |
+|---|---|---|---|
+| Déconstruction | `Déconstruction`, `Curage`, `Désamiantage`, `Démolition` | **Offre** de ressources (gisements) — c'est le CCTP visé par le sujet | Sujet, Ekopolis |
+| Construction | `Lot 1 Maçonnerie`, `Lot 2 Charpente couverture`, `Lot 3 Étanchéité`, `Lot 4 Menuiseries`, `Lot 5 Plâtrerie`, `Lot 6 Plomberie sanitaire chauffage gaz`, `Lot 7 Électricité & ventilation`, `Lot 8 Chape liquide`, `Lot 9 Carrelage & faïence`, `Lot 10 Revêtement sol souple`, `Lot 11 Peinture` | **Demande** de ressources (repose, `fourniture_pose`) | Note des organisateurs + `CCTP.pdf` (liste indicative) |
+
+La démo du palier 1 n'utilise que `Déconstruction`. Les lots de construction servent au palier 2 (dépose et repose dans des lots différents) et à la matrice ([§12](#12-extension--matrice-lots--9-flux)).
+
+| Champ optionnel | Type | Description |
+|---|---|---|
+| `source` | `"ekopolis"` \| `"cstb"` | Défaut `"ekopolis"`. `"cstb"` = clause type du guide CSTB (extension, voir [RESOURCES](RESOURCES.md)) ; `url` pointe alors vers la page de téléchargement du guide et `rubrique` reprend la numérotation (`X.0.5.4.1 - Produits de réemploi`). |
 
 **Type de travaux** : `depose` = dépose soignée, dépose sélective, curage, démolition. `preparation` = tri, nettoyage, conditionnement, stockage, préparation de granulats. `fourniture_pose` = repose ou mise en œuvre de matériaux de réemploi. `transversal` = suivi, traçabilité, bilan, objectifs (hors filtre de geste, voir §10).
 
 Exemple : [`examples/clause.example.json`](../examples/clause.example.json).
 
-## 6. Table flux → PEM (P2)
+## 6. Table flux → PEM et catégorie de tri (P2)
 
-Relie le libellé « Flux concernés » de l'export aux étiquettes PEM d'Ekopolis.
+Relie le libellé « Flux concernés » de l'export :
+- aux **étiquettes PEM d'Ekopolis** (pour trouver les clauses) ;
+- à la **typologie à 9 flux** donnée par les organisateurs (pour classer et pour la matrice du §12).
 
 | Champ | Type | Oblig. | Description |
 |---|---|---|---|
 | `defaut` | string | oui | `"Tous PEM"`. |
-| `correspondances[]` | object[] | oui | `{ flux, pem, a_confirmer?, note? }`. |
+| `categories_tri` | string[] | oui | Les 9 valeurs admises (ci-dessous). |
+| `correspondances[]` | object[] | oui | `{ flux, pem, categorie_tri, a_confirmer?, note? }`. `categorie_tri` vaut `null` si le flux est mixte ou hors des 9 flux. |
 
-Règle : normaliser le libellé (minuscules, sans accents, singulier) avant la recherche. Si le flux est absent, `pem = "Tous PEM"`. Une clause s'applique à un flux si `clause.pem` contient le PEM du flux **ou** `"Tous PEM"`.
+**Catégories de tri** (`categorie_tri`) : `papier_carton`, `metal`, `plastique`, `verre`, `bois`, `fraction_minerale` (béton, briques, tuiles, céramiques, pierres), `platre`, `textiles`, `biodechets`.
+
+Règle : normaliser le libellé (minuscules, sans accents, singulier) avant la recherche. Si le flux est absent, `pem = "Tous PEM"` et `categorie_tri = null`. Une clause s'applique à un flux si `clause.pem` contient le PEM du flux **ou** `"Tous PEM"`. La catégorie de tri **ne filtre pas** les clauses : elle sert au classement et à la matrice.
 
 Exemple : [`examples/flux_to_pem.example.json`](../examples/flux_to_pem.example.json).
 
@@ -196,6 +214,7 @@ Exemple : [`examples/redacteur_inputs.example.json`](../examples/redacteur_input
 | `texte_adapte` | string \| null | oui | Texte modifié par le rédacteur. `null` tant qu'il n'a pas édité. |
 | `decision_redacteur` | object \| null | oui | `{ decision: "validee"\|"ecartee"\|"en_attente", motif: string\|null, date }`. `null` tant qu'il n'a pas décidé. |
 | `candidats_alternatifs` | string[] | non | Autres `clause_id` compatibles (sert au palier 2 « comparer »). |
+| `categorie_tri` | enum \| null | non | Catégorie à 9 flux du flux ([§6](#6-table-flux--pem-et-catégorie-de-tri-p2)). Sert à la matrice. |
 
 **Statuts**
 
@@ -283,3 +302,17 @@ Le nom du collecteur ou `favori` ne doivent **jamais** lever une attente.
 | 4 | Vocabulaire des lots | Tous | Jalon 1. |
 | 5 | Règle de classement (§10, étape 6) | P1 | La démo attend `eko-cctp-deconstruction-depose-soignee` en tête pour Brique / reemploi / Déconstruction. |
 | 6 | Ancres d'URL par rubrique sur Ekopolis | P2 | À la lecture des fiches. |
+| 7 | Typologie des flux : la note parle de « tri 7 flux » mais en liste 9 ; la fiche Ekopolis parle de « Tri 8 flux » | Tous | On retient les **9 catégories** de la note ; question au référent AGYRE. |
+| 8 | `categorie_tri` des flux mixtes (Menuiserie, Câble, Déchets non dangereux, Enrobé, Terre) | P2 | `null` + `a_confirmer` en attendant. |
+
+## 12. Extension : matrice lots × 9 flux
+
+> À faire **après** le palier 1 (« une fois que vous aurez déjà bien avancé », note des organisateurs).
+
+Vue de synthèse : en lignes les lots (§5), en colonnes les 9 catégories de tri (§6), et dans chaque case le **nombre de propositions validées**. Un `0` signifie « aucune recommandation pour ce flux dans ce lot » : c'est normal, la matrice est creuse.
+
+- Calculée **à partir des Propositions** (aucune nouvelle saisie) : seules les propositions `validee` dont `categorie_tri` n'est pas null comptent.
+- Les lots de déconstruction portent l'**offre** (dépose des gisements) ; les lots de construction portent la **demande** (repose ou fourniture de matériaux de réemploi). Une même ressource peut donc apparaître sur deux lignes : dépose de briques en `Déconstruction`, repose en `Lot 1 Maçonnerie`.
+- Format CSV : colonne `lot`, puis une colonne par catégorie, dans l'ordre du §6.
+
+Exemple (démo : seule la brique de la ligne 2 est validée) : [`examples/matrice.example.csv`](../examples/matrice.example.csv).
