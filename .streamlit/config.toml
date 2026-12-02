@@ -1,0 +1,5 @@
+# Visual identity: primary #214faf (blue), secondary #7dd800 (green, used in ui/app.py styles).
+[theme]
+primaryColor = "#214faf"
+linkColor = "#214faf"
+baseRadius = "medium"

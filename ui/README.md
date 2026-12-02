@@ -9,10 +9,13 @@ Parcours du rédacteur : importer → choisir un flux → voir les collecteurs a
 ## Code
 
 - `app.py` : `streamlit run ui/app.py`.
-  1. **Flux et collecteurs** : import (.xlsx / .csv, lu localement via un fichier temporaire supprimé aussitôt) ou exemple fictif, choix du flux puis de la ligne de l'export.
+  0. **Accueil** : présentation de l'outil, explication de l'exemple fictif (ligne 2 Brique validée, ligne 3 Béton en attente), import (.xlsx / .csv, lu localement via un fichier temporaire supprimé aussitôt) ou chargement de l'exemple.
+
+  Ensuite, un assistant en 3 étapes : barre de progression en haut, boutons Précédent / Suivant en bas, et dans la barre latérale les étapes (accès direct), les compteurs du dossier et « ← Retour à l'accueil ». La ligne choisie est gardée quand on change d'étape.
+  1. **Flux et collecteurs** : choix du flux puis de la ligne de l'export (statut de chaque ligne déjà traitée).
   2. **Prescription** : lot, stratégie, un champ par trou de la clause ; proposition avec justification, source Ekopolis, alertes, « à vérifier » ; texte pré-rempli (trous surlignés) à côté du passage source ; retouche facultative ; Valider / Écarter / Mettre en attente.
   3. **Dossier et export** : tableau de toutes les lignes traitées ; téléchargement `CCTP_<lot>.csv`, `suivi.csv`, `matrice.csv`, `propositions.json` (générés en mémoire).
 - Aucune règle métier : moteur et décisions dans `core/` (`engine.py`, `decisions.py`), index dans `clausier/`, CSV dans `exports/`.
 - Une décision est annulée si la proposition change ensuite (autre clause, autre paramètre, autre retouche).
-- Bouton « Exemple fictif + saisies de démo » : rejoue le scénario de `docs/DEMO.md` (démo de secours).
+- Bouton « Lancer la démo guidée » : rejoue le scénario de `docs/DEMO.md` (démo de secours).
 - Tests : `tests/test_ui.py` (parcours de démo piloté par `streamlit.testing`).
