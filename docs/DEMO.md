@@ -21,13 +21,13 @@
 | 3 | Sélectionner le flux **« Brique »**. | Les collecteurs associés s'affichent, dont la **ligne 2** ; tonnage / volume / nb de lignes affichés comme données du collecteur. | Mention « agrégé par collecteur » et « Favori ≠ validation » visibles. |
 | 4 | Pour la ligne 2 : lot **Déconstruction**, stratégie **réemploi**. | Proposition `proposee` : passage « Réalisation des travaux de dépose soignée / conditionnement / stockage… » de la fiche « Éléments à destination du CCTP - Marché de travaux - Déconstruction ». | Justification en 1 phrase ; liste « à vérifier » ; alerte Plaine Commune ; alternative fiche briques listée. |
 | 5 | Cliquer le lien de la source. | La fiche Ekopolis s'ouvre ; la rubrique correspond au texte affiché. | URL et date de consultation affichées à côté du texte. |
-| 6 | Adapter le texte (quantité, localisation, zone de stockage, repérages, territoire) et **Valider**. | Statut `validee`, `texte_adapte` enregistré, décision horodatée. | Le texte source reste consultable à côté de l'adaptation. |
+| 6 | **Remplir les champs** proposés (PEM à déposer, localisation, zone de stockage, repérages), sans rédiger, puis **Valider**. | Le texte pré-rempli se complète à chaque saisie ; quand plus aucun trou ne reste, statut `validee` et décision horodatée. | Aucun texte généré : le texte final = passage source + valeurs saisies. Le texte source reste consultable à côté. |
 | 7 | Sélectionner **« Béton »**, **ligne 3** ; laisser la stratégie **non précisée**. | Statut `en_attente`, motif : « Stratégie non précisée par le rédacteur — voir ligne 3 de l'export ». | Aucune clause n'est choisie automatiquement ; les candidats possibles peuvent être montrés. |
 | 8 | **Exporter le lot Déconstruction.** | `out/CCTP_Deconstruction.docx` + `out/suivi.csv`. | — |
-| 9 | Ouvrir le DOCX. | La clause adaptée de la ligne 2 y figure avec sa référence (fiche, rubrique, URL, date) et « ligne 2 · Brique ». | Le texte est modifiable dans Word / LibreOffice. |
+| 9 | Ouvrir le DOCX. | La clause pré-remplie de la ligne 2 y figure avec sa référence (fiche, rubrique, URL, date) et « ligne 2 · Brique ». | Le texte est modifiable dans Word / LibreOffice. |
 | 10 | Ouvrir `suivi.csv`. | Ligne 2 `validee` avec la source Ekopolis ; ligne 3 `en_attente` avec le motif. | Mêmes colonnes que [`examples/suivi.example.csv`](../examples/suivi.example.csv). |
 | 11 | (Appel sans UI) lancer la commande CLI du README sur `examples/`. | `out/propositions.json` aux mêmes champs que [`examples/propositions.example.json`](../examples/propositions.example.json). | Montre l'intégration possible dans l'outil AGYRE. |
-| 12 | (Palier choisi) Palier 2 : comparer dépose soignée CCTP ↔ dépose sélective briques, puis afficher les différences source / adaptation. **ou** Palier 3 : CLI sur `examples/export_fictif_2.csv`. | Selon le palier. | — |
+| 12 | (Palier choisi) Palier 2 : comparer dépose soignée CCTP ↔ dépose sélective briques, puis afficher les différences entre le texte source et le texte final. **ou** Palier 3 : CLI sur `examples/export_fictif_2.csv`. | Selon le palier. | — |
 
 ## Critère de réussite (sujet)
 

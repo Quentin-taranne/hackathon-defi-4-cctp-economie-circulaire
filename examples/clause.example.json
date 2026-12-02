@@ -4,19 +4,46 @@
   "rubrique": "Prestations à la charge de l'entreprise > Réalisation des travaux de dépose soignée / conditionnement / stockage pour les produits, équipements et matériaux réemployés",
   "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
   "date_consultation": "2026-12-02",
-  "intervention": ["Déconstruction"],
-  "marche": ["Travaux"],
+  "intervention": [
+    "Déconstruction"
+  ],
+  "marche": [
+    "Travaux"
+  ],
   "document": "CCTP",
-  "pem": ["Tous PEM"],
+  "pem": [
+    "Tous PEM"
+  ],
   "type_travaux": "depose",
-  "strategies": ["reemploi"],
-  "lots": ["Déconstruction", "Curage"],
-  "texte": "[EXEMPLE – à remplacer par le passage Ekopolis] L'entreprise réalise la dépose soignée des produits, équipements et matériaux identifiés pour le réemploi, puis leur conditionnement et leur stockage protégé, après vérification des repérages amiante et plomb.",
+  "strategies": [
+    "reemploi"
+  ],
+  "lots": [
+    "Déconstruction",
+    "Curage"
+  ],
+  "texte": "[EXEMPLE – à remplacer par le passage Ekopolis] L'entreprise réalise la dépose soignée des éléments suivants : [PEM à déposer], situés [localisation], en vue de leur réemploi. Elle assure leur conditionnement et leur stockage protégé dans [zone de stockage]. La dépose n'intervient qu'après prise en compte des repérages suivants : [référence des repérages amiante / plomb].",
   "a_completer": [
-    { "marqueur": "[PEM à déposer]", "parametre": "pem_a_deposer", "aide": "Gisements réemployables issus du diagnostic PEMD (nature, quantité)" },
-    { "marqueur": "[localisation]", "parametre": "localisation", "aide": "Emplacement dans le bâtiment" },
-    { "marqueur": "[zone de stockage]", "parametre": "zone_stockage", "aide": "Zone figurant au plan d'installation de chantier" },
-    { "marqueur": "[référence des repérages amiante / plomb]", "parametre": "reperages", "aide": "Repérages avant travaux à citer" }
+    {
+      "marqueur": "[PEM à déposer]",
+      "parametre": "pem_a_deposer",
+      "aide": "Gisements réemployables issus du diagnostic PEMD (nature, quantité)"
+    },
+    {
+      "marqueur": "[localisation]",
+      "parametre": "localisation",
+      "aide": "Emplacement dans le bâtiment"
+    },
+    {
+      "marqueur": "[zone de stockage]",
+      "parametre": "zone_stockage",
+      "aide": "Zone figurant au plan d'installation de chantier"
+    },
+    {
+      "marqueur": "[référence des repérages amiante / plomb]",
+      "parametre": "reperages",
+      "aide": "Repérages avant travaux à citer"
+    }
   ],
   "mentions_territoriales": [
     {

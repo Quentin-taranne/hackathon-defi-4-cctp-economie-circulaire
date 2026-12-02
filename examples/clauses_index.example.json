@@ -1,7 +1,7 @@
 {
   "contract_version": "0.1",
   "genere_le": "2026-12-02",
-  "avertissement": "Index d'EXEMPLE : les champs texte sont des résumés fictifs à remplacer par les passages Ekopolis réels (P2). URL, titres de fiches, rubriques et étiquettes PEM sont réels (consultés le 2026-12-02).",
+  "avertissement": "Index d'EXEMPLE : les textes sont des résumés fictifs à remplacer par les passages Ekopolis réels (P2). Les éléments surlignés de la fiche y sont remplacés par des marqueurs [libellé] (seule modification autorisée du texte source). URL, titres de fiches, rubriques et étiquettes PEM sont réels (consultés le 2026-12-02).",
   "clauses": [
     {
       "id": "eko-cctp-deconstruction-depose-soignee",
@@ -9,19 +9,46 @@
       "rubrique": "Prestations à la charge de l'entreprise > Réalisation des travaux de dépose soignée / conditionnement / stockage pour les produits, équipements et matériaux réemployés",
       "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
       "date_consultation": "2026-12-02",
-      "intervention": ["Déconstruction"],
-      "marche": ["Travaux"],
+      "intervention": [
+        "Déconstruction"
+      ],
+      "marche": [
+        "Travaux"
+      ],
       "document": "CCTP",
-      "pem": ["Tous PEM"],
+      "pem": [
+        "Tous PEM"
+      ],
       "type_travaux": "depose",
-      "strategies": ["reemploi"],
-      "lots": ["Déconstruction", "Curage"],
-      "texte": "[EXEMPLE – à remplacer par le passage Ekopolis] L'entreprise réalise la dépose soignée des produits, équipements et matériaux identifiés pour le réemploi, puis leur conditionnement et leur stockage protégé, après vérification des repérages amiante et plomb.",
+      "strategies": [
+        "reemploi"
+      ],
+      "lots": [
+        "Déconstruction",
+        "Curage"
+      ],
+      "texte": "[EXEMPLE – à remplacer par le passage Ekopolis] L'entreprise réalise la dépose soignée des éléments suivants : [PEM à déposer], situés [localisation], en vue de leur réemploi. Elle assure leur conditionnement et leur stockage protégé dans [zone de stockage]. La dépose n'intervient qu'après prise en compte des repérages suivants : [référence des repérages amiante / plomb].",
       "a_completer": [
-        { "marqueur": "[PEM à déposer]", "parametre": "pem_a_deposer", "aide": "Gisements réemployables issus du diagnostic PEMD (nature, quantité)" },
-        { "marqueur": "[localisation]", "parametre": "localisation", "aide": "Emplacement dans le bâtiment" },
-        { "marqueur": "[zone de stockage]", "parametre": "zone_stockage", "aide": "Zone figurant au plan d'installation de chantier" },
-        { "marqueur": "[référence des repérages amiante / plomb]", "parametre": "reperages", "aide": "Repérages avant travaux à citer" }
+        {
+          "marqueur": "[PEM à déposer]",
+          "parametre": "pem_a_deposer",
+          "aide": "Gisements réemployables issus du diagnostic PEMD (nature, quantité)"
+        },
+        {
+          "marqueur": "[localisation]",
+          "parametre": "localisation",
+          "aide": "Emplacement dans le bâtiment"
+        },
+        {
+          "marqueur": "[zone de stockage]",
+          "parametre": "zone_stockage",
+          "aide": "Zone figurant au plan d'installation de chantier"
+        },
+        {
+          "marqueur": "[référence des repérages amiante / plomb]",
+          "parametre": "reperages",
+          "aide": "Repérages avant travaux à citer"
+        }
       ],
       "mentions_territoriales": [
         {
@@ -38,18 +65,42 @@
       "rubrique": "La dépose sélective",
       "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortant-1",
       "date_consultation": "2026-12-02",
-      "intervention": ["Déconstruction", "Réhabilitation", "Espace extérieur"],
-      "marche": ["Travaux"],
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation",
+        "Espace extérieur"
+      ],
+      "marche": [
+        "Travaux"
+      ],
       "document": "CCTP",
-      "pem": ["Briques"],
+      "pem": [
+        "Briques"
+      ],
       "type_travaux": "depose",
-      "strategies": ["reemploi"],
-      "lots": ["Déconstruction"],
-      "texte": "[EXEMPLE – à remplacer par le passage Ekopolis] L'entreprise dépose le gisement de briques identifié en séparant les briques conformes au réemploi des briques non conformes.",
+      "strategies": [
+        "reemploi"
+      ],
+      "lots": [
+        "Déconstruction"
+      ],
+      "texte": "[EXEMPLE – à remplacer par le passage Ekopolis] L'entreprise dépose [nombre de briques] briques, situées [localisation] et ayant eu pour usage [usage d'origine], en séparant les briques conformes au réemploi des briques non conformes.",
       "a_completer": [
-        { "marqueur": "X briques", "parametre": "quantite", "aide": "Nombre de briques du gisement" },
-        { "marqueur": "localisées à l'endroit Y", "parametre": "localisation", "aide": "Emplacement dans le bâtiment" },
-        { "marqueur": "ayant eu pour usage Z", "parametre": "usage_origine", "aide": "Usage d'origine (mur porteur, cloison, parement…)" }
+        {
+          "marqueur": "[nombre de briques]",
+          "parametre": "quantite",
+          "aide": "Nombre de briques du gisement (fiche : « X briques »)"
+        },
+        {
+          "marqueur": "[localisation]",
+          "parametre": "localisation",
+          "aide": "Emplacement dans le bâtiment (fiche : « à l'endroit Y »)"
+        },
+        {
+          "marqueur": "[usage d'origine]",
+          "parametre": "usage_origine",
+          "aide": "Usage d'origine (fiche : « pour usage Z »)"
+        }
       ],
       "mentions_territoriales": []
     },
@@ -59,16 +110,32 @@
       "rubrique": "Le conditionnement et le stockage",
       "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortant-1",
       "date_consultation": "2026-12-02",
-      "intervention": ["Déconstruction", "Réhabilitation", "Espace extérieur"],
-      "marche": ["Travaux"],
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation",
+        "Espace extérieur"
+      ],
+      "marche": [
+        "Travaux"
+      ],
       "document": "CCTP",
-      "pem": ["Briques"],
+      "pem": [
+        "Briques"
+      ],
       "type_travaux": "preparation",
-      "strategies": ["reemploi"],
-      "lots": ["Déconstruction"],
-      "texte": "[EXEMPLE – à remplacer par le passage Ekopolis] Les briques déposées sont conditionnées sur palettes filmées et stockées dans un espace couvert identifié en phase étude.",
+      "strategies": [
+        "reemploi"
+      ],
+      "lots": [
+        "Déconstruction"
+      ],
+      "texte": "[EXEMPLE – à remplacer par le passage Ekopolis] Les briques déposées sont conditionnées sur palettes filmées et stockées dans [zone de stockage], espace couvert identifié en phase étude.",
       "a_completer": [
-        { "marqueur": "dans l'espace couvert X", "parametre": "zone_stockage", "aide": "Espace couvert identifié en phase étude" }
+        {
+          "marqueur": "[zone de stockage]",
+          "parametre": "zone_stockage",
+          "aide": "Espace couvert identifié en phase étude (fiche : « l'espace couvert X »)"
+        }
       ],
       "mentions_territoriales": []
     },
@@ -78,17 +145,37 @@
       "rubrique": "Moyen de préparation des granulats de béton pour une valorisation en granulats type 1",
       "url": "https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortants-2",
       "date_consultation": "2026-12-02",
-      "intervention": ["Déconstruction", "Réhabilitation"],
-      "marche": ["Travaux"],
+      "intervention": [
+        "Déconstruction",
+        "Réhabilitation"
+      ],
+      "marche": [
+        "Travaux"
+      ],
       "document": "CCTP",
-      "pem": ["Béton"],
+      "pem": [
+        "Béton"
+      ],
       "type_travaux": "preparation",
-      "strategies": ["gestion_dechets"],
-      "lots": ["Déconstruction", "Démolition"],
-      "texte": "[EXEMPLE – à remplacer par le passage Ekopolis] Les moyens de préparation des granulats de béton recyclé sont laissés au choix de l'entreprise ; les granulats produits respectent la norme NF EN 206+A2/CN et le marquage CE.",
+      "strategies": [
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Déconstruction",
+        "Démolition"
+      ],
+      "texte": "[EXEMPLE – à remplacer par le passage Ekopolis] Les matériaux concernés sont : [matériaux spécifiques à l'opération, quantité et localisation]. Les moyens de préparation des granulats de béton recyclé sont laissés au choix de l'entreprise ; les granulats produits, destinés à [usage des granulats], respectent la norme NF EN 206+A2/CN et le marquage CE.",
       "a_completer": [
-        { "marqueur": "[préciser la liste des matériaux spécifiques à l'opération, leur quantité et leur localisation]", "parametre": "materiaux_specifiques", "aide": "Issu du diagnostic PEMD" },
-        { "marqueur": "[préciser l'usage]", "parametre": "usage_granulats", "aide": "Usage prévu des granulats" }
+        {
+          "marqueur": "[matériaux spécifiques à l'opération, quantité et localisation]",
+          "parametre": "materiaux_specifiques",
+          "aide": "Issu du diagnostic PEMD"
+        },
+        {
+          "marqueur": "[usage des granulats]",
+          "parametre": "usage_granulats",
+          "aide": "Usage prévu des granulats (fiche : « [préciser l'usage] »)"
+        }
       ],
       "mentions_territoriales": []
     },
@@ -98,17 +185,39 @@
       "rubrique": "Prestations à la charge de l'entreprise > Mise en place d'une démarche rigoureuse de suivi et de traçabilité des produits, équipements, matériaux et déchets de chantier",
       "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
       "date_consultation": "2026-12-02",
-      "intervention": ["Déconstruction"],
-      "marche": ["Travaux"],
+      "intervention": [
+        "Déconstruction"
+      ],
+      "marche": [
+        "Travaux"
+      ],
       "document": "CCTP",
-      "pem": ["Tous PEM"],
+      "pem": [
+        "Tous PEM"
+      ],
       "type_travaux": "transversal",
-      "strategies": ["reemploi", "reconditionnement", "gestion_dechets"],
-      "lots": ["Déconstruction", "Curage", "Démolition"],
-      "texte": "[EXEMPLE – à remplacer par le passage Ekopolis] L'entreprise assure un suivi mensuel et la traçabilité des produits, équipements, matériaux et déchets de chantier, avec les justificatifs correspondants.",
+      "strategies": [
+        "reemploi",
+        "reconditionnement",
+        "gestion_dechets"
+      ],
+      "lots": [
+        "Déconstruction",
+        "Curage",
+        "Démolition"
+      ],
+      "texte": "[EXEMPLE – à remplacer par le passage Ekopolis] L'entreprise assure un suivi [fréquence du reporting] et la traçabilité des produits, équipements, matériaux et déchets de chantier, avec les justificatifs suivants : [liste des justificatifs].",
       "a_completer": [
-        { "marqueur": "[fréquence du reporting]", "parametre": "frequence_reporting", "aide": "Mensuelle par défaut" },
-        { "marqueur": "[liste des justificatifs]", "parametre": "justificatifs", "aide": "Bordereaux, bons de pesée, attestations de reprise…" }
+        {
+          "marqueur": "[fréquence du reporting]",
+          "parametre": "frequence_reporting",
+          "aide": "« mensuel » par défaut"
+        },
+        {
+          "marqueur": "[liste des justificatifs]",
+          "parametre": "justificatifs",
+          "aide": "Bordereaux, bons de pesée, attestations de reprise…"
+        }
       ],
       "mentions_territoriales": [
         {

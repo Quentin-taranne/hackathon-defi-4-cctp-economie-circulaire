@@ -16,7 +16,7 @@
 |---|---|---|---|
 | 1 | Début (≈ 20 min) | Relire et valider ensemble `CONTRACTS.md` + `examples/`, choisir la stack | Contrats v0.1 figés, points à confirmer répartis |
 | 2 | Fin de matinée | **Palier 1 de bout en bout** sur `examples/` puis sur le vrai fichier (lignes 2 et 3) | Démo interne, même maquette si une brique est simulée |
-| 3 | Après-midi | **Un seul** palier en plus : 2 (comparer deux candidats + différences source / adaptation) **ou** 3 (second fichier fictif via l'appel sans UI) | Choix fait au jalon 2 |
+| 3 | Après-midi | **Un seul** palier en plus : 2 (comparer deux candidats + différences entre texte source et texte final) **ou** 3 (second fichier fictif via l'appel sans UI) **ou** l'extension « matrice lots × 9 flux » (voir plus bas) | Choix fait au jalon 2 |
 | 4 | Dernière heure | Gel du code, README, répétition de la démo × 2 | Tag `demo` |
 
 ---
@@ -38,7 +38,8 @@
 ### Moteur
 - [ ] `proposer_clauses(materiau, filiere, lot, strategie, …)` selon [CONTRACTS §10](CONTRACTS.md#10-interface-du-moteur-et-règles-de-correspondance) : filtre CCTP + marché Travaux + type de travaux, puis matériau, stratégie et lot.
 - [ ] Résolution flux → PEM via la table (repli `Tous PEM`).
-- [ ] Justification en **1 phrase** ; `a_verifier` construit à partir de `a_completer`, du collecteur (« candidat, ne prouve pas le traitement ») et des alternatives plus spécifiques.
+- [ ] Justification en **1 phrase** par gabarit ; `a_verifier` construit à partir des trous restants, du collecteur (« candidat, ne prouve pas le traitement ») et des alternatives plus spécifiques. **Aucune génération de texte** ([CONTRACTS §8 bis](CONTRACTS.md#8-bis-du-passage-source-au-texte-du-cctp)).
+- [ ] Pré-remplissage : `texte_prerempli` = `texte_source` avec chaque marqueur remplacé littéralement par `parametres_chantier[parametre]` ; `trous_restants` = marqueurs non remplis.
 - [ ] `alertes_territoriales` construites depuis `mentions_territoriales`.
 - [ ] `en_attente` + **motif standard** si le lot, la stratégie ou la source manque (y compris plusieurs motifs combinés).
 - [ ] Règle de classement documentée (la démo attend la dépose soignée CCTP en tête pour Brique / reemploi / Déconstruction).
@@ -49,7 +50,7 @@
 - [ ] Exemple d'appel copiable dans [`core/README.md`](../core/README.md).
 - [ ] (Palier 3) `examples/export_fictif_2.csv` : seconde opération fictive, mêmes champs en sortie.
 
-**Fini quand** : `traiter` sur `examples/` redonne `propositions.example.json` (hors horodatage et textes adaptés) ; les lignes 2 et 3 du vrai fichier donnent les mêmes statuts ; tests verts ; `core/README.md` donne une commande qui marche du premier coup.
+**Fini quand** : `traiter` sur `examples/` redonne `propositions.example.json` (hors horodatage) ; les lignes 2 et 3 du vrai fichier donnent les mêmes statuts ; tests verts ; `core/README.md` donne une commande qui marche du premier coup.
 
 ---
 
@@ -63,17 +64,18 @@
 - [ ] Fiche **dépose de briques (réemploi)** : <https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortant-1> → « La dépose sélective », « Le tri », « Le nettoyage », « Le conditionnement et le stockage », « La traçabilité »…
 - [ ] Fiche **valorisation du béton** : <https://www.ekopolis.fr/clausier/projet-de-deconstruction-flux-sortants-2> → « Travaux de curage », « Travaux de démolition », « Moyen de préparation des granulats… type 1 », « …granulats VRD », « Traçabilité des matériaux ».
 - [ ] Pour chaque entrée : URL, `date_consultation`, étiquettes Ekopolis (intervention, marché, document, PEM), puis nos tags `type_travaux`, `strategies`, `lots`.
-- [ ] `a_completer` : relever les éléments **surlignés** de la fiche (`X`, `XX%`, `[à personnaliser]`, `[préciser …]`) et leur associer une clé `parametre`.
+- [ ] Trous : remplacer dans `texte` chaque élément **surligné** de la fiche (`X`, `XX%`, `[à personnaliser]`, `[préciser …]`) par un marqueur unique `[libellé]`, formulé pour accepter une valeur brute ; le déclarer dans `a_completer` avec une clé `parametre` (réutiliser les clés existantes : `localisation`, `zone_stockage`…). Les mentions territoriales citées dans le passage deviennent aussi des trous (`reference_territoriale`).
 - [ ] `mentions_territoriales` : Plaine Commune (« Charte économie circulaire », Métabolisme urbain 2, transfert.plainecommune.fr), Métropole du Grand Paris, avec la `portee` `rubrique` ou `fiche`.
 - [ ] Remplacer les textes `[EXEMPLE – …]` par les passages réels (citer la source, ne pas reformuler).
 - [ ] Ne jamais envoyer de données de l'opération à Ekopolis (consultation simple des pages publiques).
 
-### Table flux → PEM
+### Table flux → PEM et catégorie de tri
 - [ ] Étiquettes Ekopolis : Béton, Briques, Substrats fertiles, Enrobés, Pavés et bordures pierre ; sinon « Tous PEM ».
+- [ ] `categorie_tri` selon les 9 flux de la note des organisateurs ([CONTRACTS §6](CONTRACTS.md#6-table-flux--pem-et-catégorie-de-tri-p2)) ; `null` pour les flux mixtes.
 - [ ] Couvrir les libellés de flux du vrai fichier (vérifiés par P1, sans recopier les données hors du poste) et lever les `a_confirmer`.
 
 ### Exports
-- [ ] DOCX **par lot** : uniquement les propositions `validee`, `texte_adapte` à défaut `texte_source`, avec pour chaque clause une référence (fiche, rubrique, URL, date) et les lignes / flux concernés. Repli : export Markdown ou texte si le DOCX bloque.
+- [ ] DOCX **par lot** : uniquement les propositions `validee`, `texte_adapte` s'il existe, sinon `texte_prerempli`, avec pour chaque clause une référence (fiche, rubrique, URL, date) et les lignes / flux concernés. Repli : export Markdown ou texte si le DOCX bloque.
 - [ ] Section « En attente » en fin de document, ou renvoi au suivi.
 - [ ] `suivi.csv` : une ligne par proposition, colonnes de [CONTRACTS §9](CONTRACTS.md#9-ligne-de-suivi-p2).
 - [ ] Appelable depuis `traiter` (P1) et depuis l'UI (P3).
@@ -86,20 +88,21 @@
 ## P3 — Interface & démo (`ui/`, README, `docs/DEMO.md`)
 
 **Consomme** : FluxEntry[] ([`flux_entries.example.json`](../examples/flux_entries.example.json)), Clause[] ([`clauses_index.example.json`](../examples/clauses_index.example.json)), Proposition[] ([`propositions.example.json`](../examples/propositions.example.json)).
-**Produit** : RedacteurInput ([`redacteur_inputs.example.json`](../examples/redacteur_inputs.example.json)), décisions du rédacteur (champs `statut`, `texte_adapte`, `decision_redacteur`), README de lancement, démo.
+**Produit** : RedacteurInput ([`redacteur_inputs.example.json`](../examples/redacteur_inputs.example.json)), décisions du rédacteur (champs `statut`, `decision_redacteur`, et `texte_adapte` en cas de retouche), README de lancement, démo.
 
 ### Parcours rédacteur (palier 1)
 - [ ] Import du fichier (sélecteur local, traitement **local**).
 - [ ] Liste des flux → choix d'un flux → **collecteurs associés** (ligne Excel, coordonnées, distance, tonnage / volume / nb de lignes affichés comme données **du collecteur**, mention « Favori ≠ validation »).
-- [ ] Saisie du **lot** et de la **stratégie** (3 choix + « non précisée »), et des paramètres de chantier (champs générés depuis `a_completer`).
+- [ ] Saisie du **lot** et de la **stratégie** (3 choix + « non précisée »), et des paramètres de chantier : **un champ par trou**, généré depuis `a_completer` (libellé = `aide`), chaque clé saisie une seule fois.
 - [ ] Affichage de la **clause à côté du passage source** : fiche, rubrique, lien Ekopolis cliquable, date de consultation, justification, `a_verifier`, alertes territoriales.
-- [ ] Édition du texte (`texte_adapte`), puis **Valider / Écarter (motif obligatoire) / Mettre en attente**.
+- [ ] Aperçu du **texte pré-rempli**, mis à jour à chaque saisie, avec les trous restants surlignés. Retouche libre **facultative** (`texte_adapte`), repliée par défaut.
+- [ ] **Valider** (bloqué tant qu'il reste des trous) / **Écarter** (motif obligatoire) / **Mettre en attente**.
 - [ ] Ligne en attente : motif visible avec le renvoi à la ligne Excel.
 - [ ] Bouton d'export du lot (appelle P2).
 - [ ] Brancher d'abord sur les fichiers `examples/`, puis sur `core/` réel.
 
 ### Palier choisi (un seul)
-- [ ] Palier 2 : comparer deux candidats côte à côte (`candidats_alternatifs`) + motif de décision ; vue de différences source / adaptation.
+- [ ] Palier 2 : comparer deux candidats côte à côte (`candidats_alternatifs`) + motif de décision ; vue de différences entre le texte source et le texte final (pré-rempli ou retouché).
 - [ ] *ou* Palier 3 : démontrer `traiter` en CLI sur `examples/export_fictif_2.csv` (avec P1).
 
 ### Doc & restitution
@@ -112,9 +115,17 @@
 
 ---
 
+## Extensions (après le palier 1 uniquement)
+
+D'après la note des organisateurs et les documents reçus ([RESOURCES](RESOURCES.md)). À ne lancer que si le palier 1 tourne de bout en bout.
+
+- [ ] **Matrice lots × 9 flux** ([CONTRACTS §12](CONTRACTS.md#12-extension--matrice-lots--9-flux)) : P1 propage `categorie_tri` dans les propositions ; P2 génère `out/matrice.csv` à côté du suivi ; P3 l'affiche (cases à 0 grisées, clic sur une case → propositions concernées).
+- [ ] **Côté construction (demande)** : P2 indexe les clauses types du guide CSTB `X.0.5.4.1 Produits de réemploi`, `X.0.5.4.2 Produits neufs circulaires` et `X.0.5.4.3 Formations` (`source: "cstb"`, `type_travaux: "fourniture_pose"`, `lots` = lots de construction) ; P1 les propose quand le lot choisi est un lot de construction. Cela couvre le palier 2 « dépose et repose dans des lots différents » (ex. dépose de briques en Déconstruction, repose en Lot 1 Maçonnerie).
+- [ ] **Restitution** (P3) : montrer l'avant / après avec `CCTP.pdf` (CCTP classique, aucune clause d'économie circulaire) et l'endroit où insérer les clauses : la partie « A. Généralités » de chaque lot, comme le prévoit la structure `X.0.5.4` du guide CSTB.
+
 ## Décisions à prendre au jalon 1
 
 - [ ] Stack (langage, UI, lib XLSX, lib DOCX).
 - [ ] Vocabulaire des lots.
-- [ ] Palier visé l'après-midi (2 ou 3).
+- [ ] Palier visé l'après-midi (2, 3 ou matrice).
 - [ ] Qui pose les questions au référent AGYRE ([CONTRACTS §11](CONTRACTS.md#11-points-à-confirmer)).
