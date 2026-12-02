@@ -1,0 +1,6 @@
+# Dépendances d'exécution
+openpyxl>=3.1
+python-docx>=1.1
+streamlit>=1.40
+# Tests
+pytest>=8.0

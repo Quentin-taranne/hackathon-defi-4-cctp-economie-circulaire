@@ -52,4 +52,37 @@ Toute la documentation de travail est dans [`docs/`](docs/) :
 
 Exemples **fictifs** cohérents entre eux : [`examples/`](examples/). Code : [`core/`](core/) (données & moteur), [`clausier/`](clausier/) (index Ekopolis), [`exports/`](exports/) (DOCX & suivi), [`ui/`](ui/) (interface).
 
-_Commande de lancement : à venir une fois la stack choisie._
+## Lancer le projet
+
+Prérequis : Python 3.10 ou plus.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate          # Windows : .venv\Scripts\activate
+pip install -r requirements.txt
+
+pytest                             # tests de contrat + tests d'acceptation (xfail tant que non implémenté)
+streamlit run ui/app.py            # interface de démonstration
+python -m core.cli --help          # appel sans interface (pour AGYRE)
+```
+
+Appel sans interface sur les exemples fictifs :
+
+```bash
+python -m core.cli \
+  --export examples/export_fictif.csv \
+  --inputs examples/redacteur_inputs.example.json \
+  --index examples/clauses_index.example.json \
+  --pem-table examples/flux_to_pem.example.json \
+  --output out/
+```
+
+Le vrai export AGYRE se place dans `starter-pack/` (ignoré par git) : `--export starter-pack/<fichier>.xlsx`.
+
+| Dossier | Rôle | Responsable |
+|---|---|---|
+| [`core/`](core/) | Import de l'export (`export_reader.py`), moteur `propose_clauses` (`engine.py`), `process` (`pipeline.py`), CLI | P1 |
+| [`clausier/`](clausier/) | Index des passages Ekopolis, table flux → PEM (`clausier/data/`) | P2 |
+| [`exports/`](exports/) | DOCX par lot, suivi CSV | P2 |
+| [`ui/`](ui/) | Interface Streamlit (aucune règle métier) | P3 |
+| [`tests/`](tests/) | Tests de contrat (`examples/`) et d'acceptation par rôle | Tous |
