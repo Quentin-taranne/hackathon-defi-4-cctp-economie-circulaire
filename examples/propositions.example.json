@@ -1,6 +1,9 @@
 {
   "contract_version": "0.1",
-  "source": { "fichier": "export_fictif.csv", "feuille": "Export" },
+  "source": {
+    "fichier": "export_fictif.csv",
+    "feuille": "Export"
+  },
   "index_clauses": "clauses_index.example.json",
   "genere_le": "2026-12-02T11:45:00+04:00",
   "propositions": [
@@ -34,7 +37,11 @@
         "motif": "Texte adapté au gisement de briques du rez-de-chaussée.",
         "date": "2026-12-02T11:40:00+04:00"
       },
-      "candidats_alternatifs": ["eko-briques-depose-selective", "eko-briques-conditionnement-stockage"]
+      "candidats_alternatifs": [
+        "eko-briques-depose-selective",
+        "eko-briques-conditionnement-stockage"
+      ],
+      "categorie_tri": "fraction_minerale"
     },
     {
       "ligne_excel": 3,
@@ -58,7 +65,11 @@
       "texte_source": null,
       "texte_adapte": null,
       "decision_redacteur": null,
-      "candidats_alternatifs": ["eko-beton-granulats-type1", "eko-cctp-deconstruction-depose-soignee"]
+      "candidats_alternatifs": [
+        "eko-beton-granulats-type1",
+        "eko-cctp-deconstruction-depose-soignee"
+      ],
+      "categorie_tri": "fraction_minerale"
     }
   ]
 }
