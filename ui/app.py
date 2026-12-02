@@ -19,6 +19,7 @@ import zlib
 from datetime import datetime
 from pathlib import Path
 
+import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,22 +27,34 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from core.decisions import apply_decision, can_validate, final_text  # noqa: E402
-from core.engine import STRATEGIES, STRATEGY_LABELS, propose_clauses  # noqa: E402
+from core.engine import (  # noqa: E402
+    STRATEGIES, STRATEGY_LABELS, WORK_TYPE_LABELS, nearby_actors, propose_clauses, resolve_pem,
+)
 from core.export_reader import ExportFormatError, read_export  # noqa: E402
 from core.pipeline import CONTRACT_VERSION  # noqa: E402
+from core.project import DEFAULT_RADIUS_KM, INTERVENTIONS, radius_for, resolve_project  # noqa: E402
 from exports.cctp_csv import ExportError, cctp_csv, lot_filename, lots  # noqa: E402
 from exports.matrix import matrix_csv  # noqa: E402
 from exports.tracking import tracking_csv  # noqa: E402
 
 EXAMPLES_DIR = ROOT / "examples"
 
-# Lot vocabulary (CONTRACTS §5): deconstruction lots first (the brief's CCTP), then construction lots.
-LOTS = [
-    "Déconstruction", "Curage", "Désamiantage", "Démolition",
+# Lot vocabulary (CONTRACTS §5, §13.2): deconstruction lots for the offer side, construction lots for the demand.
+DECONSTRUCTION_LOTS = ["Déconstruction", "Curage", "Désamiantage", "Démolition"]
+CONSTRUCTION_LOTS = [
     "Lot 1 Maçonnerie", "Lot 2 Charpente couverture", "Lot 3 Étanchéité", "Lot 4 Menuiseries",
     "Lot 5 Plâtrerie", "Lot 6 Plomberie sanitaire chauffage gaz", "Lot 7 Électricité & ventilation",
     "Lot 8 Chape liquide", "Lot 9 Carrelage & faïence", "Lot 10 Revêtement sol souple", "Lot 11 Peinture",
 ]
+LOTS = DECONSTRUCTION_LOTS + CONSTRUCTION_LOTS
+LOTS_BY_SIDE = {"offre": DECONSTRUCTION_LOTS, "demande": CONSTRUCTION_LOTS}
+SIDE_LABELS = {
+    "offre": "Offre — gisement sortant (déconstruction)",
+    "demande": "Demande — intégration de réemploi (construction)",
+}
+SIDE_SHORT = {"offre": "Offre", "demande": "Demande"}
+DEFAULT_PROJECT = {"type_intervention": "Déconstruction", "localisation": {}, "rayon_proximite_km": DEFAULT_RADIUS_KM,
+                   "rayons_specifiques": []}
 NOT_SET = "— non précisé —"
 STATUS_BADGES = {
     "proposee": ("Proposée", "blue"),
@@ -79,44 +92,116 @@ def read_uploaded_export(uploaded) -> list[dict]:
         os.unlink(tmp_path)
 
 
-def start_session(entries: list[dict], source_name: str, preset_inputs: list[dict] | None = None) -> None:
-    """Reset the working session on a new export."""
+def start_session(entries: list[dict], source_name: str) -> None:
+    """Reset the working session on a new export (demo inputs pre-filled if the demo mode is on)."""
     for key in [k for k in st.session_state if str(k).startswith(WIDGET_PREFIX)]:
         del st.session_state[key]
     st.session_state.entries = entries
     st.session_state.source_name = source_name
     st.session_state.records = {}
     st.session_state.pop("selection", None)
-    for item in preset_inputs or []:
-        record = new_record(item["ligne_excel"], item["flux"])
+    if demo_on():
+        apply_demo_inputs()
+
+
+# --- hidden demo mode --------------------------------------------------------------------------
+# Only exists when the page is opened with `?demo` in the URL (e.g. http://localhost:8501/?demo).
+# It pre-fills fields with the scenario of docs/DEMO.md; it never skips a step nor decides.
+
+DEMO_QUERY_PARAM = "demo"
+
+
+def demo_available() -> bool:
+    return DEMO_QUERY_PARAM in st.query_params
+
+
+def demo_on() -> bool:
+    return demo_available() and bool(st.session_state.get("demo"))
+
+
+def demo_project() -> dict:
+    return json.loads((EXAMPLES_DIR / "projet.example.json").read_text(encoding="utf-8"))["projet"]
+
+
+def apply_demo_inputs() -> None:
+    """Pre-fill the scenario's drafter inputs on the rows of the loaded export that match them.
+
+    Existing records are never overwritten, nothing is validated: the values just show in the fields.
+    """
+    entries = st.session_state.get("entries") or []
+    present = {(e["ligne_excel"], e["flux"]) for e in entries}
+    scenario = json.loads((EXAMPLES_DIR / "redacteur_inputs.example.json").read_text(encoding="utf-8"))
+    for item in scenario["redacteur_inputs"]:
+        if (item["ligne_excel"], item["flux"]) not in present:
+            continue
+        side = item.get("cote") or "offre"
+        key = record_key(item["ligne_excel"], item["flux"], side)
+        if key in st.session_state.records:
+            continue
+        record = new_record(item["ligne_excel"], item["flux"], side)
         record.update(lot=item.get("lot"), strategie=item.get("strategie"),
                       params=dict(item.get("parametres_chantier") or {}))
-        st.session_state.records[record_key(item["ligne_excel"], item["flux"])] = record
+        st.session_state.records[key] = record
 
 
-def load_example(with_demo_inputs: bool) -> None:
-    entries = read_export(EXAMPLES_DIR / "export_fictif.csv")
-    preset = None
-    if with_demo_inputs:
-        preset = json.loads((EXAMPLES_DIR / "redacteur_inputs.example.json").read_text(encoding="utf-8"))
-        preset = preset["redacteur_inputs"]
-    start_session(entries, "export_fictif.csv", preset)
+def toggle_demo() -> None:
+    st.session_state.demo = bool(st.session_state.get("demo|on"))
+    if st.session_state.demo:
+        st.session_state.project = demo_project()
+        set_project_widgets(st.session_state.project)  # the form fields show the demo project at once
+        if "entries" in st.session_state:
+            apply_demo_inputs()
+
+
+def load_fictitious_export() -> None:
+    start_session(read_export(EXAMPLES_DIR / "export_fictif.csv"), "export_fictif.csv")
+    st.session_state.page = "flux"
+
+
+def demo_panel() -> None:
+    """Sidebar switch, only on the landing page and only with `?demo` in the URL.
+
+    The mode stays on while moving through the steps (kept in `st.session_state.demo`).
+    """
+    with st.sidebar:
+        st.divider()
+        st.checkbox("Mode démo", key="demo|on", value=bool(st.session_state.get("demo")), on_change=toggle_demo,
+                    help="Pré-remplit le projet d'exemple et les saisies du scénario (lignes 2 et 3). "
+                         "On passe quand même par chaque étape, et rien n'est validé automatiquement.")
+        st.button("Charger l'export fictif", key="load_example", on_click=load_fictitious_export, width="stretch",
+                  help="Export fictif de 7 collecteurs inventés (examples/export_fictif.csv).")
 
 
 # --- working records (one per Excel row + flux the drafter worked on) ----------------------------
 
-def record_key(row: int, flux: str) -> str:
-    return f"{row}|{flux}"
+def record_key(row: int, flux: str, side: str = "offre") -> str:
+    """One record per Excel row, flux and side; the offer side keeps the short key."""
+    return f"{row}|{flux}" if side == "offre" else f"{row}|{flux}|{side}"
 
 
-def new_record(row: int, flux: str) -> dict:
-    return {"ligne_excel": row, "flux": flux, "lot": None, "strategie": None,
+def new_record(row: int, flux: str, side: str = "offre") -> dict:
+    return {"ligne_excel": row, "flux": flux, "cote": side, "lot": None, "strategie": None,
             "params": {}, "adapted": None, "decision": None}
 
 
 def drafter_input(record: dict) -> dict:
     return {"ligne_excel": record["ligne_excel"], "flux": record["flux"], "lot": record["lot"],
-            "strategie": record["strategie"], "parametres_chantier": record["params"]}
+            "strategie": record["strategie"], "cote": record.get("cote", "offre"),
+            "parametres_chantier": record["params"]}
+
+
+def current_project() -> dict:
+    """The project context (CONTRACTS §13.1), complete with defaults; kept outside widgets."""
+    return resolve_project(st.session_state.get("project") or DEFAULT_PROJECT)
+
+
+def project_summary(project: dict) -> str:
+    place = project["localisation"]
+    where = " ".join(v for v in (place.get("commune"), f"({place['departement']})" if place.get("departement") else None) if v)
+    sides = " + ".join(SIDE_SHORT[s] for s in project["cotes"])
+    return (f"{project['type_intervention']} · {where or 'lieu non précisé'} · {sides} · "
+            f"rayon {project['rayon_proximite_km']:g} km"
+            + (f" (+ {len(project['rayons_specifiques'])} règle(s))" if project["rayons_specifiques"] else ""))
 
 
 def find_entry(record: dict) -> dict:
@@ -126,7 +211,8 @@ def find_entry(record: dict) -> dict:
 
 def current_proposition(record: dict, index: list[dict], table: dict) -> dict:
     """Engine proposition + the drafter's decision, if it still applies to the same text."""
-    proposition = propose_clauses(find_entry(record), drafter_input(record), index, table)
+    proposition = propose_clauses(find_entry(record), drafter_input(record), index, table,
+                                  current_project(), st.session_state.entries)
     decision = record["decision"]
     if decision is None:
         return proposition
@@ -166,11 +252,117 @@ def show_text(text: str | None, markers: list[str]) -> None:
     escaped = html.escape(text)
     for marker in markers:
         escaped = escaped.replace(html.escape(marker), f"<mark>{html.escape(marker)}</mark>")
+    escaped = escaped.replace("\n", "<br>")  # keep the paragraphs and lists of the source text
     st.markdown(
         f"<div style='padding:0.75rem 1rem;border:1px solid rgba(128,128,128,.35);border-radius:.5rem;"
         f"line-height:1.55'>{escaped}</div>",
         unsafe_allow_html=True,
     )
+
+
+# Fixed phrases used to say, in plain French, what a clause asks the contractor to do (no generation).
+WORK_PHRASES = {
+    "depose": "les travaux de dépose",
+    "preparation": "la préparation (tri, nettoyage, conditionnement, stockage)",
+    "fourniture_pose": "la fourniture et la pose",
+    "transversal": "le suivi",
+}
+OFFER_GOALS = {
+    "reemploi": "en vue du réemploi",
+    "reconditionnement": "en vue du reconditionnement",
+    "gestion_dechets": "en vue de leur valorisation (gestion des déchets)",
+}
+DEMAND_ORIGINS = {
+    "reemploi": "issus du réemploi",
+    "reconditionnement": "reconditionnés",
+    "gestion_dechets": "à contenu recyclé",
+}
+SOURCE_LABELS = {"ekopolis": "Ekopolis", "cstb": "CSTB"}
+
+
+def clause_by_id(index: list[dict], clause_id: str | None) -> dict | None:
+    return next((c for c in index if c["id"] == clause_id), None) if clause_id else None
+
+
+def short_rubric(clause: dict) -> str:
+    return clause["rubrique"].split(" > ")[-1]
+
+
+def format_km(distance: float) -> str:
+    return f"{distance:g} km".replace(".", ",")
+
+
+def actor_line(actor: dict, current_row: int) -> str:
+    mark = "✅" if actor["dans_rayon"] else "⚪"
+    distance = "distance inconnue" if actor["distance_km"] is None else format_km(actor["distance_km"])
+    where = "*cette ligne*" if actor["ligne_excel"] == current_row else f"ligne {actor['ligne_excel']}"
+    return f"{mark} **{actor['collecteur']}** — {distance} · {where}"
+
+
+def listed_services(text: str) -> list[str]:
+    """Items the source text itself lists as bullets ("- Dépose soignée"), taken as they are."""
+    items = []
+    for line in text.splitlines():
+        line = line.strip()
+        if line[:2] in {"- ", "• "} and len(line) > 2:
+            items.append(line[2:].strip())
+    return items
+
+
+def clause_purpose(proposition: dict, clause: dict, flux: str, side: str) -> str:
+    work = WORK_PHRASES[clause["type_travaux"]]
+    strategy = proposition["strategie"]
+    if side == "demande":
+        return (f"Insérée dans le CCTP du lot **{proposition['lot']}**, elle impose à l'entreprise {work} "
+                f"de matériaux « {flux} » {DEMAND_ORIGINS[strategy]}.")
+    return (f"Insérée dans le CCTP du lot **{proposition['lot']}**, elle impose à l'entreprise {work} "
+            f"du flux « {flux} » {OFFER_GOALS[strategy]}.")
+
+
+def purpose_card(proposition: dict, clause: dict | None, flux: str, side: str) -> None:
+    """Top card of step 2: what the clause is for, why it was picked, and where it comes from."""
+    with st.container(border=True):
+        title_col, badge_col = st.columns([5, 1], vertical_alignment="center")
+        with badge_col:
+            status_badge(proposition["statut"])
+        if clause is None:
+            title_col.markdown("#### Pas encore de clause pour cette ligne")
+            if proposition["motif"]:
+                st.warning(f"Motif : {proposition['motif']}")
+            st.write(proposition["justification"])
+            if proposition["candidats_alternatifs"]:
+                st.caption(f"{len(proposition['candidats_alternatifs'])} passage(s) pourraient convenir une fois "
+                           "vos choix faits : voir « Autres passages possibles » ci-dessous.")
+            return
+
+        title_col.markdown("#### À quoi sert cette clause ?")
+        st.markdown(f"**{short_rubric(clause)}**")
+        st.markdown(clause_purpose(proposition, clause, flux, side))
+        tags = [f"Lot · {proposition['lot']}", f"Travaux · {WORK_TYPE_LABELS[clause['type_travaux']]}",
+                f"Stratégie · {STRATEGY_LABELS[proposition['strategie']]}", f"Côté · {SIDE_SHORT[side]}"]
+        st.markdown(" ".join(f":blue-badge[{tag}]" for tag in tags))
+
+        what_col, source_col = st.columns([3, 2], gap="large")
+        with what_col:
+            services = listed_services(clause["texte"])
+            if services:
+                st.markdown("**Prestations demandées à l'entreprise** (reprises du texte)\n"
+                            + "\n".join(f"- {item}" for item in services))
+            lots = ", ".join(clause["lots"]) if clause.get("lots") else "tous lots"
+            st.markdown(
+                "**Pourquoi cette clause ?**  \n"
+                f"✅ Matériau : « {flux} » couvert ({', '.join(clause['pem'])})  \n"
+                f"✅ Stratégie : {STRATEGY_LABELS[proposition['strategie']]}  \n"
+                f"✅ Lot : {proposition['lot']} (clause prévue pour : {lots})  \n"
+                f"✅ Type de travaux : {WORK_TYPE_LABELS[clause['type_travaux']]}"
+            )
+            st.caption(proposition["justification"])
+        with source_col:
+            source = SOURCE_LABELS.get(clause.get("source", "ekopolis"), "Ekopolis")
+            st.markdown(f"**Source · {source}**  \n{clause['fiche_titre']}  \n"
+                        f"Consultée le {clause['date_consultation']}")
+            st.link_button(f"Ouvrir la fiche {source}", clause["url"], width="stretch")
+            st.caption(f"Référence interne : `{clause['id']}`")
 
 
 def status_badge(status: str) -> None:
@@ -184,6 +376,7 @@ def propositions_envelope(propositions: list[dict], index_source: str) -> dict:
         "source": {"fichier": st.session_state.source_name, "feuille": "Export"},
         "index_clauses": index_source,
         "genere_le": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "projet": current_project(),
         "propositions": propositions,
     }
 
@@ -232,40 +425,113 @@ JOURNEY = [
 ]
 
 
-def open_example(with_demo_inputs: bool) -> None:
-    load_example(with_demo_inputs)
-    st.session_state.page = "flux"
-
-
 def back_home() -> None:
     st.session_state.page = "accueil"
 
 
+RULE_COLUMNS = ["flux", "categorie_tri", "strategie", "cote", "rayon_km"]
+PROJECT_WIDGETS = ("p|type", "p|commune", "p|cp", "p|radius")
+
+
+def project_widget_values(project: dict) -> dict:
+    place = project.get("localisation") or {}
+    return {
+        "p|type": project.get("type_intervention") or DEFAULT_PROJECT["type_intervention"],
+        "p|commune": place.get("commune") or "",
+        "p|cp": place.get("code_postal") or "",
+        "p|radius": float(project.get("rayon_proximite_km") or DEFAULT_RADIUS_KM),
+    }
+
+
+def set_project_widgets(project: dict) -> None:
+    """Write the project into the form's widget state, so the browser shows the new values."""
+    st.session_state.update(project_widget_values(project))
+    st.session_state.pop("p|rules", None)  # the rules table restarts from the project's rules
+
+
+def project_form() -> None:
+    """Project context (CONTRACTS §13.1): intervention type, site location, proximity radius and rules.
+
+    Kept in `st.session_state.project` (outside widgets) so it survives page changes.
+    """
+    project = st.session_state.get("project") or DEFAULT_PROJECT
+    for key, value in project_widget_values(project).items():
+        if key not in st.session_state:  # widgets are initialised from the project, then own their value
+            st.session_state[key] = value
+    with st.container(border=True):
+        c1, c2, c3, c4 = st.columns([2, 2, 1, 1])
+        intervention = c1.selectbox(
+            "Type d'intervention", INTERVENTIONS, key="p|type",
+            help="Déconstruction : côté offre (gisements sortants). Construction, espace extérieur, projet urbain : "
+                 "côté demande (intégration de réemploi). Réhabilitation : les deux.",
+        )
+        commune = c2.text_input("Commune du chantier", key="p|commune")
+        postal_code = c3.text_input("Code postal", key="p|cp")
+        radius = c4.number_input("Rayon (km)", min_value=1.0, max_value=2000.0, step=5.0, key="p|radius",
+                                 help="Au-delà, un collecteur n'est plus considéré « à proximité ».")
+        with st.expander("Rayons spécifiques (optionnel)"):
+            st.caption("Le rayon peut dépendre du flux, de la catégorie de tri, de la stratégie ou du côté. "
+                       "La règle qui correspond au plus de critères l'emporte.")
+            rules = pd.DataFrame(project.get("rayons_specifiques") or [], columns=RULE_COLUMNS)
+            edited = st.data_editor(
+                rules, num_rows="dynamic", hide_index=True, width="stretch", key="p|rules",
+                column_config={
+                    "flux": st.column_config.TextColumn("Flux"),
+                    "categorie_tri": st.column_config.SelectboxColumn(
+                        "Catégorie de tri", options=pem_table.get("categories_tri", [])),
+                    "strategie": st.column_config.SelectboxColumn("Stratégie", options=list(STRATEGIES)),
+                    "cote": st.column_config.SelectboxColumn("Côté", options=["offre", "demande"]),
+                    "rayon_km": st.column_config.NumberColumn("Rayon (km)", min_value=1.0),
+                },
+            )
+    specific = [
+        {k: v for k, v in row.items() if not pd.isna(v) and v != ""}
+        for row in edited.to_dict("records")
+        if not pd.isna(row.get("rayon_km"))
+    ]
+    st.session_state.project = {
+        "type_intervention": intervention,
+        "localisation": {"commune": commune.strip() or None, "code_postal": postal_code.strip() or None},
+        "rayon_proximite_km": radius,
+        "rayons_specifiques": specific,
+    }
+    st.caption("Projet : " + project_summary(current_project()))
+
+
 def home_page(index_size: int, index_source: str) -> None:
-    """Landing page: what the tool is, what the example shows, and the import."""
+    """Landing page: what the tool is, the project, and the import."""
     st.markdown(
         """
 <div class="brand-hero">
-  <div class="tag">Économie circulaire · Déconstruction</div>
+  <div class="tag">Économie circulaire · Déconstruction et construction</div>
   <div class="title">Du PEMD au CCTP</div>
-  <div class="subtitle">Clauses d'économie circulaire pour le CCTP de déconstruction, à partir de
-    l'export AGYRE et du clausier Ekopolis.</div>
+  <div class="subtitle">Éléments de prescription d'économie circulaire pour le CCTP, lot par lot, à partir
+    de l'export AGYRE et du clausier Ekopolis.</div>
   <div class="lead">Le diagnostic PEMD recense les produits, équipements, matériaux et déchets d'un bâtiment
     à déconstruire. AGYRE en tire, pour chaque flux, les collecteurs capables de les reprendre. Cet outil fait
-    le pont avec le CCTP : pour chaque flux, il propose le passage adapté du clausier Ekopolis, pré-rempli avec
-    les données du chantier et toujours relié à sa source. Vous gardez la main : valider, écarter ou mettre en
+    le pont avec le CCTP : pour chaque flux, côté déconstruction (offre) comme côté construction (demande), il
+    propose le passage adapté du clausier Ekopolis, pré-rempli avec les données du chantier, toujours relié à sa
+    source, avec les collecteurs à proximité du chantier. Vous gardez la main : valider, écarter ou mettre en
     attente.</div>
   <div class="pills"><span>Aucune rédaction à partir de zéro</span><span>Chaque clause reliée à sa source
-    Ekopolis</span><span>Le rédacteur décide</span><span>Données lues sur ce poste</span></div>
+    Ekopolis</span><span>Le rédacteur décide</span><span>Collecteurs à proximité</span><span>Données lues sur ce poste</span></div>
 </div>
 """,
         unsafe_allow_html=True,
     )
 
-    st.subheader("Commencer")
-    import_col, example_col = st.columns([2, 3], gap="large")
+    st.subheader("Votre projet")
+    project_form()
 
-    with import_col, st.container(border=True, height="stretch"):
+    st.subheader("Commencer")
+    if "entries" in st.session_state:
+        with st.container(border=True):
+            info_col, resume_col = st.columns([3, 1], vertical_alignment="center")
+            info_col.markdown(f"**Dossier en cours** : {st.session_state.source_name} · "
+                              f"{len(st.session_state.records)} ligne(s) traitée(s)")
+            resume_col.button("Reprendre le dossier →", key="resume", type="primary", on_click=go,
+                              args=("flux",), width="stretch")
+    with st.container(border=True):
         st.markdown("#### Importer votre export AGYRE")
         st.info("Importez l'export AGYRE : fichier .xlsx (feuille « Export ») ou .csv.")
         uploaded = st.file_uploader("Export AGYRE", type=["xlsx", "csv"], label_visibility="collapsed")
@@ -279,28 +545,6 @@ def home_page(index_size: int, index_source: str) -> None:
                 st.error(f"Fichier non reconnu : {error}")
         st.caption("🔒 Le fichier est lu sur ce poste et n'est envoyé nulle part. Les fiches Ekopolis sont "
                    "consultées sans transmettre de données de l'opération.")
-
-    with example_col, st.container(border=True, height="stretch"):
-        st.markdown("#### Pas de fichier ? Essayez l'exemple")
-        st.write("Un export **fictif** de 4 collecteurs inventés. Il montre les deux situations que l'outil "
-                 "sait traiter :")
-        case_ok, case_wait = st.columns(2)
-        with case_ok:
-            st.badge("Validée", color="green")
-            st.markdown("**Ligne 2 · Brique**  \nLot Déconstruction, stratégie réemploi : l'outil propose le "
-                        "passage Ekopolis « dépose soignée, conditionnement, stockage ». Le rédacteur complète "
-                        "les infos du chantier (quantité, localisation, zone de stockage), puis valide : la "
-                        "clause part dans le CCTP du lot, avec sa source.")
-        with case_wait:
-            st.badge("En attente", color="orange")
-            st.markdown("**Ligne 3 · Béton**  \nAucune stratégie précisée : l'outil ne choisit pas à la place "
-                        "du rédacteur. La ligne reste en attente, avec le motif et le renvoi à la ligne Excel, "
-                        "pour être reprise plus tard.")
-        demo_col, example_btn_col = st.columns(2)
-        demo_col.button("Lancer la démo guidée", key="load_demo", type="primary", on_click=open_example,
-                        args=(True,), width="stretch", help="Exemple fictif avec les saisies du scénario déjà remplies.")
-        example_btn_col.button("Explorer l'exemple vierge", key="load_example", on_click=open_example,
-                               args=(False,), width="stretch", help="Exemple fictif, sans aucune saisie.")
 
     st.subheader("Comment ça marche")
     steps = "".join(f'<div class="brand-step"><div class="n">{n}</div><b>{html.escape(title)}</b>'
@@ -346,10 +590,15 @@ index, pem_table, index_source = load_reference_data()
 page = st.session_state.get("page", "accueil")
 if "entries" not in st.session_state or page not in STEP_NAMES:
     home_page(len(index), index_source)
+    if demo_available():
+        demo_panel()
     st.stop()
 
 entries: list[dict] = st.session_state.entries
 records: dict[str, dict] = st.session_state.records
+project = current_project()
+if st.session_state.get("side") not in project["cotes"]:
+    st.session_state.side = project["cotes"][0]
 entry = selected_entry(entries)
 if entry is None:  # default: the first row of the first flux, as step 1 shows it
     entry = entries[0]
@@ -363,6 +612,7 @@ with st.sidebar:
     st.markdown("### ♻️ Du PEMD au CCTP")
     st.caption(f"Export : **{st.session_state.source_name}** · "
                f"{len({e['ligne_excel'] for e in entries})} collecteurs · {len(entries)} couples collecteur × flux")
+    st.caption("Projet : " + project_summary(project))
     st.markdown("**Étapes**")
     for i, (name, label) in enumerate(STEPS, start=1):
         st.button(f"{i}. {label}", key="step|" + name, on_click=go, args=(name,), width="stretch",
@@ -397,12 +647,18 @@ if page == "flux":
         index=flux_options.index(entry["flux"]) if entry and entry["flux"] in flux_options else 0,
     )
     candidates = [e for e in entries if e["flux"] == flux]
+    step_radius = radius_for(project, flux=flux, categorie_tri=resolve_pem(flux, pem_table)[1],
+                             cote=st.session_state.side)
+    in_radius = {a["ligne_excel"]: a["dans_rayon"] for a in nearby_actors(flux, entries, step_radius)}
 
     def row_status(e: dict) -> str:
-        record = records.get(record_key(e["ligne_excel"], flux))
-        if record is None:
-            return "Non traitée"
-        return STATUS_BADGES[current_proposition(record, index, pem_table)["statut"]][0]
+        parts = []
+        for side in project["cotes"]:
+            record = records.get(record_key(e["ligne_excel"], flux, side))
+            if record is not None:
+                status = STATUS_BADGES[current_proposition(record, index, pem_table)["statut"]][0]
+                parts.append(f"{SIDE_SHORT[side]} : {status}" if len(project["cotes"]) > 1 else status)
+        return " · ".join(parts) or "Non traitée"
 
     st.dataframe(
         [
@@ -411,6 +667,7 @@ if page == "flux":
                 "Collecteur": e["collecteur"],
                 "Ville": e["collecteur_infos"]["coordonnees"]["ville"],
                 "Distance (km)": e["collecteur_infos"]["distance_km"],
+                f"Dans le rayon ({step_radius:g} km)": "✓" if in_radius.get(e["ligne_excel"]) else "—",
                 "Favori": "oui" if e["collecteur_infos"]["favori"] else "",
                 "Statut": row_status(e),
             }
@@ -454,20 +711,35 @@ if page == "flux":
 # Step 2. Drafter input and proposition ----------------------------------------------------------
 elif page == "prescription":
     flux = entry["flux"]
-    key = record_key(entry["ligne_excel"], flux)
-    record = records.setdefault(key, new_record(entry["ligne_excel"], flux))
-    w = WIDGET_PREFIX + key + "|"
 
     with st.container(border=True):
         context_col, change_col = st.columns([4, 1], vertical_alignment="center")
         context_col.markdown(f"**Ligne {entry['ligne_excel']} · {flux}** — {entry['collecteur']}")
         change_col.button("Changer de ligne", key="back|flux", on_click=go, args=("flux",), width="stretch")
+        sides = project["cotes"]
+        if len(sides) > 1:
+            side = st.radio("Côté", sides, index=sides.index(st.session_state.side), horizontal=True,
+                            format_func=SIDE_LABELS.get, key="s|side",
+                            help="Un même flux peut être prescrit des deux côtés : déposer les briques (offre), "
+                                 "reposer des briques de réemploi (demande).")
+            st.session_state.side = side
+        else:
+            side = sides[0]
+            st.caption(f"Côté : {SIDE_LABELS[side]} (projet de type « {project['type_intervention']} »)")
 
+    key = record_key(entry["ligne_excel"], flux, side)
+    record = records.setdefault(key, new_record(entry["ligne_excel"], flux, side))
+    w = WIDGET_PREFIX + key + "|"
+
+    # The drafter's choices come first in the script (the card above them depends on them),
+    # but are displayed in the left column below the card.
+    card = st.container()
     left, right = st.columns([2, 3], gap="large")
 
     with left:
-        st.subheader("1. Votre saisie")
-        lot_options = [NOT_SET] + LOTS + ([record["lot"]] if record["lot"] and record["lot"] not in LOTS else [])
+        st.subheader("1. Vos choix")
+        side_lots = LOTS_BY_SIDE[side]
+        lot_options = [NOT_SET] + side_lots + ([record["lot"]] if record["lot"] and record["lot"] not in side_lots else [])
         lot = st.selectbox("Lot de travaux", lot_options,
                            index=lot_options.index(record["lot"]) if record["lot"] else 0, key=w + "lot")
         record["lot"] = None if lot == NOT_SET else lot
@@ -480,10 +752,11 @@ elif page == "prescription":
         record["strategie"] = strategy
 
         proposition = current_proposition(record, index, pem_table)
-        clause = next((c for c in index if c["id"] == proposition["clause_id"]), None)
+        clause = clause_by_id(index, proposition["clause_id"])
         if clause and clause.get("a_completer"):
-            st.markdown("**Paramètres du chantier**")
-            for placeholder in clause["a_completer"]:
+            placeholders = clause["a_completer"]
+            st.subheader("2. Compléter la clause")
+            for placeholder in placeholders:
                 name = placeholder["parametre"]
                 record["params"][name] = st.text_input(
                     placeholder.get("aide") or name,
@@ -492,46 +765,54 @@ elif page == "prescription":
                     key=w + "param|" + name,
                 )
             proposition = current_proposition(record, index, pem_table)
+            filled = len(placeholders) - len(proposition["trous_restants"])
+            st.progress(filled / len(placeholders), text=f"{filled} / {len(placeholders)} élément(s) complété(s)")
+
+        actors = proposition["acteurs_proches"]
+        in_radius = sum(a["dans_rayon"] for a in actors)
+        st.subheader("Qui peut reprendre ce flux ?")
+        st.caption(f"{in_radius} collecteur(s) sur {len(actors)} dans un rayon de "
+                   f"{proposition['rayon_proximite_km']:g} km. Ce sont des candidats : la distance informe le choix, "
+                   "elle ne décide pas de la stratégie.")
+        st.markdown("  \n".join(actor_line(a, entry["ligne_excel"]) for a in actors))
+        decision_box = st.container()  # filled at the end, once the text (and any edit) is final
+
+    with card:
+        purpose_card(proposition, clause, flux, side)
 
     with right:
-        title_col, badge_col = st.columns([3, 1], vertical_alignment="center")
-        title_col.subheader("2. Clause proposée")
-        with badge_col:
-            status_badge(proposition["statut"])
-        st.write(proposition["justification"])
-        if proposition["motif"]:
-            (st.warning if proposition["statut"] == "en_attente" else st.info)(f"Motif : {proposition['motif']}")
-
         if proposition["clause_id"]:
-            source_col, link_col = st.columns([3, 1])
-            source_col.markdown(f"**{proposition['fiche_titre']}**  \n{proposition['rubrique']}  \n"
-                                f"Consulté le {proposition['date_consultation']} · `{proposition['clause_id']}`")
-            link_col.link_button("Ouvrir la fiche Ekopolis", proposition["url"], width="stretch")
-
-        for alert in proposition["alertes_territoriales"]:
-            st.warning(f"Ancrage territorial — {alert}")
-        if proposition["a_verifier"]:
-            st.markdown("**À vérifier**\n" + "\n".join(f"- {check}" for check in proposition["a_verifier"]))
-        if proposition["candidats_alternatifs"]:
-            st.caption("Autres passages possibles : "
-                       + ", ".join(f"`{c}`" for c in proposition["candidats_alternatifs"]))
-
-        if proposition["clause_id"]:
-            cctp_tab, source_tab = st.tabs(["Texte pour le CCTP", "Passage source (Ekopolis)"])
-            with cctp_tab:
-                show_text(final_text(proposition), proposition["trous_restants"])
-                with st.expander("Retoucher le texte (facultatif)"):
-                    prefilled = proposition["texte_prerempli"] or ""
-                    # A new widget whenever the prefilled text changes (parameters edited), so a stale
-                    # copy of the old text is never mistaken for an edit by the drafter.
-                    edit_key = f"{w}edit|{proposition['clause_id']}|{zlib.crc32(prefilled.encode())}"
-                    edited = st.text_area("Texte retouché", value=record["adapted"] or prefilled, height=180,
-                                          key=edit_key)
-                    record["adapted"] = edited if edited.strip() != prefilled.strip() else None
-                    proposition = current_proposition(record, index, pem_table)
-            with source_tab:
+            st.subheader("Texte qui ira dans le CCTP")
+            show_text(final_text(proposition), proposition["trous_restants"])
+            with st.expander("Comparer avec le passage Ekopolis original"):
                 show_text(proposition["texte_source"], [p["marqueur"] for p in clause.get("a_completer", [])])
+            with st.expander("Retoucher le texte (facultatif)"):
+                prefilled = proposition["texte_prerempli"] or ""
+                # A new widget whenever the prefilled text changes (parameters edited), so a stale
+                # copy of the old text is never mistaken for an edit by the drafter.
+                edit_key = f"{w}edit|{proposition['clause_id']}|{zlib.crc32(prefilled.encode())}"
+                edited = st.text_area("Texte retouché", value=record["adapted"] or prefilled, height=220,
+                                      key=edit_key)
+                record["adapted"] = edited if edited.strip() != prefilled.strip() else None
+                proposition = current_proposition(record, index, pem_table)
 
+        checks = proposition["a_verifier"]
+        alerts = proposition["alertes_territoriales"]
+        if checks or alerts:
+            with st.expander(f"Points d'attention avant de valider ({len(checks) + len(alerts)})",
+                             expanded=bool(alerts) or not proposition["clause_id"]):
+                for alert in alerts:
+                    st.warning(f"Ancrage territorial — {alert}")
+                if checks:
+                    st.markdown("\n".join(f"- {check}" for check in checks))
+        alternatives = [c for c in (clause_by_id(index, i) for i in proposition["candidats_alternatifs"]) if c]
+        if alternatives:
+            with st.expander(f"Autres passages possibles ({len(alternatives)})"):
+                st.markdown("\n".join(
+                    f"- **{short_rubric(c)}** — [{c['fiche_titre']}]({c['url']})" for c in alternatives
+                ))
+
+    with decision_box:
         st.subheader("3. Votre décision")
         allowed, why_not = can_validate(proposition, record["adapted"])
         reason = st.text_input("Motif (obligatoire pour écarter ou mettre en attente)", key=w + "reason")
@@ -542,7 +823,7 @@ elif page == "prescription":
         if b2.button("Écarter", key=w + "discard", width="stretch"):
             decide(record, proposition, "ecartee", reason)
             st.rerun()
-        if b3.button("Mettre en attente", key=w + "hold", width="stretch"):
+        if b3.button("En attente", key=w + "hold", help="Mettre la ligne en attente (motif obligatoire)", width="stretch"):
             decide(record, proposition, "en_attente", reason)
             st.rerun()
         if not allowed and why_not:
@@ -567,7 +848,8 @@ else:
     st.dataframe(
         [
             {
-                "Ligne": p["ligne_excel"], "Flux": p["flux"], "Collecteur": p["collecteur"], "Lot": p["lot"],
+                "Ligne": p["ligne_excel"], "Flux": p["flux"], "Côté": SIDE_SHORT.get(p.get("cote"), ""),
+                "Collecteur": p["collecteur"], "Lot": p["lot"],
                 "Stratégie": STRATEGY_LABELS.get(p["strategie"], "") if p["strategie"] else "",
                 "Clause": p["clause_id"], "Statut": STATUS_BADGES[p["statut"]][0],
                 "Motif": p["motif"] or (p["decision_redacteur"] or {}).get("motif"),
