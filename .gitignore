@@ -6,6 +6,7 @@ starter-pack/*.xlsx
 
 # Ressources organisateurs : potentiellement confidentielles, jamais versionnées sans accord
 ressources/
+CCTP.pdf
 
 # Exception : données d'exemple FICTIVES (collecteurs inventés) — n'y placez jamais un export réel
 !examples/*.csv

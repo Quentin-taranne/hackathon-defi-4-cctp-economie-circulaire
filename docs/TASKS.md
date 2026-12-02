@@ -125,7 +125,7 @@ D'après la note des organisateurs et les documents reçus ([RESOURCES](RESOURCE
 
 ## Décisions à prendre au jalon 1
 
-- [ ] Stack (langage, UI, lib XLSX, lib DOCX).
+- [x] Stack : **Python 3.10+** ; `core/` et `exports/` en Python pur (`openpyxl`, `python-docx`, CLI `argparse`) ; `ui/` en **Streamlit** (appelle `core/` et `exports/`, aucune règle métier) ; tests `pytest` sur `examples/`.
 - [ ] Vocabulaire des lots.
 - [ ] Palier visé l'après-midi (2, 3 ou matrice).
 - [ ] Qui pose les questions au référent AGYRE ([CONTRACTS §11](CONTRACTS.md#11-points-à-confirmer)).
