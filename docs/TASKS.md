@@ -128,13 +128,13 @@ Cible : [CONTRACTS §13](CONTRACTS.md#13-évolutions-v02-réponses-agyre--à-imp
 - [x] P1 — `acteurs_proches` (collecteurs du flux triés par distance, `dans_rayon`) ; « à vérifier » si aucun collecteur dans le rayon, ou si celui de la ligne est hors rayon.
 - [ ] P2 — `mentions_territoriales[].departements` dans l'index (Plaine Commune → `["93"]`, Métropole du Grand Paris → départements concernés).
 - [x] P1 — alertes territoriales selon le département du chantier (« à adapter » ou simple rappel) — actif dès que l'index renseigne `departements`.
-- [ ] P3 — formulaire « Projet » (type d'intervention, commune, code postal, rayon) ; acteurs proches avec distance et badge « dans le rayon ».
+- [x] P3 — formulaire « Projet » (type d'intervention, commune, code postal, rayon, règles de rayon spécifiques) ; acteurs proches avec distance et « dans le rayon ».
 
 **3. Offre et demande**
 - [x] P1 — champ `cote` dans RedacteurInput / Proposition ; filtre d'intervention pris dans le projet (plus de « Déconstruction » en dur) ; filtre par côté ; motif si le côté n'est pas prévu pour le projet.
 - [ ] P2 — indexer le côté **demande** : guide CSTB `X.0.5.4.1` (produits de réemploi), `.2` (produits neufs circulaires), `.3` (formations), en `fourniture_pose`, lots 1 à 11 ; puis les fiches Ekopolis « Construction » utiles.
 - [ ] P2 — colonne `cote` en fin de `suivi.csv` ; sections offre / demande dans l'export texte.
-- [ ] P3 — choix offre / demande par flux dans l'UI (un flux peut avoir les deux).
+- [x] P3 — choix offre / demande par flux dans l'UI (un flux peut avoir les deux) ; lots filtrés par côté ; colonne « Côté » dans le dossier.
 
 **4. Générique**
 - [ ] P2 — compléter l'index au-delà des 3 fiches de démo (Substrats fertiles, Enrobés, Pavés et bordures pierre).

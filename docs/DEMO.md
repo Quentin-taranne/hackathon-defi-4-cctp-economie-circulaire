@@ -9,7 +9,8 @@
 - [ ] `out/` vidé.
 - [ ] Commande de lancement testée depuis un clone propre (README).
 - [ ] Onglet Ekopolis prêt : <https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1>.
-- [ ] Démo de secours prête sur `examples/export_fictif.csv` (mêmes lignes 2 et 3), si le vrai fichier ne peut pas être projeté.
+- [ ] Ouvrir l'application avec **`?demo`** dans l'URL (`http://localhost:8501/?demo`), cocher **« Mode démo »** en bas de la barre latérale de l'accueil : le projet et les saisies des lignes 2 et 3 sont pré-remplis, rien n'est validé. Le public ne voit pas l'option (elle n'existe pas sans `?demo`, et disparaît une fois sorti de l'accueil).
+- [ ] Démo de secours : bouton « Charger l'export fictif » du même panneau (`examples/export_fictif.csv`, mêmes lignes 2 et 3), si le vrai fichier ne peut pas être projeté.
 - [ ] Ne pas montrer à l'écran plus que nécessaire des données réelles (pas de zoom sur les contacts des collecteurs).
 
 ## Déroulé
