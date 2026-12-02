@@ -18,15 +18,14 @@
       "rubrique": "Prestations à la charge de l'entreprise > Réalisation des travaux de dépose soignée / conditionnement / stockage pour les produits, équipements et matériaux réemployés",
       "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
       "date_consultation": "2026-12-02",
-      "justification": "Flux « Brique » (PEM Briques, couvert par « Tous PEM »), stratégie réemploi et lot Déconstruction : le passage CCTP de déconstruction sur la dépose soignée prescrit exactement ce geste.",
+      "justification": "Flux « Brique » (PEM Briques, couvert par « Tous PEM »), stratégie réemploi et lot Déconstruction : passage « Réalisation des travaux de dépose soignée / conditionnement / stockage pour les produits, équipements et matériaux réemployés » de la fiche « Éléments à destination du CCTP - Marché de travaux - Déconstruction », pour la dépose.",
       "a_verifier": [
-        "Quantité, localisation et état des briques (hypothèse de démonstration) : à confirmer avec le diagnostic PEMD.",
-        "Repérages amiante et plomb à réaliser avant la dépose.",
-        "« Réemploi Matériaux Fictifs SCOP » est un collecteur candidat : son nom ne prouve pas qu'il reprendra les briques en réemploi.",
-        "Un passage plus spécifique existe (eko-briques-depose-selective, fiche briques) : à comparer."
+        "« Réemploi Matériaux Fictifs SCOP » est un collecteur candidat : son nom ne suffit pas à établir le traitement prévu.",
+        "Le collecteur est marqué « Favori » : cela ne vaut pas validation de la stratégie.",
+        "Un passage plus spécifique existe (eko-briques-depose-selective, fiche « Clauses techniques pour la dépose de briques (réemploi) - Marché de travaux ») : à comparer."
       ],
       "alertes_territoriales": [
-        "La fiche source renvoie à la « Charte économie circulaire » de Plaine Commune : adapter les objectifs, acteurs et outils au lieu réel du chantier."
+        "Plaine Commune (contexte de la fiche) : Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence."
       ],
       "statut": "validee",
       "motif": null,
@@ -56,9 +55,9 @@
       "rubrique": null,
       "url": null,
       "date_consultation": null,
-      "justification": "Aucun passage retenu : le choix entre réemploi, reconditionnement et gestion des déchets détermine la clause applicable au béton.",
+      "justification": "Aucun passage retenu : la stratégie reste à préciser par le rédacteur pour choisir la clause applicable à « Béton ».",
       "a_verifier": [
-        "Préciser la stratégie pour le béton (réemploi, reconditionnement ou gestion des déchets).",
+        "Préciser la stratégie (réemploi, reconditionnement ou gestion des déchets).",
         "« Concassage Imaginaire SAS » est un collecteur candidat : son nom ne suffit pas à établir le traitement prévu."
       ],
       "alertes_territoriales": [],
@@ -70,8 +69,8 @@
       "texte_adapte": null,
       "decision_redacteur": null,
       "candidats_alternatifs": [
-        "eko-beton-granulats-type1",
-        "eko-cctp-deconstruction-depose-soignee"
+        "eko-cctp-deconstruction-depose-soignee",
+        "eko-beton-granulats-type1"
       ],
       "categorie_tri": "fraction_minerale"
     }

@@ -25,8 +25,17 @@ python -m core.cli \
 | `engine.py` | `propose_clauses(entry, drafter_input, index, pem_table)` → Proposition ; `prefill(...)` | §8, §8 bis, §10 |
 | `pipeline.py` | `process(export, drafter_inputs, index, pem_table)` → enveloppe « propositions » | §10 |
 | `cli.py` | Appel en ligne de commande de `process` | — |
+| `fake_export.py` | Génère un faux XLSX depuis un CSV fictif : `python -m core.fake_export` → `out/export_fictif.xlsx` | — |
 
-Définition de « fini » : les tests de `tests/test_core.py` passent (retirer les marqueurs `xfail`).
+Définition de « fini » : les tests de `tests/test_core.py` passent.
+
+Sur le vrai export (en local uniquement, jamais commité) :
+
+```bash
+python -m core.cli --export starter-pack/<export>.xlsx --inputs <saisies>.json --output out/
+```
+
+Le séparateur de « Flux concernés » n'est pas encore confirmé : `split_flux` accepte `,` `;` `|` et le retour à la ligne.
 
 Convention : code en **anglais** (fichiers, fonctions, variables, commentaires) ; les clés JSON/CSV et les valeurs d'énumération restent celles de `CONTRACTS.md`.
 

@@ -27,27 +27,27 @@
 **Produit** : FluxEntry[] ([`flux_entries.example.json`](../examples/flux_entries.example.json)), Proposition[] ([`propositions.example.json`](../examples/propositions.example.json)), l'appel sans UI.
 
 ### Import
-- [ ] Lire la feuille « Export » (par son nom, pas par sa position) du XLSX ; accepter aussi le CSV d'exemple.
-- [ ] Contrôler les 12 en-têtes attendus ([CONTRACTS §3](CONTRACTS.md#3-correspondance-colonnes-excel--champs)) ; erreur claire si une colonne manque.
-- [ ] Conserver le **numéro de ligne Excel réel** (en-tête = 1).
-- [ ] Découper « Flux concernés » en une FluxEntry par flux (`trim`, ignorer les vides).
-- [ ] Ranger tonnage, volume, nb de lignes, distance, coordonnées et favori dans `collecteur_infos` (**jamais par flux**).
+- [x] Lire la feuille « Export » (par son nom, pas par sa position) du XLSX ; accepter aussi le CSV d'exemple.
+- [x] Contrôler les 12 en-têtes attendus ([CONTRACTS §3](CONTRACTS.md#3-correspondance-colonnes-excel--champs)) ; erreur claire si une colonne manque.
+- [x] Conserver le **numéro de ligne Excel réel** (en-tête = 1).
+- [x] Découper « Flux concernés » en une FluxEntry par flux (`trim`, ignorer les vides).
+- [x] Ranger tonnage, volume, nb de lignes, distance, coordonnées et favori dans `collecteur_infos` (**jamais par flux**).
 - [ ] Vérifier **localement** le séparateur et les formats des colonnes G à L du vrai fichier ([CONTRACTS §11](CONTRACTS.md#11-points-à-confirmer)) ; mettre à jour la colonne « Statut » de CONTRACTS §3 sans recopier de valeurs.
-- [ ] Script qui génère un **faux XLSX** (`out/export_fictif.xlsx`) depuis `examples/export_fictif.csv`, feuille « Export ». Les `.xlsx` restent ignorés par git : on versionne le script, pas le fichier.
+- [x] Script qui génère un **faux XLSX** (`python -m core.fake_export` → `out/export_fictif.xlsx`) depuis `examples/export_fictif.csv`, feuille « Export ». Les `.xlsx` restent ignorés par git : on versionne le script, pas le fichier.
 
 ### Moteur
-- [ ] `propose_clauses(entry, drafter_input, …)` (le `proposer_clauses` du sujet) selon [CONTRACTS §10](CONTRACTS.md#10-interface-du-moteur-et-règles-de-correspondance) : filtre CCTP + marché Travaux + type de travaux, puis matériau, stratégie et lot.
-- [ ] Résolution flux → PEM via la table (repli `Tous PEM`).
-- [ ] Justification en **1 phrase** par gabarit ; `a_verifier` construit à partir des trous restants, du collecteur (« candidat, ne prouve pas le traitement ») et des alternatives plus spécifiques. **Aucune génération de texte** ([CONTRACTS §8 bis](CONTRACTS.md#8-bis-du-passage-source-au-texte-du-cctp)).
-- [ ] Pré-remplissage : `texte_prerempli` = `texte_source` avec chaque marqueur remplacé littéralement par `parametres_chantier[parametre]` ; `trous_restants` = marqueurs non remplis.
-- [ ] `alertes_territoriales` construites depuis `mentions_territoriales`.
-- [ ] `en_attente` + **motif standard** si le lot, la stratégie ou la source manque (y compris plusieurs motifs combinés).
-- [ ] Règle de classement documentée (la démo attend la dépose soignée CCTP en tête pour Brique / reemploi / Déconstruction).
-- [ ] Tests : les deux cas de démo redonnent les statuts, `clause_id` et motifs de `propositions.example.json`.
+- [x] `propose_clauses(entry, drafter_input, …)` (le `proposer_clauses` du sujet) selon [CONTRACTS §10](CONTRACTS.md#10-interface-du-moteur-et-règles-de-correspondance) : filtre CCTP + marché Travaux + type de travaux, puis matériau, stratégie et lot.
+- [x] Résolution flux → PEM via la table (repli `Tous PEM`).
+- [x] Justification en **1 phrase** par gabarit ; `a_verifier` construit à partir des trous restants, du collecteur (« candidat, ne prouve pas le traitement ») et des alternatives plus spécifiques. **Aucune génération de texte** ([CONTRACTS §8 bis](CONTRACTS.md#8-bis-du-passage-source-au-texte-du-cctp)).
+- [x] Pré-remplissage : `texte_prerempli` = `texte_source` avec chaque marqueur remplacé littéralement par `parametres_chantier[parametre]` ; `trous_restants` = marqueurs non remplis.
+- [x] `alertes_territoriales` construites depuis `mentions_territoriales`.
+- [x] `en_attente` + **motif standard** si le lot, la stratégie ou la source manque (y compris plusieurs motifs combinés).
+- [x] Règle de classement documentée (la démo attend la dépose soignée CCTP en tête pour Brique / reemploi / Déconstruction).
+- [x] Tests : les deux cas de démo redonnent les statuts, `clause_id` et motifs de `propositions.example.json`.
 
 ### Appel sans UI
-- [ ] Fonction `process(...)` + commande CLI (ou endpoint) : export + saisies → `out/propositions.json` (+ appel des exports P2).
-- [ ] Exemple d'appel copiable dans [`core/README.md`](../core/README.md).
+- [x] Fonction `process(...)` + commande CLI (ou endpoint) : export + saisies → `out/propositions.json` (+ appel des exports P2).
+- [x] Exemple d'appel copiable dans [`core/README.md`](../core/README.md).
 - [ ] (Palier 3) `examples/export_fictif_2.csv` : seconde opération fictive, mêmes champs en sortie.
 
 **Fini quand** : `process` sur `examples/` redonne `propositions.example.json` (hors horodatage) ; les lignes 2 et 3 du vrai fichier donnent les mêmes statuts ; tests verts ; `core/README.md` donne une commande qui marche du premier coup.

@@ -309,7 +309,12 @@ Le sujet nomme la fonction `proposer_clauses(materiau, filiere, lot)` : ces troi
 3. **Matériau** : `pem(flux) ∈ clause.pem` ou `"Tous PEM" ∈ clause.pem`.
 4. **Stratégie** : `strategie ∈ clause.strategies`.
 5. **Lot** : `clause.lots` vide ou contient `lot` (après normalisation).
-6. Classement puis choix d'**un** passage principal ; les autres vont dans `candidats_alternatifs`. Les passages `transversal` ne sont jamais le passage principal.
+6. **Classement**, puis choix d'**un** passage principal ; les autres vont dans `candidats_alternatifs`. Ordre :
+   1. type de travaux : `depose`, puis `preparation`, puis `fourniture_pose` (le geste prescrit d'abord) ;
+   2. fiche générale « Tous PEM » (la fiche de départ du sujet : CCTP de déconstruction) avant les fiches spécifiques à un matériau ;
+   3. ordre de l'index.
+
+   Quand le passage retenu est générique et qu'un passage spécifique du **même type de travaux** existe, « à vérifier » le signale (« Un passage plus spécifique existe… : à comparer »). Les passages `transversal` ne sont jamais proposés par le moteur.
 
 ### En attente
 
@@ -325,7 +330,7 @@ Le nom du collecteur ou `favori` ne doivent **jamais** lever une attente.
 | 2 | Formats des colonnes G à L (unités, % en fraction ou en pourcentage, valeurs de Favori) | P1 | Idem, ou question au référent AGYRE. |
 | 3 | Sens de « Nombre de lignes » et base du « % du total » | P3 | Question au référent AGYRE (Baptiste OLLIVIER). |
 | 4 | Vocabulaire des lots | Tous | Jalon 1. |
-| 5 | Règle de classement (§10, étape 6) | P1 | La démo attend `eko-cctp-deconstruction-depose-soignee` en tête pour Brique / reemploi / Déconstruction. |
+| 5 | ~~Règle de classement (§10, étape 6)~~ | P1 | **Fait** : voir §10, étape 6. |
 | 6 | Ancres d'URL par rubrique sur Ekopolis | P2 | À la lecture des fiches. |
 | 7 | Typologie des flux : la note parle de « tri 7 flux » mais en liste 9 ; la fiche Ekopolis parle de « Tri 8 flux » | Tous | On retient les **9 catégories** de la note ; question au référent AGYRE. |
 | 8 | `categorie_tri` des flux mixtes (Menuiserie, Câble, Déchets non dangereux, Enrobé, Terre) | P2 | `null` + `a_confirmer` en attendant. |
