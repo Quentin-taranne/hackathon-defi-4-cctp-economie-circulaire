@@ -1,5 +1,5 @@
 {
-  "contract_version": "0.1",
+  "contract_version": "0.2",
   "genere_le": "2026-12-02",
   "avertissement": "Index d'EXEMPLE : les textes sont des résumés fictifs à remplacer par les passages Ekopolis réels (P2). Les éléments surlignés de la fiche y sont remplacés par des marqueurs [libellé] (seule modification autorisée du texte source). URL, titres de fiches, rubriques et étiquettes PEM sont réels (consultés le 2026-12-02).",
   "clauses": [
@@ -55,7 +55,10 @@
           "acteur": "Plaine Commune",
           "objet": "Fiche rédigée dans le cadre de « Métabolisme urbain 2 » (Plaine Commune) ; la fiche renvoie à la « Charte économie circulaire » de Plaine Commune (rubriques Contexte, Objectifs, Base-vie, Identification de repreneurs).",
           "portee": "fiche",
-          "a_adapter": "Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence."
+          "a_adapter": "Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence.",
+          "departements": [
+            "93"
+          ]
         }
       ]
     },
@@ -224,7 +227,10 @@
           "acteur": "Plaine Commune",
           "objet": "Fiche rédigée dans le cadre de « Métabolisme urbain 2 » (Plaine Commune) et mise en ligne avec le soutien de la Métropole du Grand Paris.",
           "portee": "fiche",
-          "a_adapter": "Vérifier que les outils et modalités de suivi cités valent pour le territoire réel du chantier."
+          "a_adapter": "Vérifier que les outils et modalités de suivi cités valent pour le territoire réel du chantier.",
+          "departements": [
+            "93"
+          ]
         }
       ]
     }

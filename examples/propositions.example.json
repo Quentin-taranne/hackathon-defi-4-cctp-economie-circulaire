@@ -1,11 +1,25 @@
 {
-  "contract_version": "0.1",
+  "contract_version": "0.2",
   "source": {
     "fichier": "export_fictif.csv",
     "feuille": "Export"
   },
   "index_clauses": "clauses_index.example.json",
   "genere_le": "2026-12-02T11:45:00+04:00",
+  "projet": {
+    "nom": null,
+    "type_intervention": "Déconstruction",
+    "cotes": [
+      "offre"
+    ],
+    "localisation": {
+      "commune": null,
+      "code_postal": null,
+      "departement": null
+    },
+    "rayon_proximite_km": 50.0,
+    "rayons_specifiques": []
+  },
   "propositions": [
     {
       "ligne_excel": 2,
@@ -18,15 +32,14 @@
       "rubrique": "Prestations à la charge de l'entreprise > Réalisation des travaux de dépose soignée / conditionnement / stockage pour les produits, équipements et matériaux réemployés",
       "url": "https://www.ekopolis.fr/clausier/elements-destination-du-cctp-1",
       "date_consultation": "2026-12-02",
-      "justification": "Flux « Brique » (PEM Briques, couvert par « Tous PEM »), stratégie réemploi et lot Déconstruction : le passage CCTP de déconstruction sur la dépose soignée prescrit exactement ce geste.",
+      "justification": "Flux « Brique » (PEM Briques, couvert par « Tous PEM »), stratégie réemploi et lot Déconstruction : passage « Réalisation des travaux de dépose soignée / conditionnement / stockage pour les produits, équipements et matériaux réemployés » de la fiche « Éléments à destination du CCTP - Marché de travaux - Déconstruction », pour la dépose.",
       "a_verifier": [
-        "Quantité, localisation et état des briques (hypothèse de démonstration) : à confirmer avec le diagnostic PEMD.",
-        "Repérages amiante et plomb à réaliser avant la dépose.",
-        "« Réemploi Matériaux Fictifs SCOP » est un collecteur candidat : son nom ne prouve pas qu'il reprendra les briques en réemploi.",
-        "Un passage plus spécifique existe (eko-briques-depose-selective, fiche briques) : à comparer."
+        "« Réemploi Matériaux Fictifs SCOP » est un collecteur candidat : son nom ne suffit pas à établir le traitement prévu.",
+        "Le collecteur est marqué « Favori » : cela ne vaut pas validation de la stratégie.",
+        "Un passage plus spécifique existe (eko-briques-depose-selective, fiche « Clauses techniques pour la dépose de briques (réemploi) - Marché de travaux ») : à comparer."
       ],
       "alertes_territoriales": [
-        "La fiche source renvoie à la « Charte économie circulaire » de Plaine Commune : adapter les objectifs, acteurs et outils au lieu réel du chantier."
+        "Plaine Commune (contexte de la fiche) : Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence."
       ],
       "statut": "validee",
       "motif": null,
@@ -43,7 +56,17 @@
         "eko-briques-depose-selective",
         "eko-briques-conditionnement-stockage"
       ],
-      "categorie_tri": "fraction_minerale"
+      "categorie_tri": "fraction_minerale",
+      "cote": "offre",
+      "rayon_proximite_km": 50.0,
+      "acteurs_proches": [
+        {
+          "ligne_excel": 2,
+          "collecteur": "Réemploi Matériaux Fictifs SCOP",
+          "distance_km": 6.8,
+          "dans_rayon": true
+        }
+      ]
     },
     {
       "ligne_excel": 3,
@@ -56,9 +79,9 @@
       "rubrique": null,
       "url": null,
       "date_consultation": null,
-      "justification": "Aucun passage retenu : le choix entre réemploi, reconditionnement et gestion des déchets détermine la clause applicable au béton.",
+      "justification": "Aucun passage retenu : la stratégie reste à préciser par le rédacteur pour choisir la clause applicable à « Béton ».",
       "a_verifier": [
-        "Préciser la stratégie pour le béton (réemploi, reconditionnement ou gestion des déchets).",
+        "Préciser la stratégie (réemploi, reconditionnement ou gestion des déchets).",
         "« Concassage Imaginaire SAS » est un collecteur candidat : son nom ne suffit pas à établir le traitement prévu."
       ],
       "alertes_territoriales": [],
@@ -70,10 +93,20 @@
       "texte_adapte": null,
       "decision_redacteur": null,
       "candidats_alternatifs": [
-        "eko-beton-granulats-type1",
-        "eko-cctp-deconstruction-depose-soignee"
+        "eko-cctp-deconstruction-depose-soignee",
+        "eko-beton-granulats-type1"
       ],
-      "categorie_tri": "fraction_minerale"
+      "categorie_tri": "fraction_minerale",
+      "cote": "offre",
+      "rayon_proximite_km": 50.0,
+      "acteurs_proches": [
+        {
+          "ligne_excel": 3,
+          "collecteur": "Concassage Imaginaire SAS",
+          "distance_km": 11.3,
+          "dans_rayon": true
+        }
+      ]
     }
   ]
 }

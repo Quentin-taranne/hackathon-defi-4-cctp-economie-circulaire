@@ -50,7 +50,10 @@
       "acteur": "Plaine Commune",
       "objet": "Fiche rédigée dans le cadre de « Métabolisme urbain 2 » (Plaine Commune) ; la fiche renvoie à la « Charte économie circulaire » de Plaine Commune (rubriques Contexte, Objectifs, Base-vie, Identification de repreneurs).",
       "portee": "fiche",
-      "a_adapter": "Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence."
+      "a_adapter": "Remplacer par les objectifs, acteurs et outils applicables au territoire réel du chantier, ou supprimer la référence.",
+      "departements": [
+        "93"
+      ]
     }
   ]
 }

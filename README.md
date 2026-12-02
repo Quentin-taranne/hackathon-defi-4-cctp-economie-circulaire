@@ -48,6 +48,8 @@ Toute la documentation de travail est dans [`docs/`](docs/) :
 - [`docs/CONTRACTS.md`](docs/CONTRACTS.md) : formats de données partagés (**source de vérité**) et correspondance colonnes Excel → champs
 - [`docs/DEMO.md`](docs/DEMO.md) : scénario de démo pas à pas et critère de réussite
 - [`docs/RESOURCES.md`](docs/RESOURCES.md) : inventaire des ressources reçues
+- [`docs/PERSONA.md`](docs/PERSONA.md) : persona (ressources de départ, mission, pourquoi l'appli est indispensable)
+- [`docs/PITCH.md`](docs/PITCH.md) : persona, avant / après, chiffres « waouh », revue des fonctionnalités, trame du pitch
 - [`docs/CLAUSIER.md`](docs/CLAUSIER.md) : explication du clausier (P2), lancement et tests
 
 Exemples **fictifs** cohérents entre eux : [`examples/`](examples/). Code : [`core/`](core/) (données & moteur), [`clausier/`](clausier/) (index Ekopolis), [`exports/`](exports/) (DOCX & suivi), [`ui/`](ui/) (interface).
@@ -83,6 +85,6 @@ Le vrai export AGYRE se place dans `starter-pack/` (ignoré par git) : `--export
 |---|---|---|
 | [`core/`](core/) | Import de l'export (`export_reader.py`), moteur `propose_clauses` (`engine.py`), `process` (`pipeline.py`), CLI | P1 |
 | [`clausier/`](clausier/) | Index des passages Ekopolis, table flux → PEM (`clausier/data/`) | P2 |
-| [`exports/`](exports/) | DOCX par lot, suivi CSV | P2 |
+| [`exports/`](exports/) | CCTP par lot, suivi et matrice en CSV | P2 |
 | [`ui/`](ui/) | Interface Streamlit (aucune règle métier) | P3 |
 | [`tests/`](tests/) | Tests de contrat (`examples/`) et d'acceptation par rôle | Tous |

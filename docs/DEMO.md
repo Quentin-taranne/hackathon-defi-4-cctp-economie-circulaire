@@ -23,8 +23,8 @@
 | 5 | Cliquer le lien de la source. | La fiche Ekopolis s'ouvre ; la rubrique correspond au texte affiché. | URL et date de consultation affichées à côté du texte. |
 | 6 | **Remplir les champs** proposés (PEM à déposer, localisation, zone de stockage, repérages), sans rédiger, puis **Valider**. | Le texte pré-rempli se complète à chaque saisie ; quand plus aucun trou ne reste, statut `validee` et décision horodatée. | Aucun texte généré : le texte final = passage source + valeurs saisies. Le texte source reste consultable à côté. |
 | 7 | Sélectionner **« Béton »**, **ligne 3** ; laisser la stratégie **non précisée**. | Statut `en_attente`, motif : « Stratégie non précisée par le rédacteur — voir ligne 3 de l'export ». | Aucune clause n'est choisie automatiquement ; les candidats possibles peuvent être montrés. |
-| 8 | **Exporter le lot Déconstruction.** | `out/CCTP_Deconstruction.docx` + `out/suivi.csv`. | — |
-| 9 | Ouvrir le DOCX. | La clause pré-remplie de la ligne 2 y figure avec sa référence (fiche, rubrique, URL, date) et « ligne 2 · Brique ». | Le texte est modifiable dans Word / LibreOffice. |
+| 8 | **Exporter le lot Déconstruction** (section « Dossier et export »). | Boutons « CCTP — Déconstruction » (`CCTP_Deconstruction.csv`), `suivi.csv`, `matrice.csv`. | Option « Format Excel français » pour ouvrir directement dans Excel. |
+| 9 | Ouvrir `CCTP_Deconstruction.csv`. | La clause pré-remplie de la ligne 2 y figure avec sa référence (fiche, rubrique, URL, date), `lignes_excel = 2` et le flux « Brique ». | Le texte est modifiable (Excel, LibreOffice, éditeur). |
 | 10 | Ouvrir `suivi.csv`. | Ligne 2 `validee` avec la source Ekopolis ; ligne 3 `en_attente` avec le motif. | Mêmes colonnes que [`examples/suivi.example.csv`](../examples/suivi.example.csv). |
 | 11 | (Appel sans UI) lancer la commande CLI du README sur `examples/`. | `out/propositions.json` aux mêmes champs que [`examples/propositions.example.json`](../examples/propositions.example.json). | Montre l'intégration possible dans l'outil AGYRE. |
 | 12 | (Palier choisi) Palier 2 : comparer dépose soignée CCTP ↔ dépose sélective briques, puis afficher les différences entre le texte source et le texte final. **ou** Palier 3 : CLI sur `examples/export_fictif_2.csv`. | Selon le palier. | — |
@@ -34,7 +34,7 @@
 Une **autre équipe** peut :
 
 1. **Relancer** le prototype avec les exemples remis, en suivant seulement le README (étapes 1, 2 et 11 avec `examples/`).
-2. **Retrouver la source** de chaque texte validé : fiche, rubrique, URL et date dans le DOCX et dans `suivi.csv` (étapes 9 et 10).
+2. **Retrouver la source** de chaque texte validé : fiche, rubrique, URL et date dans `CCTP_<lot>.csv` et dans `suivi.csv` (étapes 9 et 10).
 3. **Comprendre pourquoi une ligne est en attente** : motif explicite avec renvoi à la ligne Excel (étapes 7 et 10).
 
 ## Messages clés pour la restitution

@@ -6,6 +6,7 @@ Example:
         --inputs examples/redacteur_inputs.example.json \
         --index examples/clauses_index.example.json \
         --pem-table examples/flux_to_pem.example.json \
+        --projet examples/projet.example.json \
         --output out/
 """
 from __future__ import annotations
@@ -26,10 +27,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--inputs", required=True, help="Drafter inputs (RedacteurInput JSON)")
     parser.add_argument("--index", default="examples/clauses_index.example.json", help="Clause index (JSON)")
     parser.add_argument("--pem-table", default="examples/flux_to_pem.example.json", help="Flux -> PEM table (JSON)")
+    parser.add_argument("--projet", default=None, help="Project context (ContexteProjet JSON): intervention, location, radius")
     parser.add_argument("--output", default="out", help="Output directory (git-ignored)")
     args = parser.parse_args(argv)
 
-    result = process(args.export, args.inputs, args.index, args.pem_table)
+    result = process(args.export, args.inputs, args.index, args.pem_table, args.projet)
 
     output_dir = Path(args.output)
     output_dir.mkdir(parents=True, exist_ok=True)

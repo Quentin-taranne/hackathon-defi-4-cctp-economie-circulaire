@@ -8,4 +8,11 @@ Parcours du rédacteur : importer → choisir un flux → voir les collecteurs a
 
 ## Code
 
-- `app.py` : squelette Streamlit (`streamlit run ui/app.py`) qui affiche les propositions d'exemple. À brancher sur `core.pipeline` et `exports/`.
+- `app.py` : `streamlit run ui/app.py`.
+  1. **Flux et collecteurs** : import (.xlsx / .csv, lu localement via un fichier temporaire supprimé aussitôt) ou exemple fictif, choix du flux puis de la ligne de l'export.
+  2. **Prescription** : lot, stratégie, un champ par trou de la clause ; proposition avec justification, source Ekopolis, alertes, « à vérifier » ; texte pré-rempli (trous surlignés) à côté du passage source ; retouche facultative ; Valider / Écarter / Mettre en attente.
+  3. **Dossier et export** : tableau de toutes les lignes traitées ; téléchargement `CCTP_<lot>.csv`, `suivi.csv`, `matrice.csv`, `propositions.json` (générés en mémoire).
+- Aucune règle métier : moteur et décisions dans `core/` (`engine.py`, `decisions.py`), index dans `clausier/`, CSV dans `exports/`.
+- Une décision est annulée si la proposition change ensuite (autre clause, autre paramètre, autre retouche).
+- Bouton « Exemple fictif + saisies de démo » : rejoue le scénario de `docs/DEMO.md` (démo de secours).
+- Tests : `tests/test_ui.py` (parcours de démo piloté par `streamlit.testing`).
