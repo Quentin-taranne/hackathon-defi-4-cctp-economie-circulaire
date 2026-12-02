@@ -103,3 +103,22 @@ def completer_texte(clause: dict, parametres: dict) -> tuple[str, list[str]]:
             continue
         texte = texte.replace(trou["marqueur"], str(valeur).strip())
     return texte, manquants
+
+
+# --- English API (team convention: code in English; see docs/TASKS.md) -------------
+
+ROOT = DOSSIER.parent
+EXAMPLE_INDEX = ROOT / "examples" / "clauses_index.example.json"
+EXAMPLE_PEM_TABLE = ROOT / "examples" / "flux_to_pem.example.json"
+INDEX_PATH = CHEMIN_INDEX
+PEM_TABLE_PATH = CHEMIN_TABLE
+
+
+def load_index(path: str | Path | None = None) -> list[dict]:
+    """Return the list of Clause (CONTRACTS §5) from an index file (default: the real index)."""
+    return charger_index(path)["clauses"]
+
+
+def load_pem_table(path: str | Path | None = None) -> dict:
+    """Return the flux → PEM table (CONTRACTS §6) (default: the real table)."""
+    return charger_table(path)
