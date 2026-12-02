@@ -83,6 +83,6 @@ Le vrai export AGYRE se place dans `starter-pack/` (ignoré par git) : `--export
 |---|---|---|
 | [`core/`](core/) | Import de l'export (`export_reader.py`), moteur `propose_clauses` (`engine.py`), `process` (`pipeline.py`), CLI | P1 |
 | [`clausier/`](clausier/) | Index des passages Ekopolis, table flux → PEM (`clausier/data/`) | P2 |
-| [`exports/`](exports/) | DOCX par lot, suivi CSV | P2 |
+| [`exports/`](exports/) | CCTP par lot, suivi et matrice en CSV | P2 |
 | [`ui/`](ui/) | Interface Streamlit (aucune règle métier) | P3 |
 | [`tests/`](tests/) | Tests de contrat (`examples/`) et d'acceptation par rôle | Tous |

@@ -75,7 +75,7 @@
 - [ ] Couvrir les libellés de flux du vrai fichier (vérifiés par P1, sans recopier les données hors du poste) et lever les `a_confirmer`.
 
 ### Exports
-- [ ] DOCX **par lot** : uniquement les propositions `validee`, `texte_adapte` s'il existe, sinon `texte_prerempli`, avec pour chaque clause une référence (fiche, rubrique, URL, date) et les lignes / flux concernés. Repli : export Markdown ou texte si le DOCX bloque.
+- [x] ~~DOCX~~ CSV **par lot** (choix de l'équipe, voir `exports/README.md`) : uniquement les propositions `validee`, `texte_adapte` s'il existe, sinon `texte_prerempli`, avec pour chaque clause une référence (fiche, rubrique, URL, date) et les lignes / flux concernés. Repli : export Markdown ou texte si le DOCX bloque.
 - [ ] Section « En attente » en fin de document, ou renvoi au suivi.
 - [ ] `suivi.csv` : une ligne par proposition, colonnes de [CONTRACTS §9](CONTRACTS.md#9-ligne-de-suivi-p2).
 - [ ] Appelable depuis `process` (P1) et depuis l'UI (P3).
@@ -91,15 +91,15 @@
 **Produit** : RedacteurInput ([`redacteur_inputs.example.json`](../examples/redacteur_inputs.example.json)), décisions du rédacteur (champs `statut`, `decision_redacteur`, et `texte_adapte` en cas de retouche), README de lancement, démo.
 
 ### Parcours rédacteur (palier 1)
-- [ ] Import du fichier (sélecteur local, traitement **local**).
-- [ ] Liste des flux → choix d'un flux → **collecteurs associés** (ligne Excel, coordonnées, distance, tonnage / volume / nb de lignes affichés comme données **du collecteur**, mention « Favori ≠ validation »).
-- [ ] Saisie du **lot** et de la **stratégie** (3 choix + « non précisée »), et des paramètres de chantier : **un champ par trou**, généré depuis `a_completer` (libellé = `aide`), chaque clé saisie une seule fois.
-- [ ] Affichage de la **clause à côté du passage source** : fiche, rubrique, lien Ekopolis cliquable, date de consultation, justification, `a_verifier`, alertes territoriales.
-- [ ] Aperçu du **texte pré-rempli**, mis à jour à chaque saisie, avec les trous restants surlignés. Retouche libre **facultative** (`texte_adapte`), repliée par défaut.
-- [ ] **Valider** (bloqué tant qu'il reste des trous) / **Écarter** (motif obligatoire) / **Mettre en attente**.
-- [ ] Ligne en attente : motif visible avec le renvoi à la ligne Excel.
-- [ ] Bouton d'export du lot (appelle P2).
-- [ ] Brancher d'abord sur les fichiers `examples/`, puis sur `core/` réel.
+- [x] Import du fichier (sélecteur local, traitement **local**).
+- [x] Liste des flux → choix d'un flux → **collecteurs associés** (ligne Excel, coordonnées, distance, tonnage / volume / nb de lignes affichés comme données **du collecteur**, mention « Favori ≠ validation »).
+- [x] Saisie du **lot** et de la **stratégie** (3 choix + « non précisée »), et des paramètres de chantier : **un champ par trou**, généré depuis `a_completer` (libellé = `aide`), chaque clé saisie une seule fois.
+- [x] Affichage de la **clause à côté du passage source** : fiche, rubrique, lien Ekopolis cliquable, date de consultation, justification, `a_verifier`, alertes territoriales.
+- [x] Aperçu du **texte pré-rempli**, mis à jour à chaque saisie, avec les trous restants surlignés. Retouche libre **facultative** (`texte_adapte`), repliée par défaut.
+- [x] **Valider** (bloqué tant qu'il reste des trous) / **Écarter** (motif obligatoire) / **Mettre en attente**.
+- [x] Ligne en attente : motif visible avec le renvoi à la ligne Excel.
+- [x] Bouton d'export du lot (appelle P2).
+- [x] Brancher d'abord sur les fichiers `examples/`, puis sur `core/` réel.
 
 ### Palier choisi (un seul)
 - [ ] Palier 2 : comparer deux candidats côte à côte (`candidats_alternatifs`) + motif de décision ; vue de différences entre le texte source et le texte final (pré-rempli ou retouché).
@@ -108,7 +108,7 @@
 ### Doc & restitution
 - [ ] README racine : prérequis, installation, commande de lancement UI, commande sans UI, où placer le XLSX.
 - [ ] Tenir [`DEMO.md`](DEMO.md) à jour et chronométrer.
-- [ ] Préparer une démo de secours sur `examples/` (au cas où le vrai fichier ne peut pas être projeté).
+- [x] Préparer une démo de secours sur `examples/` (au cas où le vrai fichier ne peut pas être projeté).
 - [ ] Support de restitution court : problème, parcours, traçabilité, limites, suite pour AGYRE.
 
 **Fini quand** : une personne extérieure suit le README et rejoue `DEMO.md` sans aide ; le parcours ligne 2 → validée et ligne 3 → en attente fonctionne sur le vrai fichier ; aucune valeur réelle n'apparaît dans les captures versionnées.
