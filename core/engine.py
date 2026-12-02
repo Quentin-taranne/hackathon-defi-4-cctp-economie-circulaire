@@ -1,26 +1,30 @@
 """Matching engine: flux -> clause (P1).
 
 Contract: docs/CONTRACTS.md §8 (Proposition), §8 bis (prefill, no text generation),
-§10 (filter order, statuses, standard reasons).
+§10 (filter order, statuses, standard reasons), §13 (project, offer/demand, location).
 
 Every sentence produced here comes from a fixed template: no text is generated.
 """
 from __future__ import annotations
 
-import unicodedata
+from core.labels import normalize
+from core.project import SIDES, accepted_interventions, radius_for, resolve_project
+
+__all__ = ["normalize", "nearby_actors", "prefill", "propose_clauses", "resolve_pem"]
 
 # Contract enum values (data): they stay as defined in CONTRACTS.md.
 STRATEGIES = ("reemploi", "reconditionnement", "gestion_dechets")
 STATUSES = ("proposee", "validee", "ecartee", "en_attente")
 WORK_TYPES = ("depose", "preparation", "fourniture_pose", "transversal")
+DEFAULT_SIDE = "offre"
 
 ALL_PEM = "Tous PEM"
 
-# Work types allowed for each strategy (CONTRACTS §10, step 2).
-ALLOWED_WORK_TYPES = {
-    "reemploi": ("depose", "preparation", "fourniture_pose"),
-    "reconditionnement": ("depose", "preparation"),
-    "gestion_dechets": ("depose", "preparation"),
+# Work types of each side (CONTRACTS §13.2): the offer side handles outgoing materials,
+# the demand side integrates reused / recycled materials into new works.
+SIDE_WORK_TYPES = {
+    "offre": ("depose", "preparation"),
+    "demande": ("fourniture_pose",),
 }
 
 # Labels used in French template sentences.
@@ -36,9 +40,12 @@ WORK_TYPE_LABELS = {
     "transversal": "le suivi transversal",
 }
 
-# Standard reasons (CONTRACTS §8): reuse them word for word.
+# Standard reasons (CONTRACTS §8, §13.2): reuse them word for word.
 REASON_MISSING_LOT = "Lot non précisé par le rédacteur — voir ligne {row} de l'export"
 REASON_MISSING_STRATEGY = "Stratégie non précisée par le rédacteur — voir ligne {row} de l'export"
+REASON_SIDE_NOT_IN_PROJECT = (
+    "Côté « {side} » non prévu pour un projet de type « {intervention} » — voir ligne {row} de l'export"
+)
 REASON_NO_PASSAGE = (
     "Aucun passage Ekopolis applicable pour « {flux} » / {strategy} / {lot} — voir ligne {row} de l'export"
 )
@@ -48,20 +55,6 @@ MISSING_CHECKS = {
     "le lot": "Préciser le lot de travaux concerné.",
     "la stratégie": "Préciser la stratégie (réemploi, reconditionnement ou gestion des déchets).",
 }
-
-
-def normalize(label: str | None) -> str:
-    """Case-, accent- and plural-insensitive form of a label (used for every comparison)."""
-    if not label:
-        return ""
-    text = unicodedata.normalize("NFD", label.strip().lower())
-    text = "".join(c for c in text if unicodedata.category(c) != "Mn")
-    words = []
-    for word in text.split():
-        if len(word) > 3 and word[-1] in "sx":
-            word = word[:-1]
-        words.append(word)
-    return " ".join(words)
 
 
 def resolve_pem(flux: str, pem_table: dict) -> tuple[str, str | None, dict | None]:
@@ -93,51 +86,90 @@ def prefill(source_text: str, placeholders: list[dict], parameters: dict) -> tup
     return text, remaining
 
 
+def nearby_actors(flux: str, entries: list[dict], radius_km: float) -> list[dict]:
+    """Collectors of the export accepting this flux, nearest first (unknown distance last)."""
+    key = normalize(flux)
+    actors = []
+    for e in entries:
+        if normalize(e["flux"]) != key:
+            continue
+        distance = e.get("collecteur_infos", {}).get("distance_km")
+        actors.append({
+            "ligne_excel": e["ligne_excel"],
+            "collecteur": e["collecteur"],
+            "distance_km": distance,
+            "dans_rayon": distance is not None and distance <= radius_km,
+        })
+    return sorted(actors, key=lambda a: (a["distance_km"] is None, a["distance_km"] or 0.0, a["ligne_excel"]))
+
+
 def propose_clauses(
     entry: dict,
     drafter_input: dict,
     index: list[dict],
     pem_table: dict,
+    project: dict | None = None,
+    entries: list[dict] | None = None,
 ) -> dict:
     """Build the Proposition for one FluxEntry from the drafter's input.
 
     - entry         : a FluxEntry (ligne_excel, collecteur, flux, collecteur_infos)
-    - drafter_input : a RedacteurInput (lot, strategie, parametres_chantier)
+    - drafter_input : a RedacteurInput (lot, strategie, cote, parametres_chantier)
     - index         : list of Clause
     - pem_table     : flux -> PEM and sorting category table
+    - project       : ContexteProjet (optional; defaults: deconstruction, offer side, 50 km)
+    - entries       : every FluxEntry of the export, to list the nearby collectors of this flux
 
     Status `proposee` when a passage is selected, otherwise `en_attente` with a standard reason.
-    The collector name and `favori` never lift a pending status.
+    The collector name, `favori` and the distance never lift a pending status nor pick a strategy.
     This is the brief's `proposer_clauses(materiau, filiere, lot)`:
     materiau = entry["flux"], filiere = entry["collecteur"], lot = drafter_input["lot"].
     """
+    project = resolve_project(project)
     row = entry["ligne_excel"]
     flux = entry["flux"]
     lot = _blank_to_none(drafter_input.get("lot"))
     strategy = _blank_to_none(drafter_input.get("strategie"))
+    side = _blank_to_none(drafter_input.get("cote")) or DEFAULT_SIDE
     parameters = drafter_input.get("parametres_chantier") or {}
     if strategy is not None and strategy not in STRATEGIES:
         raise ValueError(f"Unknown strategy {strategy!r} (expected one of {', '.join(STRATEGIES)})")
+    if side not in SIDES:
+        raise ValueError(f"Unknown side {side!r} (expected one of {', '.join(SIDES)})")
 
     pem, sorting_category, pem_row = resolve_pem(flux, pem_table)
-    material_candidates = [c for c in index if _is_cctp_works(c) and _matches_material(c, pem)]
+    radius = radius_for(project, flux=flux, categorie_tri=sorting_category, strategie=strategy, cote=side)
+    nearby = nearby_actors(flux, entries or [entry], radius)
+    interventions = accepted_interventions(project, side)
+    material_candidates = [
+        c for c in index
+        if _is_cctp_works(c, interventions) and _matches_side(c, side) and _matches_material(c, pem)
+    ]
 
-    proposition = _empty_proposition(entry, lot, strategy, sorting_category)
-    checks = _base_checks(entry, pem, pem_row)
+    proposition = _empty_proposition(entry, lot, strategy, side, sorting_category, radius, nearby)
+    checks = _base_checks(entry, pem, pem_row) + _proximity_checks(entry, flux, strategy, radius, nearby)
 
-    # 1. Missing drafter decisions: do not select anything.
+    # 1. Missing drafter decisions, or a side the project does not cover: do not select anything.
     reasons = []
+    if side not in project["cotes"]:
+        reasons.append(REASON_SIDE_NOT_IN_PROJECT.format(
+            side=side, intervention=project["type_intervention"], row=row))
     if lot is None:
         reasons.append(REASON_MISSING_LOT.format(row=row))
     if strategy is None:
         reasons.append(REASON_MISSING_STRATEGY.format(row=row))
     if reasons:
-        alternatives = _rank([c for c in material_candidates if c["type_travaux"] != "transversal"])
         missing = [label for label, value in (("le lot", lot), ("la stratégie", strategy)) if value is None]
-        verb = "restent" if len(missing) > 1 else "reste"
+        if missing:
+            verb = "restent" if len(missing) > 1 else "reste"
+            justification = (f"Aucun passage retenu : {' et '.join(missing)} {verb} à préciser par le rédacteur "
+                             f"pour choisir la clause applicable à « {flux} ».")
+        else:
+            justification = (f"Aucun passage retenu : le côté « {side} » ne s'applique pas à un projet de type "
+                             f"« {project['type_intervention']} ».")
+        alternatives = _rank([c for c in material_candidates if c["type_travaux"] != "transversal"])
         proposition.update(
-            justification=f"Aucun passage retenu : {' et '.join(missing)} {verb} à préciser par le rédacteur "
-            f"pour choisir la clause applicable à « {flux} ».",
+            justification=justification,
             a_verifier=[MISSING_CHECKS[label] for label in missing] + checks,
             statut="en_attente",
             motif=REASON_SEPARATOR.join(reasons),
@@ -145,12 +177,12 @@ def propose_clauses(
         )
         return proposition
 
-    # 2. Filters: work type, strategy, lot (material and CCTP/works already applied).
+    # 2. Filters: work type of the side, strategy, lot (CCTP/works, side and material already applied).
     #    `transversal` passages (follow-up, traceability) are never the main passage.
     main_candidates = _rank([
         c
         for c in material_candidates
-        if c["type_travaux"] in ALLOWED_WORK_TYPES[strategy]
+        if c["type_travaux"] in SIDE_WORK_TYPES[side]
         and strategy in c.get("strategies", [])
         and _matches_lot(c, lot)
     ])
@@ -158,7 +190,7 @@ def propose_clauses(
     if not main_candidates:
         proposition.update(
             justification=f"Aucun passage de l'index ne correspond à « {flux} » ({pem}) pour la stratégie "
-            f"{STRATEGY_LABELS[strategy]} et le lot {lot}.",
+            f"{STRATEGY_LABELS[strategy]}, le lot {lot} et le côté {side}.",
             a_verifier=checks,
             statut="en_attente",
             motif=REASON_NO_PASSAGE.format(flux=flux, strategy=strategy, lot=lot, row=row),
@@ -180,6 +212,7 @@ def propose_clauses(
         for c in more_specific
     ]
 
+    department = project["localisation"].get("departement")
     proposition.update(
         clause_id=clause["id"],
         fiche_titre=clause["fiche_titre"],
@@ -188,7 +221,7 @@ def propose_clauses(
         date_consultation=clause["date_consultation"],
         justification=_justification(flux, pem, strategy, lot, clause),
         a_verifier=checks,
-        alertes_territoriales=[_territorial_alert(m) for m in clause.get("mentions_territoriales", [])],
+        alertes_territoriales=[_territorial_alert(m, department) for m in clause.get("mentions_territoriales", [])],
         statut="proposee",
         texte_source=clause["texte"],
         texte_prerempli=prefilled,
@@ -200,13 +233,27 @@ def propose_clauses(
 
 # --- filters and ranking -----------------------------------------------------------------------
 
-def _is_cctp_works(clause: dict) -> bool:
-    """Step 1: CCTP document, works contract, deconstruction intervention."""
+def _is_cctp_works(clause: dict, interventions: set[str]) -> bool:
+    """Step 1: CCTP document, works contract, intervention compatible with the project's side."""
     return (
         clause.get("document") == "CCTP"
         and "Travaux" in clause.get("marche", [])
-        and "Déconstruction" in clause.get("intervention", [])
+        and bool(interventions & set(clause.get("intervention", [])))
     )
+
+
+def _clause_side(clause: dict) -> str | None:
+    """`cote` of the clause; derived from its work type when absent. None = both sides."""
+    if clause.get("cote"):
+        return clause["cote"]
+    if clause.get("type_travaux") == "transversal":
+        return None
+    return "demande" if clause.get("type_travaux") == "fourniture_pose" else "offre"
+
+
+def _matches_side(clause: dict, side: str) -> bool:
+    clause_side = _clause_side(clause)
+    return clause_side is None or clause_side == side
 
 
 def _matches_material(clause: dict, pem: str) -> bool:
@@ -265,9 +312,37 @@ def _base_checks(entry: dict, pem: str, pem_row: dict | None) -> list[str]:
     return checks
 
 
-def _territorial_alert(mention: dict) -> str:
+def _proximity_checks(entry: dict, flux: str, strategy: str | None, radius: float, nearby: list[dict]) -> list[str]:
+    """CONTRACTS §13.3: inform on proximity, never decide."""
+    in_radius = [a for a in nearby if a["dans_rayon"]]
+    if not in_radius:
+        check = f"Aucun collecteur à moins de {_km(radius)} km n'accepte « {flux} »"
+        if strategy:
+            check += f" : vérifier la faisabilité de la stratégie {STRATEGY_LABELS[strategy]}"
+        return [check + "."]
+    own = entry.get("collecteur_infos", {}).get("distance_km")
+    if own is not None and own > radius:
+        return [f"Le collecteur de la ligne {entry['ligne_excel']} est à {_km(own)} km, au-delà du rayon de "
+                f"{_km(radius)} km ; {len(in_radius)} collecteur(s) dans le rayon accepte(nt) ce flux."]
+    return []
+
+
+def _territorial_alert(mention: dict, project_department: str | None) -> str:
+    """CONTRACTS §13.3: compare the territory the clause refers to with the site's department."""
     where = "cité dans le passage" if mention.get("portee") == "rubrique" else "contexte de la fiche"
-    return f"{mention['acteur']} ({where}) : {mention['a_adapter']}"
+    head = f"{mention['acteur']} ({where})"
+    departments = mention.get("departements") or []
+    if not departments or not project_department:
+        return f"{head} : {mention['a_adapter']}"
+    if project_department in departments:
+        return (f"{head} : le chantier ({project_department}) est dans le territoire visé ; "
+                "vérifier que la référence est à jour.")
+    return (f"{head} : la clause vise le département {', '.join(departments)}, le chantier est en "
+            f"{project_department} — {mention['a_adapter']}")
+
+
+def _km(value: float) -> str:
+    return f"{value:g}".replace(".", ",")
 
 
 # --- helpers -----------------------------------------------------------------------------------
@@ -278,8 +353,9 @@ def _blank_to_none(value):
     return value
 
 
-def _empty_proposition(entry: dict, lot: str | None, strategy: str | None, sorting_category: str | None) -> dict:
-    """All Proposition fields in contract order (CONTRACTS §8)."""
+def _empty_proposition(entry: dict, lot: str | None, strategy: str | None, side: str,
+                       sorting_category: str | None, radius: float, nearby: list[dict]) -> dict:
+    """All Proposition fields in contract order (CONTRACTS §8, §13)."""
     return {
         "ligne_excel": entry["ligne_excel"],
         "collecteur": entry["collecteur"],
@@ -303,4 +379,7 @@ def _empty_proposition(entry: dict, lot: str | None, strategy: str | None, sorti
         "decision_redacteur": None,
         "candidats_alternatifs": [],
         "categorie_tri": sorting_category,
+        "cote": side,
+        "rayon_proximite_km": radius,
+        "acteurs_proches": nearby,
     }

@@ -16,15 +16,19 @@ python -m core.cli \
   --inputs examples/redacteur_inputs.example.json \
   --index examples/clauses_index.example.json \
   --pem-table examples/flux_to_pem.example.json \
+  --projet examples/projet.example.json \
   --output out/
 ```
 
 | Fichier | Contenu | Contrat |
 |---|---|---|
 | `export_reader.py` | `read_export(path)` → FluxEntry[] | §3, §4 |
-| `engine.py` | `propose_clauses(entry, drafter_input, index, pem_table)` → Proposition ; `prefill(...)` | §8, §8 bis, §10 |
-| `pipeline.py` | `process(export, drafter_inputs, index, pem_table)` → enveloppe « propositions » | §10 |
+| `engine.py` | `propose_clauses(entry, drafter_input, index, pem_table, project=None, entries=None)` → Proposition (côté offre / demande, acteurs proches, alertes selon le lieu) ; `prefill(...)` | §8, §8 bis, §10, §13 |
+| `pipeline.py` | `process(export, drafter_inputs, index, pem_table, project=None)` → enveloppe « propositions » (avec le contexte projet) | §10, §13 |
 | `cli.py` | Appel en ligne de commande de `process` | — |
+| `project.py` | `resolve_project(projet)` (valeurs par défaut, département déduit du code postal), `radius_for(...)` (rayon 50 km + règles spécifiques) | §13.1, §13.3 |
+| `decisions.py` | Règles de décision du rédacteur : `can_validate`, `apply_decision` | §8 |
+| `labels.py` | `normalize` (casse, accents, pluriel) | — |
 | `fake_export.py` | Génère un faux XLSX depuis un CSV fictif : `python -m core.fake_export` → `out/export_fictif.xlsx` | — |
 
 Définition de « fini » : les tests de `tests/test_core.py` passent.
