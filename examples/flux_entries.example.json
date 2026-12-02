@@ -1,0 +1,313 @@
+{
+  "contract_version": "0.1",
+  "source": {
+    "fichier": "export_fictif.csv",
+    "feuille": "Export"
+  },
+  "flux_entries": [
+    {
+      "ligne_excel": 2,
+      "collecteur": "Réemploi Matériaux Fictifs SCOP",
+      "flux": "Brique",
+      "collecteur_infos": {
+        "tonnage": 18.4,
+        "volume": 12.2,
+        "nb_lignes": 5,
+        "pourcentage_total": 9.6,
+        "distance_km": 6.8,
+        "coordonnees": {
+          "adresse": "12 rue de l'Exemple",
+          "ville": "Villefictive",
+          "code_postal": "99001",
+          "telephone": "00 00 00 00 01"
+        },
+        "favori": true
+      }
+    },
+    {
+      "ligne_excel": 2,
+      "collecteur": "Réemploi Matériaux Fictifs SCOP",
+      "flux": "Tuile",
+      "collecteur_infos": {
+        "tonnage": 18.4,
+        "volume": 12.2,
+        "nb_lignes": 5,
+        "pourcentage_total": 9.6,
+        "distance_km": 6.8,
+        "coordonnees": {
+          "adresse": "12 rue de l'Exemple",
+          "ville": "Villefictive",
+          "code_postal": "99001",
+          "telephone": "00 00 00 00 01"
+        },
+        "favori": true
+      }
+    },
+    {
+      "ligne_excel": 2,
+      "collecteur": "Réemploi Matériaux Fictifs SCOP",
+      "flux": "Pierre",
+      "collecteur_infos": {
+        "tonnage": 18.4,
+        "volume": 12.2,
+        "nb_lignes": 5,
+        "pourcentage_total": 9.6,
+        "distance_km": 6.8,
+        "coordonnees": {
+          "adresse": "12 rue de l'Exemple",
+          "ville": "Villefictive",
+          "code_postal": "99001",
+          "telephone": "00 00 00 00 01"
+        },
+        "favori": true
+      }
+    },
+    {
+      "ligne_excel": 3,
+      "collecteur": "Concassage Imaginaire SAS",
+      "flux": "Béton",
+      "collecteur_infos": {
+        "tonnage": 96.0,
+        "volume": 40.0,
+        "nb_lignes": 4,
+        "pourcentage_total": 50.1,
+        "distance_km": 11.3,
+        "coordonnees": {
+          "adresse": "3 chemin des Granulats",
+          "ville": "Bétonville-Fictive",
+          "code_postal": "99002",
+          "telephone": "00 00 00 00 02"
+        },
+        "favori": false
+      }
+    },
+    {
+      "ligne_excel": 3,
+      "collecteur": "Concassage Imaginaire SAS",
+      "flux": "Enrobé",
+      "collecteur_infos": {
+        "tonnage": 96.0,
+        "volume": 40.0,
+        "nb_lignes": 4,
+        "pourcentage_total": 50.1,
+        "distance_km": 11.3,
+        "coordonnees": {
+          "adresse": "3 chemin des Granulats",
+          "ville": "Bétonville-Fictive",
+          "code_postal": "99002",
+          "telephone": "00 00 00 00 02"
+        },
+        "favori": false
+      }
+    },
+    {
+      "ligne_excel": 3,
+      "collecteur": "Concassage Imaginaire SAS",
+      "flux": "Terre",
+      "collecteur_infos": {
+        "tonnage": 96.0,
+        "volume": 40.0,
+        "nb_lignes": 4,
+        "pourcentage_total": 50.1,
+        "distance_km": 11.3,
+        "coordonnees": {
+          "adresse": "3 chemin des Granulats",
+          "ville": "Bétonville-Fictive",
+          "code_postal": "99002",
+          "telephone": "00 00 00 00 02"
+        },
+        "favori": false
+      }
+    },
+    {
+      "ligne_excel": 4,
+      "collecteur": "Bois et Cie Fictif",
+      "flux": "Bois",
+      "collecteur_infos": {
+        "tonnage": 22.5,
+        "volume": 60.0,
+        "nb_lignes": 3,
+        "pourcentage_total": 11.7,
+        "distance_km": 14.2,
+        "coordonnees": {
+          "adresse": "8 allée des Chênes",
+          "ville": "Boisfictif",
+          "code_postal": "99003",
+          "telephone": "00 00 00 00 03"
+        },
+        "favori": false
+      }
+    },
+    {
+      "ligne_excel": 4,
+      "collecteur": "Bois et Cie Fictif",
+      "flux": "Palette",
+      "collecteur_infos": {
+        "tonnage": 22.5,
+        "volume": 60.0,
+        "nb_lignes": 3,
+        "pourcentage_total": 11.7,
+        "distance_km": 14.2,
+        "coordonnees": {
+          "adresse": "8 allée des Chênes",
+          "ville": "Boisfictif",
+          "code_postal": "99003",
+          "telephone": "00 00 00 00 03"
+        },
+        "favori": false
+      }
+    },
+    {
+      "ligne_excel": 5,
+      "collecteur": "Métaux Démo SARL",
+      "flux": "Métaux",
+      "collecteur_infos": {
+        "tonnage": 9.8,
+        "volume": 6.5,
+        "nb_lignes": 2,
+        "pourcentage_total": 5.1,
+        "distance_km": 4.9,
+        "coordonnees": {
+          "adresse": "1 impasse du Fer",
+          "ville": "Ferville-Fictive",
+          "code_postal": "99004",
+          "telephone": "00 00 00 00 04"
+        },
+        "favori": true
+      }
+    },
+    {
+      "ligne_excel": 5,
+      "collecteur": "Métaux Démo SARL",
+      "flux": "Câble",
+      "collecteur_infos": {
+        "tonnage": 9.8,
+        "volume": 6.5,
+        "nb_lignes": 2,
+        "pourcentage_total": 5.1,
+        "distance_km": 4.9,
+        "coordonnees": {
+          "adresse": "1 impasse du Fer",
+          "ville": "Ferville-Fictive",
+          "code_postal": "99004",
+          "telephone": "00 00 00 00 04"
+        },
+        "favori": true
+      }
+    },
+    {
+      "ligne_excel": 6,
+      "collecteur": "Plâtre Recyclage Exemple",
+      "flux": "Plâtre",
+      "collecteur_infos": {
+        "tonnage": 14.0,
+        "volume": 18.0,
+        "nb_lignes": 1,
+        "pourcentage_total": 7.3,
+        "distance_km": 22.7,
+        "coordonnees": {
+          "adresse": "27 avenue du Gypse",
+          "ville": "Gypsefictif",
+          "code_postal": "99005",
+          "telephone": "00 00 00 00 05"
+        },
+        "favori": false
+      }
+    },
+    {
+      "ligne_excel": 7,
+      "collecteur": "Verre Circulaire Imaginaire",
+      "flux": "Verre plat",
+      "collecteur_infos": {
+        "tonnage": 6.1,
+        "volume": 9.4,
+        "nb_lignes": 2,
+        "pourcentage_total": 3.2,
+        "distance_km": 17.5,
+        "coordonnees": {
+          "adresse": "5 rue du Vitrage",
+          "ville": "Vitreville-Fictive",
+          "code_postal": "99006",
+          "telephone": "00 00 00 00 06"
+        },
+        "favori": false
+      }
+    },
+    {
+      "ligne_excel": 7,
+      "collecteur": "Verre Circulaire Imaginaire",
+      "flux": "Menuiserie",
+      "collecteur_infos": {
+        "tonnage": 6.1,
+        "volume": 9.4,
+        "nb_lignes": 2,
+        "pourcentage_total": 3.2,
+        "distance_km": 17.5,
+        "coordonnees": {
+          "adresse": "5 rue du Vitrage",
+          "ville": "Vitreville-Fictive",
+          "code_postal": "99006",
+          "telephone": "00 00 00 00 06"
+        },
+        "favori": false
+      }
+    },
+    {
+      "ligne_excel": 8,
+      "collecteur": "Collecte Multi-flux Fictive",
+      "flux": "Déchets non dangereux",
+      "collecteur_infos": {
+        "tonnage": 25.0,
+        "volume": 55.0,
+        "nb_lignes": 6,
+        "pourcentage_total": 13.0,
+        "distance_km": 9.0,
+        "coordonnees": {
+          "adresse": "40 route de la Déchetterie",
+          "ville": "Trifictif",
+          "code_postal": "99007",
+          "telephone": "00 00 00 00 07"
+        },
+        "favori": false
+      }
+    },
+    {
+      "ligne_excel": 8,
+      "collecteur": "Collecte Multi-flux Fictive",
+      "flux": "Plastique",
+      "collecteur_infos": {
+        "tonnage": 25.0,
+        "volume": 55.0,
+        "nb_lignes": 6,
+        "pourcentage_total": 13.0,
+        "distance_km": 9.0,
+        "coordonnees": {
+          "adresse": "40 route de la Déchetterie",
+          "ville": "Trifictif",
+          "code_postal": "99007",
+          "telephone": "00 00 00 00 07"
+        },
+        "favori": false
+      }
+    },
+    {
+      "ligne_excel": 8,
+      "collecteur": "Collecte Multi-flux Fictive",
+      "flux": "Carton",
+      "collecteur_infos": {
+        "tonnage": 25.0,
+        "volume": 55.0,
+        "nb_lignes": 6,
+        "pourcentage_total": 13.0,
+        "distance_km": 9.0,
+        "coordonnees": {
+          "adresse": "40 route de la Déchetterie",
+          "ville": "Trifictif",
+          "code_postal": "99007",
+          "telephone": "00 00 00 00 07"
+        },
+        "favori": false
+      }
+    }
+  ]
+}

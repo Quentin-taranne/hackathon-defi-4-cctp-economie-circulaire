@@ -1,0 +1,17 @@
+{
+  "contract_version": "0.1",
+  "source": "Étiquettes du filtre « Produits, équipements et matériaux » de https://www.ekopolis.fr/clausier",
+  "date_consultation": "2026-12-02",
+  "regle": "Comparaison insensible à la casse, aux accents et au pluriel (normaliser avant lookup). Un flux absent de la table prend la valeur « defaut ». Les fiches étiquetées « Tous PEM » s'appliquent à tous les flux.",
+  "defaut": "Tous PEM",
+  "correspondances": [
+    { "flux": "Béton", "pem": "Béton" },
+    { "flux": "Brique", "pem": "Briques" },
+    { "flux": "Terre", "pem": "Substrats fertiles", "a_confirmer": true, "note": "Seulement si terre végétale / substrat ; des terres inertes relèveraient de « Tous PEM »" },
+    { "flux": "Terre végétale", "pem": "Substrats fertiles" },
+    { "flux": "Enrobé", "pem": "Enrobés" },
+    { "flux": "Pavé", "pem": "Pavés et bordures pierre" },
+    { "flux": "Bordure", "pem": "Pavés et bordures pierre" },
+    { "flux": "Pierre", "pem": "Pavés et bordures pierre", "a_confirmer": true, "note": "Seulement pour pavés et bordures ; une pierre de taille de façade relèverait de « Tous PEM »" }
+  ]
+}
