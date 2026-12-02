@@ -189,34 +189,128 @@ def propositions_envelope(propositions: list[dict], index_source: str) -> dict:
 
 # --- page --------------------------------------------------------------------------------------
 
-st.set_page_config(page_title="Du PEMD au CCTP", layout="wide")
-st.title("Du PEMD au CCTP")
-st.caption("Clauses d'économie circulaire pour le CCTP de déconstruction, à partir de l'export AGYRE "
-           "et du clausier Ekopolis.")
+BRAND_CSS = """
+<style>
+.brand-hero {padding: 2rem 2.25rem; border-radius: 1rem; margin-bottom: 1.5rem; color: #fff;
+  background: linear-gradient(135deg, #214faf 0%, #18397f 100%);}
+.brand-hero .tag {display: inline-block; background: #7dd800; color: #142a00; font-weight: 600;
+  font-size: .8rem; padding: .2rem .7rem; border-radius: 999px; margin-bottom: .8rem;}
+.brand-hero .title {font-size: 2.4rem; font-weight: 700; line-height: 1.15; margin-bottom: .4rem;}
+.brand-hero .subtitle {font-size: 1.15rem; opacity: .95; margin-bottom: 1rem; max-width: 52rem;}
+.brand-hero .lead {line-height: 1.6; opacity: .9; max-width: 52rem; margin-bottom: 1rem;}
+.brand-hero .pills span {display: inline-block; border: 1px solid rgba(255,255,255,.45); border-radius: 999px;
+  padding: .2rem .75rem; margin: 0 .4rem .4rem 0; font-size: .85rem;}
+.brand-hero .pills span::before {content: "✓ "; color: #7dd800; font-weight: 700;}
+.brand-steps {display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: .25rem 0 1rem;}
+.brand-step {border: 1px solid rgba(128,128,128,.3); border-top: 4px solid #7dd800; border-radius: .75rem;
+  padding: .9rem 1rem;}
+.brand-step .n {display: inline-flex; align-items: center; justify-content: center; width: 1.8rem;
+  height: 1.8rem; border-radius: 50%; background: #214faf; color: #fff; font-weight: 700; margin-bottom: .5rem;}
+.brand-step b {display: block; margin-bottom: .2rem;}
+.brand-step span {font-size: .9rem; opacity: .8;}
+@media (max-width: 900px) {.brand-steps {grid-template-columns: 1fr 1fr;}}
+</style>
+"""
 
+JOURNEY = [
+    ("Importer", "l'export AGYRE des collecteurs associés (.xlsx ou .csv)."),
+    ("Choisir", "un flux (brique, béton, bois…) et le collecteur concerné."),
+    ("Prescrire", "préciser le lot et la stratégie, compléter la clause Ekopolis, la valider."),
+    ("Exporter", "le CCTP par lot et le fichier de suivi, prêts pour Excel."),
+]
+
+
+def open_example(with_demo_inputs: bool) -> None:
+    load_example(with_demo_inputs)
+    st.session_state.page = "travail"
+
+
+def back_home() -> None:
+    st.session_state.page = "accueil"
+
+
+def home_page(index_size: int, index_source: str) -> None:
+    """Landing page: what the tool is, what the example shows, and the import."""
+    st.markdown(BRAND_CSS, unsafe_allow_html=True)
+    st.markdown(
+        """
+<div class="brand-hero">
+  <div class="tag">Économie circulaire · Déconstruction</div>
+  <div class="title">Du PEMD au CCTP</div>
+  <div class="subtitle">Clauses d'économie circulaire pour le CCTP de déconstruction, à partir de
+    l'export AGYRE et du clausier Ekopolis.</div>
+  <div class="lead">Le diagnostic PEMD recense les produits, équipements, matériaux et déchets d'un bâtiment
+    à déconstruire. AGYRE en tire, pour chaque flux, les collecteurs capables de les reprendre. Cet outil fait
+    le pont avec le CCTP : pour chaque flux, il propose le passage adapté du clausier Ekopolis, pré-rempli avec
+    les données du chantier et toujours relié à sa source. Vous gardez la main : valider, écarter ou mettre en
+    attente.</div>
+  <div class="pills"><span>Aucune rédaction à partir de zéro</span><span>Chaque clause reliée à sa source
+    Ekopolis</span><span>Le rédacteur décide</span><span>Données lues sur ce poste</span></div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
+    st.subheader("Commencer")
+    import_col, example_col = st.columns([2, 3], gap="large")
+
+    with import_col, st.container(border=True, height="stretch"):
+        st.markdown("#### Importer votre export AGYRE")
+        st.info("Importez l'export AGYRE : fichier .xlsx (feuille « Export ») ou .csv.")
+        uploaded = st.file_uploader("Export AGYRE", type=["xlsx", "csv"], label_visibility="collapsed")
+        if uploaded is not None and st.session_state.get("uploaded_id") != uploaded.file_id:
+            try:
+                start_session(read_uploaded_export(uploaded), uploaded.name)
+                st.session_state.uploaded_id = uploaded.file_id
+                st.session_state.page = "travail"
+                st.rerun()
+            except ExportFormatError as error:
+                st.error(f"Fichier non reconnu : {error}")
+        st.caption("🔒 Le fichier est lu sur ce poste et n'est envoyé nulle part. Les fiches Ekopolis sont "
+                   "consultées sans transmettre de données de l'opération.")
+
+    with example_col, st.container(border=True, height="stretch"):
+        st.markdown("#### Pas de fichier ? Essayez l'exemple")
+        st.write("Un export **fictif** de 4 collecteurs inventés. Il montre les deux situations que l'outil "
+                 "sait traiter :")
+        case_ok, case_wait = st.columns(2)
+        with case_ok:
+            st.badge("Validée", color="green")
+            st.markdown("**Ligne 2 · Brique**  \nLot Déconstruction, stratégie réemploi : l'outil propose le "
+                        "passage Ekopolis « dépose soignée, conditionnement, stockage ». Le rédacteur complète "
+                        "les infos du chantier (quantité, localisation, zone de stockage), puis valide : la "
+                        "clause part dans le CCTP du lot, avec sa source.")
+        with case_wait:
+            st.badge("En attente", color="orange")
+            st.markdown("**Ligne 3 · Béton**  \nAucune stratégie précisée : l'outil ne choisit pas à la place "
+                        "du rédacteur. La ligne reste en attente, avec le motif et le renvoi à la ligne Excel, "
+                        "pour être reprise plus tard.")
+        demo_col, example_btn_col = st.columns(2)
+        demo_col.button("Lancer la démo guidée", key="load_demo", type="primary", on_click=open_example,
+                        args=(True,), width="stretch", help="Exemple fictif avec les saisies du scénario déjà remplies.")
+        example_btn_col.button("Explorer l'exemple vierge", key="load_example", on_click=open_example,
+                               args=(False,), width="stretch", help="Exemple fictif, sans aucune saisie.")
+
+    st.subheader("Comment ça marche")
+    steps = "".join(f'<div class="brand-step"><div class="n">{n}</div><b>{html.escape(title)}</b>'
+                    f'<span>{html.escape(text)}</span></div>'
+                    for n, (title, text) in enumerate(JOURNEY, start=1))
+    st.markdown(f'<div class="brand-steps">{steps}</div>', unsafe_allow_html=True)
+    st.caption(f"Index des clauses : {index_source} · {index_size} passages")
+
+
+st.set_page_config(page_title="Du PEMD au CCTP", page_icon="♻️", layout="wide")
 index, pem_table, index_source = load_reference_data()
 
-with st.sidebar:
-    st.header("Export AGYRE")
-    uploaded = st.file_uploader("Fichier .xlsx (feuille « Export ») ou .csv", type=["xlsx", "csv"])
-    if uploaded is not None and st.session_state.get("uploaded_id") != uploaded.file_id:
-        try:
-            start_session(read_uploaded_export(uploaded), uploaded.name)
-            st.session_state.uploaded_id = uploaded.file_id
-        except ExportFormatError as error:
-            st.error(f"Fichier non reconnu : {error}")
-    st.button("Charger l'exemple fictif", key="load_example", on_click=load_example, args=(False,),
-              width="stretch")
-    st.button("Exemple fictif + saisies de démo", key="load_demo", on_click=load_example, args=(True,),
-              width="stretch")
-    st.caption("Le fichier est lu sur ce poste et n'est envoyé nulle part. Les fiches Ekopolis sont "
-               "consultées sans transmettre de données de l'opération.")
-    st.divider()
-    st.caption(f"Index des clauses : {index_source} · {len(index)} passages")
-
-if "entries" not in st.session_state:
-    st.info("Importez l'export AGYRE (barre latérale) ou chargez l'exemple fictif pour commencer.")
+if "entries" not in st.session_state or st.session_state.get("page", "accueil") == "accueil":
+    home_page(len(index), index_source)
     st.stop()
+
+st.title("Du PEMD au CCTP")
+with st.sidebar:
+    st.caption(f"Export : **{st.session_state.source_name}**")
+    st.button("← Retour à l'accueil", key="back_home", on_click=back_home, width="stretch")
+    st.caption(f"Index des clauses : {index_source} · {len(index)} passages")
 
 entries: list[dict] = st.session_state.entries
 records: dict[str, dict] = st.session_state.records
