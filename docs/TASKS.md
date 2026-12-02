@@ -115,12 +115,37 @@
 
 ---
 
+## v0.2 — réponses AGYRE (priorité de l'après-midi)
+
+Cible : [CONTRACTS §13](CONTRACTS.md#13-évolutions-v02-réponses-agyre--à-implémenter). Ordre conseillé : 1 → 4 ; chaque étape garde les tests verts et la démo du palier 1 intacte (nouveaux champs optionnels).
+
+**1. Sortie texte lot par lot** (exigée par AGYRE)
+- [ ] P2 — `exports/recommendations.py` : `recommendations_md(propositions, lot, projet)` et `export_recommendations_by_lot(...)` → `recommandations_<lot>.md`, au format de [`examples/recommandations_Deconstruction.example.md`](../examples/recommandations_Deconstruction.example.md) ; test « démo = exemple ».
+- [ ] P3 — bouton de téléchargement par lot dans l'UI, **en premier** dans la section export.
+
+**2. Contexte projet et localisation**
+- [x] P1 — `process(..., project=None)` et `propose_clauses(..., project=None, entries=None)` ; CLI `--projet examples/projet.example.json` ; rayon 50 km par défaut + `rayons_specifiques`.
+- [x] P1 — `acteurs_proches` (collecteurs du flux triés par distance, `dans_rayon`) ; « à vérifier » si aucun collecteur dans le rayon, ou si celui de la ligne est hors rayon.
+- [ ] P2 — `mentions_territoriales[].departements` dans l'index (Plaine Commune → `["93"]`, Métropole du Grand Paris → départements concernés).
+- [x] P1 — alertes territoriales selon le département du chantier (« à adapter » ou simple rappel) — actif dès que l'index renseigne `departements`.
+- [ ] P3 — formulaire « Projet » (type d'intervention, commune, code postal, rayon) ; acteurs proches avec distance et badge « dans le rayon ».
+
+**3. Offre et demande**
+- [x] P1 — champ `cote` dans RedacteurInput / Proposition ; filtre d'intervention pris dans le projet (plus de « Déconstruction » en dur) ; filtre par côté ; motif si le côté n'est pas prévu pour le projet.
+- [ ] P2 — indexer le côté **demande** : guide CSTB `X.0.5.4.1` (produits de réemploi), `.2` (produits neufs circulaires), `.3` (formations), en `fourniture_pose`, lots 1 à 11 ; puis les fiches Ekopolis « Construction » utiles.
+- [ ] P2 — colonne `cote` en fin de `suivi.csv` ; sections offre / demande dans l'export texte.
+- [ ] P3 — choix offre / demande par flux dans l'UI (un flux peut avoir les deux).
+
+**4. Générique**
+- [ ] P2 — compléter l'index au-delà des 3 fiches de démo (Substrats fertiles, Enrobés, Pavés et bordures pierre).
+- [ ] P1 — second export fictif (`examples/export_fictif_2.csv`, autre territoire, autre type d'intervention) traité par la CLI : c'est aussi le palier 3.
+
 ## Extensions (après le palier 1 uniquement)
 
 D'après la note des organisateurs et les documents reçus ([RESOURCES](RESOURCES.md)). À ne lancer que si le palier 1 tourne de bout en bout.
 
 - [ ] **Matrice lots × 9 flux** ([CONTRACTS §12](CONTRACTS.md#12-extension--matrice-lots--9-flux)) : P1 propage `categorie_tri` dans les propositions ; P2 génère `out/matrice.csv` à côté du suivi ; P3 l'affiche (cases à 0 grisées, clic sur une case → propositions concernées).
-- [ ] **Côté construction (demande)** : P2 indexe les clauses types du guide CSTB `X.0.5.4.1 Produits de réemploi`, `X.0.5.4.2 Produits neufs circulaires` et `X.0.5.4.3 Formations` (`source: "cstb"`, `type_travaux: "fourniture_pose"`, `lots` = lots de construction) ; P1 les propose quand le lot choisi est un lot de construction. Cela couvre le palier 2 « dépose et repose dans des lots différents » (ex. dépose de briques en Déconstruction, repose en Lot 1 Maçonnerie).
+- [ ] ~~**Côté construction (demande)**~~ → **remonté dans la v0.2** (étape 3). Ancien texte : P2 indexe les clauses types du guide CSTB `X.0.5.4.1 Produits de réemploi`, `X.0.5.4.2 Produits neufs circulaires` et `X.0.5.4.3 Formations` (`source: "cstb"`, `type_travaux: "fourniture_pose"`, `lots` = lots de construction) ; P1 les propose quand le lot choisi est un lot de construction. Cela couvre le palier 2 « dépose et repose dans des lots différents » (ex. dépose de briques en Déconstruction, repose en Lot 1 Maçonnerie).
 - [ ] **Restitution** (P3) : montrer l'avant / après avec `CCTP.pdf` (CCTP classique, aucune clause d'économie circulaire) et l'endroit où insérer les clauses : la partie « A. Généralités » de chaque lot, comme le prévoit la structure `X.0.5.4` du guide CSTB.
 
 ## Décisions à prendre au jalon 1

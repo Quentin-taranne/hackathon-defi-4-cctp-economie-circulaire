@@ -1,0 +1,14 @@
+{
+  "contract_version": "0.2",
+  "projet": {
+    "nom": "Opération fictive de démonstration — réhabilitation d'une résidence",
+    "type_intervention": "Réhabilitation",
+    "cotes": ["offre", "demande"],
+    "localisation": {
+      "commune": "Saint-Pierre",
+      "code_postal": "97410",
+      "departement": "974"
+    },
+    "rayon_proximite_km": 20
+  }
+}

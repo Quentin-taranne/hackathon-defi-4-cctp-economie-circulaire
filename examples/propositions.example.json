@@ -1,11 +1,25 @@
 {
-  "contract_version": "0.1",
+  "contract_version": "0.2",
   "source": {
     "fichier": "export_fictif.csv",
     "feuille": "Export"
   },
   "index_clauses": "clauses_index.example.json",
   "genere_le": "2026-12-02T11:45:00+04:00",
+  "projet": {
+    "nom": null,
+    "type_intervention": "Déconstruction",
+    "cotes": [
+      "offre"
+    ],
+    "localisation": {
+      "commune": null,
+      "code_postal": null,
+      "departement": null
+    },
+    "rayon_proximite_km": 50.0,
+    "rayons_specifiques": []
+  },
   "propositions": [
     {
       "ligne_excel": 2,
@@ -42,7 +56,17 @@
         "eko-briques-depose-selective",
         "eko-briques-conditionnement-stockage"
       ],
-      "categorie_tri": "fraction_minerale"
+      "categorie_tri": "fraction_minerale",
+      "cote": "offre",
+      "rayon_proximite_km": 50.0,
+      "acteurs_proches": [
+        {
+          "ligne_excel": 2,
+          "collecteur": "Réemploi Matériaux Fictifs SCOP",
+          "distance_km": 6.8,
+          "dans_rayon": true
+        }
+      ]
     },
     {
       "ligne_excel": 3,
@@ -72,7 +96,17 @@
         "eko-cctp-deconstruction-depose-soignee",
         "eko-beton-granulats-type1"
       ],
-      "categorie_tri": "fraction_minerale"
+      "categorie_tri": "fraction_minerale",
+      "cote": "offre",
+      "rayon_proximite_km": 50.0,
+      "acteurs_proches": [
+        {
+          "ligne_excel": 3,
+          "collecteur": "Concassage Imaginaire SAS",
+          "distance_km": 11.3,
+          "dans_rayon": true
+        }
+      ]
     }
   ]
 }

@@ -18,6 +18,7 @@
 10. [Interface du moteur et règles de correspondance](#10-interface-du-moteur-et-règles-de-correspondance)
 11. [Points à confirmer](#11-points-à-confirmer)
 12. [Extension : matrice lots × 9 flux](#12-extension--matrice-lots--9-flux)
+13. [Évolutions v0.2 (réponses AGYRE) — à implémenter](#13-évolutions-v02-réponses-agyre--à-implémenter)
 
 ---
 
@@ -346,3 +347,88 @@ Vue de synthèse : en lignes les lots (§5), en colonnes les 9 catégories de tr
 - Format CSV : colonne `lot`, puis une colonne par catégorie, dans l'ordre du §6.
 
 Exemple (démo : seule la brique de la ligne 2 est validée) : [`examples/matrice.example.csv`](../examples/matrice.example.csv).
+
+## 13. Évolutions v0.2 (réponses AGYRE) — à implémenter
+
+> **État** : le **core** implémente §13.1 à §13.3 (`core/project.py`, `core/engine.py`, `process(..., project)`, CLI `--projet`). Restent : l'index (départements des mentions, clauses côté demande), l'export texte §13.4, l'UI.
+
+> Source : réponses du référent AGYRE, 2026-12-02 ([RESOURCES](RESOURCES.md)). Cette section décrit la **cible** ; les sections 1 à 12 restent valides. Tous les nouveaux champs sont **optionnels** et leur valeur par défaut reproduit le comportement v0.1.
+
+| # | Décision AGYRE | Conséquence |
+|---|---|---|
+| 1 | Sortie en **texte** : recommandations CCTP lot par lot | Export `recommandations_<lot>.md` (§13.4). Les CSV (suivi, matrice) restent. |
+| 2 | Version **générique** | Le contexte du projet entre dans le moteur (§13.1) ; plus de valeur figée sur l'opération de démo. |
+| 3 | On livre le **mécanisme** ; l'intégration dans l'app AGYRE viendra ensuite | Le livrable principal est `core` (API + CLI) ; l'UI est une démonstration. |
+| 4 | **Éléments de prescription** d'abord ; rédaction en V2 | V1 = la recommandation (§13.4). V2 = le texte pré-rempli (§8 bis, déjà implémenté). |
+| 5 | **Offre et demande**, distinguées dans le code | Champ `cote` (§13.2). |
+| 6 | **Localisation** intégrée | Rayon de proximité, acteurs proches, alertes selon le lieu du chantier (§13.3). |
+
+### 13.1 ContexteProjet — nouvelle entrée
+
+Saisi une fois par opération (formulaire de l'UI, ou fichier JSON pour la CLI). Exemple : [`examples/projet.example.json`](../examples/projet.example.json).
+
+| Champ | Type | Oblig. | Description |
+|---|---|---|---|
+| `nom` | string | non | Libellé de l'opération (fictif dans les exemples). |
+| `type_intervention` | enum | oui | Étiquette Ekopolis : `Construction`, `Déconstruction`, `Réhabilitation`, `Espace extérieur`, `Projet urbain`. Remplace le filtre figé « Déconstruction » (§10, étape 1). |
+| `cotes` | enum[] | non | `offre` et / ou `demande`. Par défaut, déduit du type (tableau ci-dessous). |
+| `localisation` | object | oui | `{ commune, code_postal, departement }` du **chantier** (string). |
+| `rayon_proximite_km` | number | non | Rayon par défaut au-delà duquel un collecteur n'est plus « à proximité ». Défaut : **50 km** (AGYRE, 2026-12-02 : « mettons 50 pour le moment »). |
+| `rayons_specifiques` | object[] | non | Règles qui modifient le rayon **selon plusieurs paramètres** (demande AGYRE) : `{ rayon_km, flux?, categorie_tri?, strategie?, cote? }`. La règle qui correspond au **plus grand nombre de critères** l'emporte ; à égalité, la première listée. Ex. `{ "categorie_tri": "fraction_minerale", "strategie": "reemploi", "rayon_km": 15 }`. |
+
+| `type_intervention` | `cotes` par défaut |
+|---|---|
+| `Déconstruction` | `offre` |
+| `Réhabilitation` | `offre`, `demande` |
+| `Construction`, `Espace extérieur`, `Projet urbain` | `demande` |
+
+Sans ContexteProjet : `type_intervention = "Déconstruction"`, `cotes = ["offre"]`, pas de calcul de proximité (comportement v0.1).
+
+### 13.2 Offre et demande
+
+| Côté | Ce qu'on prescrit | `type_travaux` | Lots | Sources de clauses |
+|---|---|---|---|---|
+| `offre` | Le devenir des **gisements sortants** du projet : dépose soignée, tri, conditionnement, valorisation | `depose`, `preparation` | Déconstruction, Curage, Désamiantage, Démolition | Ekopolis (fiches « Déconstruction ») |
+| `demande` | L'**intégration** de matériaux de réemploi ou recyclés dans les ouvrages neufs | `fourniture_pose` | Lot 1 Maçonnerie … Lot 11 Peinture | Guide CSTB (`X.0.5.4.1` à `.3`), fiches Ekopolis « Construction » (à indexer) |
+
+- **Clause** : champ `cote` (`offre` \| `demande`). S'il est absent, il est déduit : `fourniture_pose` → `demande`, sinon `offre`. Les passages `transversal` valent pour les deux côtés.
+- **RedacteurInput** : champ `cote`, défaut `offre`. Un même flux peut faire l'objet de deux saisies : « déposer les briques » (offre, lot Déconstruction) et « reposer des briques de réemploi » (demande, Lot 1 Maçonnerie).
+- **Proposition** et **ligne de suivi** : champ `cote` (colonne ajoutée **en fin** du suivi pour ne pas décaler les colonnes existantes).
+- **Moteur** (§10) : l'étape 1 accepte une clause si son `intervention` contient le type du projet **ou** la nature du côté (`Déconstruction` pour l'offre, `Construction` pour la demande) — une réhabilitation utilise ainsi les fiches de déconstruction pour ses gisements sortants. L'étape 2 ne garde que les clauses du côté demandé (`offre` : `depose`, `preparation` ; `demande` : `fourniture_pose`).
+- **Entrée** : le côté demande utilise **le même format d'export AGYRE** (AGYRE, 2026-12-02) : les collecteurs et plateformes de l'export sont les acteurs auprès desquels s'approvisionner.
+- **Motif standard** si le côté n'est pas prévu pour le projet : `Côté « {cote} » non prévu pour un projet de type « {type_intervention} » — voir ligne {n} de l'export`.
+
+### 13.3 Localisation
+
+L'export AGYRE fournit déjà la **distance chantier → collecteur** (`collecteur_infos.distance_km`), calculée par AGYRE. On ne géocode pas : on s'appuie sur cette distance et sur la localisation du chantier.
+
+Nouveaux champs de la **Proposition** :
+
+| Champ | Type | Description |
+|---|---|---|
+| `acteurs_proches` | object[] | Tous les collecteurs de l'export qui acceptent ce flux, triés par distance (inconnue en dernier) : `{ ligne_excel, collecteur, distance_km, dans_rayon }`. |
+| `rayon_proximite_km` | number | Rayon appliqué à cette proposition (après règles spécifiques). |
+| `cote` | enum | Voir §13.2. |
+
+Règles (gabarits fixes, aucune décision automatique) :
+- **aucun collecteur dans le rayon** pour ce flux → « à vérifier » : « Aucun collecteur à moins de {rayon} km n'accepte « {flux} » : vérifier la faisabilité de la stratégie {stratégie}. » ;
+- **le collecteur de la ligne est hors rayon** mais d'autres sont dans le rayon → « à vérifier » : « Le collecteur de la ligne {n} est à {d} km, au-delà du rayon de {rayon} km ; {k} collecteur(s) dans le rayon accepte(nt) ce flux. » ;
+- la distance **ne décide jamais** de la stratégie à la place du rédacteur ;
+- **alertes territoriales selon le lieu du chantier** : chaque mention territoriale porte le territoire qu'elle vise (`mentions_territoriales[].departements`, ex. `["93"]` pour Plaine Commune). Si le département du chantier n'en fait pas partie → alerte « à adapter » ; s'il en fait partie → simple rappel.
+
+### 13.4 Export texte : recommandations lot par lot
+
+Un fichier **Markdown** par lot (`recommandations_<lot>.md`), lisible tel quel et modifiable. Exemple : [`examples/recommandations_Deconstruction.example.md`](../examples/recommandations_Deconstruction.example.md).
+
+Contenu, pour chaque lot :
+1. **En-tête** : opération, type d'intervention, lieu du chantier, rayon de proximité, fichier source, index utilisé, date.
+2. **Côté offre**, puis **côté demande** : une recommandation par proposition `validee` (puis `proposee`, marquée « à valider ») :
+   - gisement : flux, ligne Excel, stratégie, type de travaux ;
+   - prescription : passage de référence (fiche, rubrique, URL, date de consultation) et justification ;
+   - acteurs à proximité (avec la distance, et la mention « candidat, à confirmer ») ;
+   - éléments à préciser dans le CCTP (les trous), points à vérifier, alertes territoriales ;
+   - autres passages possibles.
+3. **En attente / écartées** : flux, ligne Excel, motif.
+4. **(V2, optionnel)** : le texte pré-rempli de chaque clause validée, sous la recommandation.
+
+Les CSV (`CCTP_<lot>.csv`, `suivi.csv`, `matrice.csv`) restent produits.
