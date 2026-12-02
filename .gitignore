@@ -13,3 +13,9 @@ CCTP.pdf
 
 # Sorties générées (DOCX par lot, fichiers de suivi, propositions)
 out/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

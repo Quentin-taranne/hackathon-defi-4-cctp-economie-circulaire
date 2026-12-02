@@ -36,7 +36,7 @@
 - [ ] Script qui génère un **faux XLSX** (`out/export_fictif.xlsx`) depuis `examples/export_fictif.csv`, feuille « Export ». Les `.xlsx` restent ignorés par git : on versionne le script, pas le fichier.
 
 ### Moteur
-- [ ] `proposer_clauses(materiau, filiere, lot, strategie, …)` selon [CONTRACTS §10](CONTRACTS.md#10-interface-du-moteur-et-règles-de-correspondance) : filtre CCTP + marché Travaux + type de travaux, puis matériau, stratégie et lot.
+- [ ] `propose_clauses(entry, drafter_input, …)` (le `proposer_clauses` du sujet) selon [CONTRACTS §10](CONTRACTS.md#10-interface-du-moteur-et-règles-de-correspondance) : filtre CCTP + marché Travaux + type de travaux, puis matériau, stratégie et lot.
 - [ ] Résolution flux → PEM via la table (repli `Tous PEM`).
 - [ ] Justification en **1 phrase** par gabarit ; `a_verifier` construit à partir des trous restants, du collecteur (« candidat, ne prouve pas le traitement ») et des alternatives plus spécifiques. **Aucune génération de texte** ([CONTRACTS §8 bis](CONTRACTS.md#8-bis-du-passage-source-au-texte-du-cctp)).
 - [ ] Pré-remplissage : `texte_prerempli` = `texte_source` avec chaque marqueur remplacé littéralement par `parametres_chantier[parametre]` ; `trous_restants` = marqueurs non remplis.
@@ -46,11 +46,11 @@
 - [ ] Tests : les deux cas de démo redonnent les statuts, `clause_id` et motifs de `propositions.example.json`.
 
 ### Appel sans UI
-- [ ] Fonction `traiter(...)` + commande CLI (ou endpoint) : export + saisies → `out/propositions.json` (+ appel des exports P2).
+- [ ] Fonction `process(...)` + commande CLI (ou endpoint) : export + saisies → `out/propositions.json` (+ appel des exports P2).
 - [ ] Exemple d'appel copiable dans [`core/README.md`](../core/README.md).
 - [ ] (Palier 3) `examples/export_fictif_2.csv` : seconde opération fictive, mêmes champs en sortie.
 
-**Fini quand** : `traiter` sur `examples/` redonne `propositions.example.json` (hors horodatage) ; les lignes 2 et 3 du vrai fichier donnent les mêmes statuts ; tests verts ; `core/README.md` donne une commande qui marche du premier coup.
+**Fini quand** : `process` sur `examples/` redonne `propositions.example.json` (hors horodatage) ; les lignes 2 et 3 du vrai fichier donnent les mêmes statuts ; tests verts ; `core/README.md` donne une commande qui marche du premier coup.
 
 ---
 
@@ -78,7 +78,7 @@
 - [ ] DOCX **par lot** : uniquement les propositions `validee`, `texte_adapte` s'il existe, sinon `texte_prerempli`, avec pour chaque clause une référence (fiche, rubrique, URL, date) et les lignes / flux concernés. Repli : export Markdown ou texte si le DOCX bloque.
 - [ ] Section « En attente » en fin de document, ou renvoi au suivi.
 - [ ] `suivi.csv` : une ligne par proposition, colonnes de [CONTRACTS §9](CONTRACTS.md#9-ligne-de-suivi-p2).
-- [ ] Appelable depuis `traiter` (P1) et depuis l'UI (P3).
+- [ ] Appelable depuis `process` (P1) et depuis l'UI (P3).
 - [ ] (Bonus) Regrouper une clause validée commune à plusieurs gisements d'un même lot, en gardant toutes les références lignes / flux.
 
 **Fini quand** : l'index réel contient au moins les 5 passages de l'exemple, sans texte `[EXEMPLE]`, et passe la validation du format ; à partir de `propositions.example.json`, on obtient `out/CCTP_Deconstruction.docx` qui contient la clause de la ligne 2 avec sa source, et un `out/suivi.csv` identique à `suivi.example.csv`.
@@ -103,7 +103,7 @@
 
 ### Palier choisi (un seul)
 - [ ] Palier 2 : comparer deux candidats côte à côte (`candidats_alternatifs`) + motif de décision ; vue de différences entre le texte source et le texte final (pré-rempli ou retouché).
-- [ ] *ou* Palier 3 : démontrer `traiter` en CLI sur `examples/export_fictif_2.csv` (avec P1).
+- [ ] *ou* Palier 3 : démontrer `process` en CLI sur `examples/export_fictif_2.csv` (avec P1).
 
 ### Doc & restitution
 - [ ] README racine : prérequis, installation, commande de lancement UI, commande sans UI, où placer le XLSX.
@@ -125,7 +125,7 @@ D'après la note des organisateurs et les documents reçus ([RESOURCES](RESOURCE
 
 ## Décisions à prendre au jalon 1
 
-- [x] Stack : **Python 3.10+** ; `core/` et `exports/` en Python pur (`openpyxl`, `python-docx`, CLI `argparse`) ; `ui/` en **Streamlit** (appelle `core/` et `exports/`, aucune règle métier) ; tests `pytest` sur `examples/`.
+- [x] Stack : **Python 3.10+** ; `core/` et `exports/` en Python pur (`openpyxl`, `python-docx`, CLI `argparse`) ; `ui/` en **Streamlit** (appelle `core/` et `exports/`, aucune règle métier) ; tests `pytest` sur `examples/`. Code en **anglais** (fichiers, fonctions, variables, commentaires) ; clés JSON/CSV et énumérations restent celles des contrats.
 - [ ] Vocabulaire des lots.
 - [ ] Palier visé l'après-midi (2, 3 ou matrice).
 - [ ] Qui pose les questions au référent AGYRE ([CONTRACTS §11](CONTRACTS.md#11-points-à-confirmer)).

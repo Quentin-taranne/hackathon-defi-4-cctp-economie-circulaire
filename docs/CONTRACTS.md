@@ -47,7 +47,7 @@
                                │
                     RedacteurInput (lot, stratégie, paramètres)
                                ▼
-                 [P1 moteur proposer_clauses]
+                 [P1 moteur propose_clauses]
                                ▼
                         Proposition[]  ◄── décision du rédacteur (P3)
                                ▼
@@ -282,16 +282,18 @@ Exemple : [`examples/suivi.example.csv`](../examples/suivi.example.csv).
 ### Appels (sans UI)
 
 ```text
-proposer_clauses(materiau, filiere, lot, strategie, index, table_pem) -> Proposition (statut proposee | en_attente) + candidats
-    materiau  : libellé du flux (ex. "Brique")
-    filiere   : collecteur associé (traçabilité et affichage seulement : il ne détermine pas la stratégie)
-    lot       : string | null
-    strategie : "reemploi" | "reconditionnement" | "gestion_dechets" | null
+core.engine.propose_clauses(entry, drafter_input, index, pem_table) -> Proposition (statut proposee | en_attente)
+    entry         : FluxEntry      → materiau = entry.flux, filiere = entry.collecteur
+                                   (le collecteur sert à la traçabilité : il ne détermine pas la stratégie)
+    drafter_input : RedacteurInput → lot, strategie, parametres_chantier
+    index         : Clause[]
+    pem_table     : table flux → PEM et catégorie de tri
 
-traiter(export_xlsx, redacteur_inputs_json, index_json, table_pem_json) -> propositions.json + suivi.csv
+core.pipeline.process(export, drafter_inputs, index, pem_table) -> enveloppe « propositions »
+    (une Proposition par RedacteurInput ; CLI : python -m core.cli, voir core/README.md)
 ```
 
-Signature exacte et commande CLI documentées par P1 dans [`core/README.md`](../core/README.md) dès qu'elles existent. Le palier 3 exige que `traiter` fonctionne sur un **second fichier fictif** et produise les mêmes champs.
+Le sujet nomme la fonction `proposer_clauses(materiau, filiere, lot)` : ces trois informations sont portées par `entry` et `drafter_input`. Le palier 3 exige que `process` fonctionne sur un **second fichier fictif** et produise les mêmes champs.
 
 ### Ordre des filtres
 
