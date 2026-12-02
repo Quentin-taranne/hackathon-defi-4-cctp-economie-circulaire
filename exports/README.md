@@ -34,7 +34,7 @@ Une proposition `validee` qui a encore des `trous_restants` (sans `texte_adapte`
 Depuis Streamlit (P3) :
 
 ```python
-from exports.cctp_csv import cctp_csv, lots
+from exports.cctp_csv import cctp_csv, lot_filename, lots
 from exports.tracking import tracking_csv
 
 for lot in lots(propositions):
