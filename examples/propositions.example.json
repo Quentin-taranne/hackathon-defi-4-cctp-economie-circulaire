@@ -20,7 +20,7 @@
       "date_consultation": "2026-12-02",
       "justification": "Flux « Brique » (PEM Briques, couvert par « Tous PEM »), stratégie réemploi et lot Déconstruction : le passage CCTP de déconstruction sur la dépose soignée prescrit exactement ce geste.",
       "a_verifier": [
-        "Quantité, localisation et état des briques : à confirmer avec le diagnostic PEMD.",
+        "Quantité, localisation et état des briques (hypothèse de démonstration) : à confirmer avec le diagnostic PEMD.",
         "Repérages amiante et plomb à réaliser avant la dépose.",
         "« Réemploi Matériaux Fictifs SCOP » est un collecteur candidat : son nom ne prouve pas qu'il reprendra les briques en réemploi.",
         "Un passage plus spécifique existe (eko-briques-depose-selective, fiche briques) : à comparer."
@@ -30,11 +30,13 @@
       ],
       "statut": "validee",
       "motif": null,
-      "texte_source": "[EXEMPLE – à remplacer par le passage Ekopolis] L'entreprise réalise la dépose soignée des produits, équipements et matériaux identifiés pour le réemploi, puis leur conditionnement et leur stockage protégé, après vérification des repérages amiante et plomb.",
-      "texte_adapte": "L'entreprise réalise la dépose soignée d'environ 4 000 briques pleines des murs de refend du rez-de-chaussée (hypothèse de démonstration), en vue de leur réemploi, puis leur conditionnement sur palettes filmées et leur stockage dans le local couvert B figurant au plan d'installation de chantier. La dépose n'intervient qu'après prise en compte du repérage amiante avant travaux réf. RAT-FICTIF-01 et du repérage plomb.",
+      "texte_source": "[EXEMPLE – à remplacer par le passage Ekopolis] L'entreprise réalise la dépose soignée des éléments suivants : [PEM à déposer], situés [localisation], en vue de leur réemploi. Elle assure leur conditionnement et leur stockage protégé dans [zone de stockage]. La dépose n'intervient qu'après prise en compte des repérages suivants : [référence des repérages amiante / plomb].",
+      "texte_prerempli": "[EXEMPLE – à remplacer par le passage Ekopolis] L'entreprise réalise la dépose soignée des éléments suivants : environ 4 000 briques pleines, situés dans les murs de refend du rez-de-chaussée, en vue de leur réemploi. Elle assure leur conditionnement et leur stockage protégé dans le local couvert B. La dépose n'intervient qu'après prise en compte des repérages suivants : repérage amiante avant travaux réf. RAT-FICTIF-01.",
+      "trous_restants": [],
+      "texte_adapte": null,
       "decision_redacteur": {
         "decision": "validee",
-        "motif": "Texte adapté au gisement de briques du rez-de-chaussée.",
+        "motif": "Paramètres du chantier complétés ; texte pré-rempli validé sans retouche.",
         "date": "2026-12-02T11:40:00+04:00"
       },
       "candidats_alternatifs": [
@@ -63,6 +65,8 @@
       "statut": "en_attente",
       "motif": "Stratégie non précisée par le rédacteur — voir ligne 3 de l'export",
       "texte_source": null,
+      "texte_prerempli": null,
+      "trous_restants": [],
       "texte_adapte": null,
       "decision_redacteur": null,
       "candidats_alternatifs": [

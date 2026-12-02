@@ -10,9 +10,10 @@
 3. [Correspondance colonnes Excel → champs](#3-correspondance-colonnes-excel--champs)
 4. [FluxEntry](#4-fluxentry--sortie-de-limport-p1)
 5. [Clause](#5-clause--passage-dindex-p2)
-6. [Table flux → PEM](#6-table-flux--pem-p2)
+6. [Table flux → PEM et catégorie de tri](#6-table-flux--pem-et-catégorie-de-tri-p2)
 7. [RedacteurInput](#7-redacteurinput--saisie-du-rédacteur-p3--p1)
 8. [Proposition](#8-proposition--sortie-du-moteur-p1)
+   - 8 bis. [Du passage source au texte du CCTP](#8-bis-du-passage-source-au-texte-du-cctp)
 9. [Ligne de suivi](#9-ligne-de-suivi-p2)
 10. [Interface du moteur et règles de correspondance](#10-interface-du-moteur-et-règles-de-correspondance)
 11. [Points à confirmer](#11-points-à-confirmer)
@@ -33,6 +34,7 @@
 | Fichiers JSON | enveloppe `{ "contract_version": "0.1", ..., "<liste>": [...] }`. |
 | CSV | séparateur `,`, guillemets `"` si nécessaire, en-tête en 1re ligne. |
 | Données d'exemple | **fictives uniquement**. Aucun export réel dans `examples/` ni dans un commit. |
+| Génération de texte | **Aucune** (ni modèle de langage, ni reformulation automatique). Le texte d'une clause = passage source + **substitution mécanique** des trous par les saisies du rédacteur. Justifications, « à vérifier » et motifs viennent de **gabarits fixes**. Voir [§8 bis](#8-bis-du-passage-source-au-texte-du-cctp). |
 
 ## 2. Flux des données
 
@@ -140,9 +142,9 @@ Un **passage** = une rubrique (ou sous-rubrique) d'une fiche Ekopolis. Une fiche
 | `type_travaux` | enum | oui | `depose` \| `preparation` \| `fourniture_pose` \| `transversal`. **Non fourni par Ekopolis** : tag posé par P2 à la lecture de la rubrique. |
 | `strategies` | enum[] | oui | Sous-ensemble de `reemploi`, `reconditionnement`, `gestion_dechets`. Tag P2. |
 | `lots` | string[] | oui | Lots auxquels le passage s'applique (vocabulaire ci-dessous). `[]` = tout lot. Tag P2. |
-| `texte` | string | oui | Texte du passage (source, non modifié). |
-| `a_completer` | object[] | oui | Éléments **surlignés** sur la fiche : `{ marqueur, parametre, aide }`. `parametre` = clé attendue dans `parametres_chantier`. `[]` si rien à compléter. |
-| `mentions_territoriales` | object[] | oui | `{ acteur, objet, portee, a_adapter }`. `portee` : `rubrique` (cité dans le texte du passage) ou `fiche` (contexte ou crédits de la fiche). `[]` si aucune. |
+| `texte` | string | oui | Texte du passage source. Chaque élément **surligné** sur la fiche y est remplacé par un **marqueur unique entre crochets** `[libellé]` (ex. `X briques` → `[nombre de briques] briques`). C'est la seule modification autorisée du texte Ekopolis. |
+| `a_completer` | object[] | oui | Un objet par trou : `{ marqueur, parametre, aide }`. `marqueur` = sous-chaîne **exacte** présente dans `texte` ; `parametre` = clé attendue dans `parametres_chantier` ; `aide` = libellé du champ de saisie. `[]` si rien à compléter. |
+| `mentions_territoriales` | object[] | oui | `{ acteur, objet, portee, a_adapter }`. `portee` : `rubrique` (cité dans le texte du passage) ou `fiche` (contexte ou crédits de la fiche). `[]` si aucune. Une mention de portée `rubrique` est **aussi déclarée comme trou** (`parametre: "reference_territoriale"`) : le rédacteur remplace la référence par celle de son territoire en remplissant un champ, sans réécrire la phrase. |
 
 **Vocabulaire des lots** (le rédacteur peut saisir un libellé libre ; le moteur compare après normalisation) :
 
@@ -187,7 +189,7 @@ Exemple : [`examples/flux_to_pem.example.json`](../examples/flux_to_pem.example.
 | `flux` | string | oui | Libellé exact du flux choisi. |
 | `lot` | string \| null | oui (peut être null) | `null` → proposition `en_attente`. |
 | `strategie` | enum \| null | oui (peut être null) | `reemploi` \| `reconditionnement` \| `gestion_dechets`. `null` → `en_attente`. |
-| `parametres_chantier` | object | oui | Clé/valeur libres (string). Les clés utiles sont celles des `a_completer[].parametre`. `{}` accepté. |
+| `parametres_chantier` | object | oui | Clé → valeur (string). Les clés sont les `a_completer[].parametre`. Une même clé (`localisation`, `zone_stockage`…) sert à **toutes** les clauses qui l'utilisent : on la saisit une fois. `{}` accepté. |
 
 Exemple : [`examples/redacteur_inputs.example.json`](../examples/redacteur_inputs.example.json).
 
@@ -205,13 +207,15 @@ Exemple : [`examples/redacteur_inputs.example.json`](../examples/redacteur_input
 | `rubrique` | string \| null | oui | Idem. |
 | `url` | string \| null | oui | Idem. |
 | `date_consultation` | string \| null | oui | Idem. |
-| `justification` | string | oui | **Une phrase** expliquant le choix (ou l'absence de choix). |
+| `justification` | string | oui | **Une phrase** expliquant le choix (ou l'absence de choix), construite par **gabarit** à partir des filtres appliqués. |
 | `a_verifier` | string[] | oui | Ce qui demande vérification (éléments à compléter, statut du collecteur, alternative plus spécifique…). |
 | `alertes_territoriales` | string[] | oui | Construites depuis `clause.mentions_territoriales`. `[]` si aucune. |
 | `statut` | enum | oui | `proposee` \| `validee` \| `ecartee` \| `en_attente`. |
 | `motif` | string \| null | oui | **Obligatoire** si `en_attente` ou `ecartee`. |
-| `texte_source` | string \| null | oui | Texte de la clause, non modifié. `null` si `clause_id` est null. |
-| `texte_adapte` | string \| null | oui | Texte modifié par le rédacteur. `null` tant qu'il n'a pas édité. |
+| `texte_source` | string \| null | oui | `clause.texte`, avec ses marqueurs. `null` si `clause_id` est null. |
+| `texte_prerempli` | string \| null | oui | `texte_source` où chaque marqueur est remplacé par `parametres_chantier[parametre]`. **Calculé par le moteur**, sans génération. `null` si `clause_id` est null. |
+| `trous_restants` | string[] | oui | Marqueurs encore présents dans `texte_prerempli` (paramètre non saisi). `[]` si tout est rempli. |
+| `texte_adapte` | string \| null | oui | Retouche **facultative** du rédacteur. `null` s'il n'a rien retouché, ce qui est le cas normal. |
 | `decision_redacteur` | object \| null | oui | `{ decision: "validee"\|"ecartee"\|"en_attente", motif: string\|null, date }`. `null` tant qu'il n'a pas décidé. |
 | `candidats_alternatifs` | string[] | non | Autres `clause_id` compatibles (sert au palier 2 « comparer »). |
 | `categorie_tri` | enum \| null | non | Catégorie à 9 flux du flux ([§6](#6-table-flux--pem-et-catégorie-de-tri-p2)). Sert à la matrice. |
@@ -222,7 +226,7 @@ Exemple : [`examples/redacteur_inputs.example.json`](../examples/redacteur_input
 |---|---|---|
 | `proposee` | moteur | Lot et stratégie renseignés, au moins un passage trouvé. |
 | `en_attente` | moteur ou rédacteur | Lot, stratégie ou source manquant (moteur), ou mise en attente par le rédacteur. |
-| `validee` | rédacteur | Texte accepté (adapté ou non). Seuls ces textes vont dans le DOCX. |
+| `validee` | rédacteur | Texte accepté. Possible seulement si `trous_restants` est vide (ou si une retouche les a traités). Seuls ces textes vont dans le DOCX. |
 | `ecartee` | rédacteur | Proposition refusée, avec motif. |
 
 **Motifs standard (moteur)** — à reprendre mot pour mot, joints par ` ; ` s'il y en a plusieurs :
@@ -232,6 +236,25 @@ Exemple : [`examples/redacteur_inputs.example.json`](../examples/redacteur_input
 - `Aucun passage Ekopolis applicable pour « {flux} » / {strategie} / {lot} — voir ligne {n} de l'export`
 
 Exemple : [`examples/propositions.example.json`](../examples/propositions.example.json).
+
+## 8 bis. Du passage source au texte du CCTP
+
+Le rédacteur **ne rédige pas** : il choisit et remplit des champs. Le texte final est obtenu mécaniquement, sans modèle de langage.
+
+| Étape | Qui | Résultat | Exemple (ligne 2) |
+|---|---|---|---|
+| 1. Indexation | P2, une fois | `clause.texte` : passage Ekopolis, éléments surlignés → `[marqueurs]` | `…dépose soignée des éléments suivants : [PEM à déposer], situés [localisation]…` |
+| 2. Saisie | rédacteur, formulaire | `parametres_chantier` : un champ par `a_completer[].parametre` | `pem_a_deposer = "environ 4 000 briques pleines"` |
+| 3. Pré-remplissage | moteur (P1), remplacement littéral | `texte_prerempli` + `trous_restants` | `…dépose soignée des éléments suivants : environ 4 000 briques pleines, situés dans les murs de refend…` |
+| 4. Retouche (facultative) | rédacteur | `texte_adapte` | `null` dans la démo |
+| 5. Validation | rédacteur, un clic | `statut = validee` | — |
+| 6. Export | P2 | Le DOCX reprend `texte_adapte` s'il existe, **sinon `texte_prerempli`** | — |
+
+Règles :
+- le remplacement est **littéral** : pas d'accord grammatical automatique. P2 formule donc les marqueurs pour qu'une valeur brute s'insère correctement (« des repérages suivants : [référence…] » plutôt que « de [référence…] ») ;
+- un paramètre vide laisse le marqueur visible et l'ajoute à `trous_restants` ;
+- aucune donnée de l'opération n'est envoyée à un service externe.
+
 
 ## 9. Ligne de suivi (P2)
 
