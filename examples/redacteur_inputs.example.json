@@ -1,0 +1,26 @@
+{
+  "contract_version": "0.1",
+  "source": { "fichier": "export_fictif.csv", "feuille": "Export" },
+  "redacteur_inputs": [
+    {
+      "ligne_excel": 2,
+      "flux": "Brique",
+      "lot": "Déconstruction",
+      "strategie": "reemploi",
+      "parametres_chantier": {
+        "lieu_chantier": "[commune du chantier – à préciser]",
+        "pem_a_deposer": "environ 4 000 briques pleines (hypothèse de démonstration)",
+        "localisation": "murs de refend du rez-de-chaussée",
+        "zone_stockage": "local couvert B",
+        "reperages": "repérage amiante avant travaux réf. RAT-FICTIF-01"
+      }
+    },
+    {
+      "ligne_excel": 3,
+      "flux": "Béton",
+      "lot": "Déconstruction",
+      "strategie": null,
+      "parametres_chantier": {}
+    }
+  ]
+}

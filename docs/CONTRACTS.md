@@ -1,0 +1,285 @@
+# Contrats de données — source de vérité
+
+> Version **0.1** (brouillon, à valider ensemble au jalon 1).
+> Toute modification d'un format passe par une PR qui met à jour **ce fichier ET les fichiers `examples/` concernés**, relue par les deux autres rôles.
+
+## Sommaire
+
+1. [Conventions](#1-conventions)
+2. [Flux des données](#2-flux-des-données)
+3. [Correspondance colonnes Excel → champs](#3-correspondance-colonnes-excel--champs)
+4. [FluxEntry](#4-fluxentry--sortie-de-limport-p1)
+5. [Clause](#5-clause--passage-dindex-p2)
+6. [Table flux → PEM](#6-table-flux--pem-p2)
+7. [RedacteurInput](#7-redacteurinput--saisie-du-rédacteur-p3--p1)
+8. [Proposition](#8-proposition--sortie-du-moteur-p1)
+9. [Ligne de suivi](#9-ligne-de-suivi-p2)
+10. [Interface du moteur et règles de correspondance](#10-interface-du-moteur-et-règles-de-correspondance)
+11. [Points à confirmer](#11-points-à-confirmer)
+
+---
+
+## 1. Conventions
+
+| Sujet | Règle |
+|---|---|
+| Encodage | UTF-8 partout (JSON, CSV, DOCX). |
+| Clés | `snake_case`, sans accents. |
+| Valeurs d'énumération | minuscules, sans accents : `reemploi`, `gestion_dechets`, `en_attente`… |
+| Libellés métier | conservés tels quels avec accents (`"Déconstruction"`, `"Béton"`). Comparaison **insensible à la casse et aux accents**. |
+| Dates | ISO 8601 : `"2026-12-02"` (date) ou `"2026-12-02T11:40:00+04:00"` (horodatage). |
+| Absence de valeur | `null` (jamais `""` en JSON). En CSV : cellule vide. |
+| Fichiers JSON | enveloppe `{ "contract_version": "0.1", ..., "<liste>": [...] }`. |
+| CSV | séparateur `,`, guillemets `"` si nécessaire, en-tête en 1re ligne. |
+| Données d'exemple | **fictives uniquement**. Aucun export réel dans `examples/` ni dans un commit. |
+
+## 2. Flux des données
+
+```
+ XLSX feuille « Export »                     Fiches Ekopolis (web public)
+          │                                            │
+     [P1 import]                                 [P2 indexation]
+          ▼                                            ▼
+   FluxEntry[]  ──────────►  [P3 UI]  ◄──────  Clause[]  +  table flux→PEM
+                               │
+                    RedacteurInput (lot, stratégie, paramètres)
+                               ▼
+                 [P1 moteur proposer_clauses]
+                               ▼
+                        Proposition[]  ◄── décision du rédacteur (P3)
+                               ▼
+                  [P2 exports] DOCX par lot  +  suivi.csv
+```
+
+| Format | Produit par | Consommé par | Exemple |
+|---|---|---|---|
+| FluxEntry | P1 | P3, P1 (moteur) | [`examples/flux_entries.example.json`](../examples/flux_entries.example.json) |
+| Clause | P2 | P1 (moteur), P3 (affichage source) | [`examples/clause.example.json`](../examples/clause.example.json), [`examples/clauses_index.example.json`](../examples/clauses_index.example.json) |
+| Table flux → PEM | P2 | P1 | [`examples/flux_to_pem.example.json`](../examples/flux_to_pem.example.json) |
+| RedacteurInput | P3 (UI) ou fichier (CLI) | P1 | [`examples/redacteur_inputs.example.json`](../examples/redacteur_inputs.example.json) |
+| Proposition | P1, mise à jour par P3 | P2 (exports), P3 | [`examples/propositions.example.json`](../examples/propositions.example.json) |
+| Ligne de suivi | P2 | AGYRE, jury | [`examples/suivi.example.csv`](../examples/suivi.example.csv) |
+| Export source | (AGYRE) | P1 | [`examples/export_fictif.csv`](../examples/export_fictif.csv) |
+
+## 3. Correspondance colonnes Excel → champs
+
+Feuille **« Export »**, 12 colonnes, ligne 1 = en-tête, une ligne par **collecteur** (7 lignes de données dans le fichier fourni).
+Noms de colonnes **vérifiés** le 2026-12-02 sur la ligne d'en-tête du fichier réel (seule ligne lue).
+
+| Col. | En-tête Excel (exact) | Champ du module | Type | Statut | Remarque |
+|---|---|---|---|---|---|
+| A | `Collecteur` | `collecteur` | string | vérifié | Nom du collecteur. **Ne suffit pas** à établir le traitement prévu. |
+| B | `Adresse` | `collecteur_infos.coordonnees.adresse` | string | vérifié | |
+| C | `Ville` | `collecteur_infos.coordonnees.ville` | string | vérifié | |
+| D | `Code postal` | `collecteur_infos.coordonnees.code_postal` | string | vérifié | Garder en **chaîne** (zéros initiaux, codes DOM 974xx). |
+| E | `Téléphone` | `collecteur_infos.coordonnees.telephone` | string | vérifié | |
+| F | `Flux concernés` | `flux` (1 FluxEntry par valeur) | string multivaluée | vérifié | Séparateur **à confirmer** (supposé `", "` dans l'exemple). Découper, `trim`, ignorer les vides. |
+| G | `Nombre de lignes` | `collecteur_infos.nb_lignes` | integer | vérifié | Signification exacte **à confirmer** (lignes du diagnostic rattachées au collecteur ?). |
+| H | `Tonnage` | `collecteur_infos.tonnage` | number | vérifié | Unité **à confirmer** (t supposé). Agrégé par collecteur. |
+| I | `Volume` | `collecteur_infos.volume` | number | vérifié | Unité **à confirmer** (m³ supposé). Agrégé par collecteur. |
+| J | `% du total` | `collecteur_infos.pourcentage_total` | number | vérifié | Base du pourcentage **à confirmer** (part du tonnage ?). Format Excel (0,096 ou 9,6) **à confirmer**. |
+| K | `Distance (km)` | `collecteur_infos.distance_km` | number | vérifié | Distance chantier → collecteur. |
+| L | `Favori` | `collecteur_infos.favori` | boolean | vérifié | Format des valeurs **à confirmer** (`Oui`/`Non` supposé). **Ne vaut pas validation.** |
+
+> Le sujet parle de « coordonnées » : dans le fichier réel, ce sont les colonnes Adresse, Ville, Code postal et Téléphone. Il n'y a **pas** de latitude/longitude.
+> P1 : vérifier le séparateur de la colonne F et les formats des colonnes G à L **localement**, sans copier de valeurs réelles dans le repo, les issues ou les messages.
+
+## 4. FluxEntry — sortie de l'import (P1)
+
+Une entrée **par flux et par ligne Excel**. Une ligne avec `"Brique, Tuile, Pierre"` donne 3 FluxEntry qui partagent `ligne_excel`, `collecteur` et `collecteur_infos`.
+
+| Champ | Type | Oblig. | Description |
+|---|---|---|---|
+| `ligne_excel` | integer | oui | Numéro de ligne **réel** dans Excel (en-tête = 1, 1re donnée = 2). |
+| `collecteur` | string | oui | Colonne A. |
+| `flux` | string | oui | Une valeur de « Flux concernés », après découpage et `trim`. Libellé conservé tel quel. |
+| `collecteur_infos` | object | oui | Infos **du collecteur** (pas du flux). |
+| `collecteur_infos.tonnage` | number \| null | oui | Agrégé par collecteur. |
+| `collecteur_infos.volume` | number \| null | oui | Agrégé par collecteur. |
+| `collecteur_infos.nb_lignes` | integer \| null | oui | Agrégé par collecteur. |
+| `collecteur_infos.pourcentage_total` | number \| null | non | Colonne J. |
+| `collecteur_infos.distance_km` | number \| null | oui | |
+| `collecteur_infos.coordonnees` | object | oui | `{ adresse, ville, code_postal, telephone }`, chaque champ string \| null. |
+| `collecteur_infos.favori` | boolean | oui | |
+
+**Règles impératives**
+
+- Tonnage, volume et nombre de lignes sont agrégés **par collecteur** : ne jamais les attribuer, les diviser ni les sommer **par flux**. L'UI les affiche dans un bloc « collecteur », jamais à côté d'un flux.
+- `favori: true` ne vaut **pas** validation d'une stratégie ni d'un traitement.
+
+```json
+{
+  "ligne_excel": 2,
+  "collecteur": "Réemploi Matériaux Fictifs SCOP",
+  "flux": "Brique",
+  "collecteur_infos": {
+    "tonnage": 18.4, "volume": 12.2, "nb_lignes": 5, "pourcentage_total": 9.6, "distance_km": 6.8,
+    "coordonnees": { "adresse": "12 rue de l'Exemple", "ville": "Villefictive", "code_postal": "99001", "telephone": "00 00 00 00 01" },
+    "favori": true
+  }
+}
+```
+
+## 5. Clause — passage d'index (P2)
+
+Un **passage** = une rubrique (ou sous-rubrique) d'une fiche Ekopolis. Une fiche donne donc plusieurs entrées.
+
+| Champ | Type | Oblig. | Description |
+|---|---|---|---|
+| `id` | string | oui | Stable, lisible : `eko-<fiche-courte>-<rubrique-courte>`. Ne change jamais une fois publié. |
+| `fiche_titre` | string | oui | Titre exact de la fiche. |
+| `rubrique` | string | oui | Intitulé exact ; sous-rubrique notée `Parent > Enfant`. |
+| `url` | string | oui | URL de la fiche (ancre de rubrique si disponible). |
+| `date_consultation` | string (date) | oui | Date de lecture de la fiche. |
+| `intervention` | string[] | oui | Étiquettes Ekopolis : `Construction`, `Déconstruction`, `Réhabilitation`, `Espace extérieur`, `Projet urbain`. |
+| `marche` | string[] | oui | Étiquettes Ekopolis : `Travaux`, `MOE/AMO`, `Diagnostic`, `Conception réalisation`… |
+| `document` | string | oui | Étiquette Ekopolis : `CCTP`, `CCAP`, `DPGF/BPU`… |
+| `pem` | string[] | oui | Étiquettes Ekopolis : `Tous PEM`, `Béton`, `Briques`, `Substrats fertiles`, `Enrobés`, `Pavés et bordures pierre`. |
+| `type_travaux` | enum | oui | `depose` \| `preparation` \| `fourniture_pose` \| `transversal`. **Non fourni par Ekopolis** : tag posé par P2 à la lecture de la rubrique. |
+| `strategies` | enum[] | oui | Sous-ensemble de `reemploi`, `reconditionnement`, `gestion_dechets`. Tag P2. |
+| `lots` | string[] | oui | Lots auxquels le passage s'applique (vocabulaire ci-dessous). `[]` = tout lot. Tag P2. |
+| `texte` | string | oui | Texte du passage (source, non modifié). |
+| `a_completer` | object[] | oui | Éléments **surlignés** sur la fiche : `{ marqueur, parametre, aide }`. `parametre` = clé attendue dans `parametres_chantier`. `[]` si rien à compléter. |
+| `mentions_territoriales` | object[] | oui | `{ acteur, objet, portee, a_adapter }`. `portee` : `rubrique` (cité dans le texte du passage) ou `fiche` (contexte ou crédits de la fiche). `[]` si aucune. |
+
+**Vocabulaire des lots (proposition, à valider)** : `Déconstruction`, `Curage`, `Démolition`, `Désamiantage`, `Gros œuvre`, `VRD`, `Second œuvre`. Le rédacteur peut saisir un libellé libre ; le moteur compare après normalisation.
+
+**Type de travaux** : `depose` = dépose soignée, dépose sélective, curage, démolition. `preparation` = tri, nettoyage, conditionnement, stockage, préparation de granulats. `fourniture_pose` = repose ou mise en œuvre de matériaux de réemploi. `transversal` = suivi, traçabilité, bilan, objectifs (hors filtre de geste, voir §10).
+
+Exemple : [`examples/clause.example.json`](../examples/clause.example.json).
+
+## 6. Table flux → PEM (P2)
+
+Relie le libellé « Flux concernés » de l'export aux étiquettes PEM d'Ekopolis.
+
+| Champ | Type | Oblig. | Description |
+|---|---|---|---|
+| `defaut` | string | oui | `"Tous PEM"`. |
+| `correspondances[]` | object[] | oui | `{ flux, pem, a_confirmer?, note? }`. |
+
+Règle : normaliser le libellé (minuscules, sans accents, singulier) avant la recherche. Si le flux est absent, `pem = "Tous PEM"`. Une clause s'applique à un flux si `clause.pem` contient le PEM du flux **ou** `"Tous PEM"`.
+
+Exemple : [`examples/flux_to_pem.example.json`](../examples/flux_to_pem.example.json).
+
+## 7. RedacteurInput — saisie du rédacteur (P3 → P1)
+
+| Champ | Type | Oblig. | Description |
+|---|---|---|---|
+| `ligne_excel` | integer | oui | Renvoie à la FluxEntry. |
+| `flux` | string | oui | Libellé exact du flux choisi. |
+| `lot` | string \| null | oui (peut être null) | `null` → proposition `en_attente`. |
+| `strategie` | enum \| null | oui (peut être null) | `reemploi` \| `reconditionnement` \| `gestion_dechets`. `null` → `en_attente`. |
+| `parametres_chantier` | object | oui | Clé/valeur libres (string). Les clés utiles sont celles des `a_completer[].parametre`. `{}` accepté. |
+
+Exemple : [`examples/redacteur_inputs.example.json`](../examples/redacteur_inputs.example.json).
+
+## 8. Proposition — sortie du moteur (P1)
+
+| Champ | Type | Oblig. | Description |
+|---|---|---|---|
+| `ligne_excel` | integer | oui | Traçabilité vers l'export. |
+| `collecteur` | string | oui | |
+| `flux` | string | oui | |
+| `lot` | string \| null | oui | Copie de la saisie. |
+| `strategie` | enum \| null | oui | Copie de la saisie. |
+| `clause_id` | string \| null | oui | `null` si aucun passage retenu. |
+| `fiche_titre` | string \| null | oui | Copié de la clause (le sujet demande de garder titre, rubrique et URL avec la proposition). |
+| `rubrique` | string \| null | oui | Idem. |
+| `url` | string \| null | oui | Idem. |
+| `date_consultation` | string \| null | oui | Idem. |
+| `justification` | string | oui | **Une phrase** expliquant le choix (ou l'absence de choix). |
+| `a_verifier` | string[] | oui | Ce qui demande vérification (éléments à compléter, statut du collecteur, alternative plus spécifique…). |
+| `alertes_territoriales` | string[] | oui | Construites depuis `clause.mentions_territoriales`. `[]` si aucune. |
+| `statut` | enum | oui | `proposee` \| `validee` \| `ecartee` \| `en_attente`. |
+| `motif` | string \| null | oui | **Obligatoire** si `en_attente` ou `ecartee`. |
+| `texte_source` | string \| null | oui | Texte de la clause, non modifié. `null` si `clause_id` est null. |
+| `texte_adapte` | string \| null | oui | Texte modifié par le rédacteur. `null` tant qu'il n'a pas édité. |
+| `decision_redacteur` | object \| null | oui | `{ decision: "validee"\|"ecartee"\|"en_attente", motif: string\|null, date }`. `null` tant qu'il n'a pas décidé. |
+| `candidats_alternatifs` | string[] | non | Autres `clause_id` compatibles (sert au palier 2 « comparer »). |
+
+**Statuts**
+
+| Statut | Posé par | Quand |
+|---|---|---|
+| `proposee` | moteur | Lot et stratégie renseignés, au moins un passage trouvé. |
+| `en_attente` | moteur ou rédacteur | Lot, stratégie ou source manquant (moteur), ou mise en attente par le rédacteur. |
+| `validee` | rédacteur | Texte accepté (adapté ou non). Seuls ces textes vont dans le DOCX. |
+| `ecartee` | rédacteur | Proposition refusée, avec motif. |
+
+**Motifs standard (moteur)** — à reprendre mot pour mot, joints par ` ; ` s'il y en a plusieurs :
+
+- `Lot non précisé par le rédacteur — voir ligne {n} de l'export`
+- `Stratégie non précisée par le rédacteur — voir ligne {n} de l'export`
+- `Aucun passage Ekopolis applicable pour « {flux} » / {strategie} / {lot} — voir ligne {n} de l'export`
+
+Exemple : [`examples/propositions.example.json`](../examples/propositions.example.json).
+
+## 9. Ligne de suivi (P2)
+
+Un fichier CSV, **une ligne par proposition** (toutes, quel que soit le statut).
+
+| Colonne | Type | Oblig. | Source |
+|---|---|---|---|
+| `ligne_excel` | integer | oui | Proposition |
+| `collecteur` | string | oui | Proposition |
+| `flux` | string | oui | Proposition |
+| `lot` | string | non | Proposition |
+| `strategie` | enum | non | Proposition |
+| `clause_id` | string | non | Proposition |
+| `fiche_titre` | string | non | Proposition |
+| `rubrique` | string | non | Proposition |
+| `url` | string | non | Proposition |
+| `date_consultation` | date | non | Proposition |
+| `statut` | enum | oui | Proposition |
+| `motif` | string | si `en_attente` / `ecartee` | `proposition.motif`, sinon `decision_redacteur.motif` |
+
+Exemple : [`examples/suivi.example.csv`](../examples/suivi.example.csv).
+
+## 10. Interface du moteur et règles de correspondance
+
+### Appels (sans UI)
+
+```text
+proposer_clauses(materiau, filiere, lot, strategie, index, table_pem) -> Proposition (statut proposee | en_attente) + candidats
+    materiau  : libellé du flux (ex. "Brique")
+    filiere   : collecteur associé (traçabilité et affichage seulement : il ne détermine pas la stratégie)
+    lot       : string | null
+    strategie : "reemploi" | "reconditionnement" | "gestion_dechets" | null
+
+traiter(export_xlsx, redacteur_inputs_json, index_json, table_pem_json) -> propositions.json + suivi.csv
+```
+
+Signature exacte et commande CLI documentées par P1 dans [`core/README.md`](../core/README.md) dès qu'elles existent. Le palier 3 exige que `traiter` fonctionne sur un **second fichier fictif** et produise les mêmes champs.
+
+### Ordre des filtres
+
+1. `document == "CCTP"` **et** `"Travaux" ∈ marche` (et `"Déconstruction" ∈ intervention`).
+2. **Type de travaux** compatible avec la stratégie, ou `transversal` :
+
+   | Stratégie | `type_travaux` admis |
+   |---|---|
+   | `reemploi` | `depose`, `preparation` (et `fourniture_pose` si le lot de repose est visé) |
+   | `reconditionnement` | `depose`, `preparation` |
+   | `gestion_dechets` | `depose`, `preparation` |
+
+3. **Matériau** : `pem(flux) ∈ clause.pem` ou `"Tous PEM" ∈ clause.pem`.
+4. **Stratégie** : `strategie ∈ clause.strategies`.
+5. **Lot** : `clause.lots` vide ou contient `lot` (après normalisation).
+6. Classement puis choix d'**un** passage principal ; les autres vont dans `candidats_alternatifs`. Les passages `transversal` ne sont jamais le passage principal.
+
+### En attente
+
+Avant tout filtrage : si `lot` ou `strategie` est `null` → `en_attente` + motif standard, `clause_id: null`. Les candidats compatibles avec le matériau peuvent être listés dans `candidats_alternatifs` pour aider le rédacteur.
+Si aucun passage ne passe les filtres → `en_attente` + motif « Aucun passage… ».
+Le nom du collecteur ou `favori` ne doivent **jamais** lever une attente.
+
+## 11. Points à confirmer
+
+| # | Point | Qui | Comment |
+|---|---|---|---|
+| 1 | Séparateur de « Flux concernés » | P1 | Lecture locale du fichier réel, sans recopier de valeurs. |
+| 2 | Formats des colonnes G à L (unités, % en fraction ou en pourcentage, valeurs de Favori) | P1 | Idem, ou question au référent AGYRE. |
+| 3 | Sens de « Nombre de lignes » et base du « % du total » | P3 | Question au référent AGYRE (Baptiste OLLIVIER). |
+| 4 | Vocabulaire des lots | Tous | Jalon 1. |
+| 5 | Règle de classement (§10, étape 6) | P1 | La démo attend `eko-cctp-deconstruction-depose-soignee` en tête pour Brique / reemploi / Déconstruction. |
+| 6 | Ancres d'URL par rubrique sur Ekopolis | P2 | À la lecture des fiches. |

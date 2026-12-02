@@ -1,0 +1,8 @@
+Collecteur,Adresse,Ville,Code postal,Téléphone,Flux concernés,Nombre de lignes,Tonnage,Volume,% du total,Distance (km),Favori
+Réemploi Matériaux Fictifs SCOP,12 rue de l'Exemple,Villefictive,99001,00 00 00 00 01,"Brique, Tuile, Pierre",5,18.4,12.2,9.6,6.8,Oui
+Concassage Imaginaire SAS,3 chemin des Granulats,Bétonville-Fictive,99002,00 00 00 00 02,"Béton, Enrobé, Terre",4,96.0,40.0,50.1,11.3,Non
+Bois et Cie Fictif,8 allée des Chênes,Boisfictif,99003,00 00 00 00 03,"Bois, Palette",3,22.5,60.0,11.7,14.2,Non
+Métaux Démo SARL,1 impasse du Fer,Ferville-Fictive,99004,00 00 00 00 04,"Métaux, Câble",2,9.8,6.5,5.1,4.9,Oui
+Plâtre Recyclage Exemple,27 avenue du Gypse,Gypsefictif,99005,00 00 00 00 05,Plâtre,1,14.0,18.0,7.3,22.7,Non
+Verre Circulaire Imaginaire,5 rue du Vitrage,Vitreville-Fictive,99006,00 00 00 00 06,"Verre plat, Menuiserie",2,6.1,9.4,3.2,17.5,Non
+Collecte Multi-flux Fictive,40 route de la Déchetterie,Trifictif,99007,00 00 00 00 07,"Déchets non dangereux, Plastique, Carton",6,25.0,55.0,13.0,9.0,Non

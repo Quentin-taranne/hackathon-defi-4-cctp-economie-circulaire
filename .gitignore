@@ -2,3 +2,13 @@
 *.xlsx
 *.xls
 *.csv
+starter-pack/*.xlsx
+
+# Ressources organisateurs : potentiellement confidentielles, jamais versionnées sans accord
+ressources/
+
+# Exception : données d'exemple FICTIVES (collecteurs inventés) — n'y placez jamais un export réel
+!examples/*.csv
+
+# Sorties générées (DOCX par lot, fichiers de suivi, propositions)
+out/
